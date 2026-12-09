@@ -6,7 +6,7 @@
 <title>Financeiro — A Casa & Designer</title>
 
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0d0d0d">
+<meta name="theme-color" content="#0c1a2e">
 <link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/images/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
@@ -27,8 +27,8 @@
   .login-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;width:100%;max-width:360px;}
   .login-box h1{font-size:20px;color:var(--gold);margin:0 0 4px;text-align:center;}
   .login-box p{font-size:13px;color:var(--muted);margin:0 0 24px;text-align:center;}
-  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:#000;color:var(--txt);font-size:14px;}
-  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:#000;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
+  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
+  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
   .login-err{color:#e35b5b;font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
 
   .app{display:none;}
@@ -59,7 +59,7 @@
   .cliente-nome{font-weight:700;}
   .cliente-empresa{font-size:11px;color:var(--muted);}
   .valor-cel{color:var(--gold);font-weight:700;white-space:nowrap;}
-  .tipo-badge{font-size:10px;padding:3px 8px;border-radius:10px;background:#000;border:1px solid var(--border);color:var(--muted);white-space:nowrap;}
+  .tipo-badge{font-size:10px;padding:3px 8px;border-radius:10px;background:var(--field);border:1px solid var(--border);color:var(--muted);white-space:nowrap;}
   .status-badge{font-size:11px;padding:4px 10px;border-radius:10px;font-weight:700;white-space:nowrap;}
   .status-pendente{background:rgba(201,168,76,0.15);color:var(--gold);}
   .status-pago{background:rgba(90,200,120,0.15);color:#5ac878;}
@@ -69,7 +69,11 @@
   .loading{padding:40px;text-align:center;color:var(--muted);}
   .empty{padding:40px;text-align:center;color:var(--muted);}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/vivo.css">
+<link rel="stylesheet" href="assets/css/marca.css">
 </head>
 <body>
 
@@ -86,7 +90,7 @@
 
   <div class="app" id="app">
     <header class="top">
-      <h1>💰 Financeiro</h1>
+      <h1><span class="marca-ad" aria-hidden="true">A&amp;D</span>Financeiro</h1>
       <div class="nav-links">
         <a href="index.html">Avaliações</a>
         <a href="crm.html">CRM</a>

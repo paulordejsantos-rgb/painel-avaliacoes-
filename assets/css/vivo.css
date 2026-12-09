@@ -54,17 +54,15 @@
 }
 
 /* Linhas de tabela clicáveis/relevantes: realce com barra dourada à esquerda */
-tbody tr.item, tbody tr.lead-row, tbody tr.checklist-row, tbody tr.cobranca-row {
-  position: relative;
+/* (A barra fica na 1ª célula: um ::before na própria <tr> vira uma
+   coluna extra no Chrome e desalinha a tabela inteira.) */
+tbody tr.item > td:first-child, tbody tr.lead-row > td:first-child,
+tbody tr.checklist-row > td:first-child, tbody tr.cobranca-row > td:first-child {
+  box-shadow: inset 2px 0 0 transparent; transition: box-shadow .15s ease;
 }
-tbody tr.item::before, tbody tr.lead-row::before, tbody tr.checklist-row::before,
-tbody tr.cobranca-row::before {
-  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
-  background: var(--gold); transform: scaleY(0); transition: transform .15s ease;
-}
-tbody tr.item:hover::before, tbody tr.lead-row:hover::before,
-tbody tr.checklist-row:hover::before, tbody tr.cobranca-row:hover::before {
-  transform: scaleY(1);
+tbody tr.item:hover > td:first-child, tbody tr.lead-row:hover > td:first-child,
+tbody tr.checklist-row:hover > td:first-child, tbody tr.cobranca-row:hover > td:first-child {
+  box-shadow: inset 2px 0 0 var(--gold);
 }
 
 /* Botões: feedback de clique consistente em todo o painel */
@@ -90,7 +88,7 @@ textarea:focus-visible, a:focus-visible {
 header.top { transition: box-shadow .2s ease, background-color .2s ease; }
 header.top.vivo-scrolled {
   box-shadow: 0 8px 20px -12px rgba(0,0,0,.6);
-  background-color: rgba(13,13,13,.92);
+  background-color: rgba(12,26,46,.94);
   backdrop-filter: blur(6px);
 }
 
@@ -110,7 +108,7 @@ header.top .nav-links a:hover::after, header.top .nav-links a.active::after { ri
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
+::-webkit-scrollbar-thumb:hover { background: var(--line-strong, #3a3a3a); }
 
 /* Sino de notificações no cabeçalho (badge com contagem de novidades) */
 .sino-notificacoes {

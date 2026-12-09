@@ -6,7 +6,7 @@
 <title>CRM — A Casa & Designer</title>
 
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0d0d0d">
+<meta name="theme-color" content="#0c1a2e">
 <link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/images/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
@@ -27,8 +27,8 @@
   .login-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;width:100%;max-width:360px;}
   .login-box h1{font-size:20px;color:var(--gold);margin:0 0 4px;text-align:center;}
   .login-box p{font-size:13px;color:var(--muted);margin:0 0 24px;text-align:center;}
-  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:#000;color:var(--txt);font-size:14px;}
-  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:#000;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
+  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
+  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
   .login-err{color:#e35b5b;font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
 
   .app{display:none;}
@@ -39,7 +39,7 @@
   header.top .nav-links a{color:var(--muted);text-decoration:none;}
   header.top .nav-links a.active{color:var(--gold);font-weight:700;}
   header.top button{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:8px;font-size:13px;cursor:pointer;}
-  .btn-novo{background:var(--gold) !important;color:#000 !important;font-weight:700;border:none !important;}
+  .btn-novo{background:var(--gold) !important;color:var(--on-gold) !important;font-weight:700;border:none !important;}
 
   .main{max-width:1400px;margin:0 auto;padding:20px;}
 
@@ -52,7 +52,7 @@
   .col{background:var(--card);border:1px solid var(--border);border-radius:12px;min-width:250px;max-width:270px;flex:1;display:flex;flex-direction:column;max-height:calc(100vh - 260px);}
   .col-head{padding:12px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.03em;display:flex;justify-content:space-between;}
   .col-body{padding:10px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:8px;}
-  .contato-card{background:#000;border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;}
+  .contato-card{background:var(--field);border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;}
   .contato-card:hover{border-color:var(--gold);}
   .contato-card .nome{font-size:13px;font-weight:700;color:var(--txt);}
   .contato-card .empresa{font-size:11px;color:var(--muted);margin-top:2px;}
@@ -67,26 +67,26 @@
   .modal{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;width:100%;max-width:480px;max-height:88vh;overflow-y:auto;}
   .modal h2{color:var(--gold);font-size:17px;margin:0 0 16px;}
   .modal label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.03em;display:block;margin-bottom:6px;margin-top:14px;}
-  .modal input, .modal select, .modal textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:#000;color:var(--txt);font-size:13px;font-family:inherit;}
+  .modal input, .modal select, .modal textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:13px;font-family:inherit;}
   .modal textarea{min-height:70px;resize:vertical;}
   .modal-actions{display:flex;gap:10px;margin-top:22px;}
   .modal-actions button{flex:1;padding:11px;border-radius:8px;border:none;font-size:13px;font-weight:700;cursor:pointer;}
-  .btn-salvar{background:var(--gold);color:#000;}
+  .btn-salvar{background:var(--gold);color:var(--on-gold);}
   .btn-cancelar{background:transparent;border:1px solid var(--border) !important;color:var(--muted);}
   .btn-excluir{background:transparent;border:1px solid #e35b5b !important;color:#e35b5b;margin-top:10px;width:100%;padding:10px;border-radius:8px;font-size:12px;cursor:pointer;}
 
   .interacoes-list{margin-top:10px;display:flex;flex-direction:column;gap:8px;max-height:180px;overflow-y:auto;}
-  .interacao-item{background:#000;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;}
+  .interacao-item{background:var(--field);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;}
   .interacao-item .data{color:var(--muted);font-size:10px;margin-bottom:4px;}
   .add-interacao{display:flex;gap:8px;margin-top:8px;}
   .add-interacao input{flex:1;}
-  .add-interacao button{padding:8px 14px;border-radius:8px;border:none;background:var(--gold);color:#000;font-weight:700;font-size:12px;cursor:pointer;}
+  .add-interacao button{padding:8px 14px;border-radius:8px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:12px;cursor:pointer;}
 
   .loading{padding:40px;text-align:center;color:var(--muted);}
 
   .tabs{display:flex;gap:8px;margin-bottom:18px;}
   .tab-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:9px 18px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;}
-  .tab-btn.active{background:var(--gold);color:#000;border-color:var(--gold);}
+  .tab-btn.active{background:var(--gold);color:var(--on-gold);border-color:var(--gold);}
 
   .followups-wrap{margin-bottom:22px;}
   .followups-title{font-size:13px;color:var(--gold);font-weight:700;margin-bottom:10px;}
@@ -104,16 +104,20 @@
   .relatorio-section h3{color:var(--gold);font-size:14px;margin:0 0 16px;}
   .funil-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
   .funil-label{width:150px;font-size:12px;color:var(--txt);flex-shrink:0;}
-  .funil-bar-wrap{flex:1;background:#000;border-radius:6px;overflow:hidden;height:22px;}
+  .funil-bar-wrap{flex:1;background:var(--field);border-radius:6px;overflow:hidden;height:22px;}
   .funil-bar{background:var(--gold);height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;box-sizing:border-box;transition:width 0.3s;}
-  .funil-bar span{font-size:11px;font-weight:700;color:#000;}
+  .funil-bar span{font-size:11px;font-weight:700;color:var(--on-gold);}
   .funil-count{width:36px;text-align:right;font-size:12px;color:var(--muted);flex-shrink:0;}
   .tempo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;}
-  .tempo-card{background:#000;border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+  .tempo-card{background:var(--field);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
   .tempo-card .lbl{font-size:11px;color:var(--muted);margin-bottom:4px;}
   .tempo-card .val{font-size:18px;font-weight:700;color:var(--gold);}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/vivo.css">
+<link rel="stylesheet" href="assets/css/marca.css">
 </head>
 <body>
 
@@ -130,7 +134,7 @@
 
   <div class="app" id="app">
     <header class="top">
-      <h1>📇 CRM</h1>
+      <h1><span class="marca-ad" aria-hidden="true">A&amp;D</span>CRM</h1>
       <div class="nav-links">
         <a href="index.html">Avaliações</a>
         <a href="crm.html" class="active">CRM</a>

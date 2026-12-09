@@ -6,7 +6,7 @@
 <title>Documentos — A Casa & Designer</title>
 
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0d0d0d">
+<meta name="theme-color" content="#0c1a2e">
 <link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/images/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
@@ -27,8 +27,8 @@
   .login-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;width:100%;max-width:360px;}
   .login-box h1{font-size:20px;color:var(--gold);margin:0 0 4px;text-align:center;}
   .login-box p{font-size:13px;color:var(--muted);margin:0 0 24px;text-align:center;}
-  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:#000;color:var(--txt);font-size:14px;}
-  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:#000;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
+  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
+  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
   .login-box button:disabled{opacity:0.5;cursor:not-allowed;}
   .login-err{color:#e35b5b;font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
 
@@ -46,9 +46,9 @@
   .upload-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:20px;}
   .upload-card h3{font-size:14px;margin:0 0 14px;color:var(--txt);}
   .upload-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
-  .upload-row select, .upload-row input[type=file]{background:#000;color:var(--txt);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;}
+  .upload-row select, .upload-row input[type=file]{background:var(--field);color:var(--txt);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;}
   .upload-row select{cursor:pointer;}
-  .upload-row button{background:var(--gold);color:#000;font-weight:700;border:none;border-radius:8px;padding:10px 18px;font-size:13px;cursor:pointer;}
+  .upload-row button{background:var(--gold);color:var(--on-gold);font-weight:700;border:none;border-radius:8px;padding:10px 18px;font-size:13px;cursor:pointer;}
   .upload-row button:disabled{opacity:0.5;cursor:not-allowed;}
   .upload-msg{font-size:13px;margin-top:10px;min-height:16px;}
   .upload-msg.erro{color:#e35b5b;}
@@ -93,7 +93,11 @@
   .preview-msg{padding:40px 24px;text-align:center;color:#555;background:#fff;height:100%;display:flex;align-items:center;justify-content:center;}
   .preview-msg.erro{color:#b33;}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/vivo.css">
+<link rel="stylesheet" href="assets/css/marca.css">
 </head>
 <body>
 
@@ -110,7 +114,7 @@
 
   <div class="app" id="app">
     <header class="top">
-      <h1>📁 Documentos</h1>
+      <h1><span class="marca-ad" aria-hidden="true">A&amp;D</span>Documentos</h1>
       <div class="nav-links">
         <a href="index.html">Avaliações</a>
         <a href="crm.html">CRM</a>

@@ -6,7 +6,7 @@
 <title>Leads — A Casa & Designer</title>
 
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0d0d0d">
+<meta name="theme-color" content="#0c1a2e">
 <link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/images/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
@@ -29,8 +29,8 @@
   .login-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;width:100%;max-width:360px;}
   .login-box h1{font-size:20px;color:var(--gold);margin:0 0 4px;text-align:center;}
   .login-box p{font-size:13px;color:var(--muted);margin:0 0 24px;text-align:center;}
-  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:#000;color:var(--txt);font-size:14px;}
-  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:#000;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
+  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
+  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
   .login-err{color:#e35b5b;font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
 
   .app{display:none;}
@@ -41,7 +41,7 @@
   header.top .nav-links a{color:var(--muted);text-decoration:none;}
   header.top .nav-links a.active{color:var(--gold);font-weight:700;}
   header.top button{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:8px;font-size:13px;cursor:pointer;}
-  .btn-novo{background:var(--gold) !important;color:#000 !important;font-weight:700;border:none !important;}
+  .btn-novo{background:var(--gold) !important;color:var(--on-gold) !important;font-weight:700;border:none !important;}
 
   .main{max-width:1400px;margin:0 auto;padding:20px;}
 
@@ -93,13 +93,13 @@
   .modal{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;width:100%;max-width:480px;max-height:88vh;overflow-y:auto;}
   .modal h2{color:var(--gold);font-size:17px;margin:0 0 16px;}
   .modal label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.03em;display:block;margin-bottom:6px;margin-top:14px;}
-  .modal input, .modal select, .modal textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:#000;color:var(--txt);font-size:13px;font-family:inherit;}
+  .modal input, .modal select, .modal textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:13px;font-family:inherit;}
   .modal textarea{min-height:70px;resize:vertical;}
   .modal-row{display:flex;gap:10px;}
   .modal-row > div{flex:1;}
   .modal-actions{display:flex;gap:10px;margin-top:22px;}
   .modal-actions button{flex:1;padding:11px;border-radius:8px;border:none;font-size:13px;font-weight:700;cursor:pointer;}
-  .btn-salvar{background:var(--gold);color:#000;}
+  .btn-salvar{background:var(--gold);color:var(--on-gold);}
   .btn-cancelar{background:transparent;border:1px solid var(--border) !important;color:var(--muted);}
   .btn-excluir{background:transparent;border:1px solid #e35b5b !important;color:#e35b5b;margin-top:10px;width:100%;padding:10px;border-radius:8px;font-size:12px;cursor:pointer;}
 
@@ -111,12 +111,16 @@
   .cobranca-pago{font-size:12px;color:#5ac878;font-weight:700;}
   .cobranca-link-row{display:flex;gap:8px;margin-top:12px;align-items:center;}
   .cobranca-link-row input{flex:1;font-size:12px;}
-  .cobranca-link-row input[type="date"], .cobranca-link-row select{padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:#000;color:var(--txt);font-size:12px;font-family:inherit;}
+  .cobranca-link-row input[type="date"], .cobranca-link-row select{padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:12px;font-family:inherit;}
   .cobranca-link-row button, .cobranca-link-row a{white-space:nowrap;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--txt);font-size:12px;cursor:pointer;text-decoration:none;}
   .cobranca-qr{margin-top:12px;text-align:center;}
   .cobranca-qr img{background:#fff;padding:8px;border-radius:8px;}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/vivo.css">
+<link rel="stylesheet" href="assets/css/marca.css">
 </head>
 <body>
 
@@ -133,7 +137,7 @@
 
   <div class="app" id="app">
     <header class="top">
-      <h1>🎯 Leads</h1>
+      <h1><span class="marca-ad" aria-hidden="true">A&amp;D</span>Leads</h1>
       <div class="nav-links">
         <a href="index.html">Avaliações</a>
         <a href="crm.html">CRM</a>
@@ -714,7 +718,7 @@ function reuniaoPainelHtml(l){
             <input type="date" id="reuniao-data-${l.id}" value="${dataDefault}" min="${dataDefault}" onclick="event.stopPropagation()">
             <select id="reuniao-hora-${l.id}" onclick="event.stopPropagation()">${horas}</select>
           </div>
-          <textarea id="reuniao-obs-${l.id}" placeholder="Observação (opcional)" onclick="event.stopPropagation()" style="width:100%;margin-top:8px;min-height:50px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:#000;color:var(--txt);font-size:13px;font-family:inherit;"></textarea>
+          <textarea id="reuniao-obs-${l.id}" placeholder="Observação (opcional)" onclick="event.stopPropagation()" style="width:100%;margin-top:8px;min-height:50px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:13px;font-family:inherit;"></textarea>
           <div class="cobranca-link-row">
             <button type="button" class="btn-cobranca" style="width:auto;" onclick="event.stopPropagation(); confirmarReuniao('${l.id}')">Confirmar agendamento</button>
           </div>

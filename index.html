@@ -6,7 +6,7 @@
 <title>Painel de Avaliações — A Casa & Designer</title>
 
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0d0d0d">
+<meta name="theme-color" content="#0c1a2e">
 <link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/images/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
@@ -28,8 +28,8 @@
   .login-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;width:100%;max-width:360px;}
   .login-box h1{font-size:20px;color:var(--gold);margin:0 0 4px;text-align:center;}
   .login-box p{font-size:13px;color:var(--muted);margin:0 0 24px;text-align:center;}
-  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:#000;color:var(--txt);font-size:14px;}
-  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:#000;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
+  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
+  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
   .login-box button:disabled{opacity:0.5;cursor:not-allowed;}
   .login-err{color:#e35b5b;font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
 
@@ -51,7 +51,7 @@
 
   /* KPIs */
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:16px;}
-  .kpi{position:relative;overflow:hidden;background:linear-gradient(155deg,#1d1a12 0%,var(--card) 60%);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s ease;}
+  .kpi{position:relative;overflow:hidden;background:linear-gradient(155deg,var(--card-2) 0%,var(--card) 60%);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s ease;}
   .kpi:hover{border-color:rgba(201,168,76,0.4);}
   .kpi::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.16),transparent 70%);pointer-events:none;}
   .kpi-head{display:flex;align-items:center;gap:10px;}
@@ -63,7 +63,7 @@
 
   .stars{white-space:nowrap;letter-spacing:1px;color:var(--gold);}
   .kpi .stars{font-size:16px;}
-  .stars .off{color:#3a3a3a;}
+  .stars .off{color:var(--line-strong);}
 
   /* Painel por restaurante */
   .panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:20px;}
@@ -78,7 +78,7 @@
   .rest-count{font-size:11px;color:var(--muted);margin-top:2px;}
   .bars{display:flex;flex-direction:column;gap:7px;}
   .bar-line{display:grid;grid-template-columns:96px 1fr 34px;align-items:center;gap:10px;font-size:11px;color:var(--muted);}
-  .bar-track{height:8px;border-radius:99px;background:#232323;overflow:hidden;}
+  .bar-track{height:8px;border-radius:99px;background:var(--field);overflow:hidden;}
   .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#8f7433,var(--gold));transition:width .6s ease;}
   .bar-fill.estab{background:linear-gradient(90deg,#3f6ea3,#7ab0e8);}
   .bar-val{text-align:right;color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums;}
@@ -92,12 +92,12 @@
   /* Tabela */
   .table-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
   table{width:100%;border-collapse:collapse;font-size:13px;}
-  th{text-align:left;padding:12px 16px;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid var(--border);background:#131313;}
+  th{text-align:left;padding:12px 16px;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid var(--border);background:var(--field);}
   td{padding:13px 16px;border-bottom:1px solid var(--border);vertical-align:top;}
   tbody tr.item{transition:background .15s ease;}
-  tbody tr.item:hover{background:#1b1b1b;}
+  tbody tr.item:hover{background:var(--field);}
   tr:last-child td{border-bottom:none;}
-  tr.grp td{background:#1a1710;padding:11px 16px;border-bottom:1px solid var(--border);}
+  tr.grp td{background:var(--card-2);padding:11px 16px;border-bottom:1px solid var(--border);}
   .grp-in{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
   .grp-name{font-weight:700;color:var(--gold);font-size:13px;}
   .grp-meta{font-size:11px;color:var(--muted);}
@@ -123,10 +123,10 @@
   .sugestao-row:hover,.sugestao-row:focus-within{border-color:rgba(201,168,76,0.4);}
   .sugestao-row .nome{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:var(--txt);}
   .sugestao-row .nome .ico{width:36px;height:36px;border-radius:10px;background:rgba(201,168,76,0.12);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
-  .sugestao-row textarea{width:100%;min-height:84px;padding:11px 13px;border-radius:10px;border:1px solid var(--border);background:#000;color:var(--txt);font-size:13px;font-family:inherit;resize:vertical;line-height:1.5;}
+  .sugestao-row textarea{width:100%;min-height:84px;padding:11px 13px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:13px;font-family:inherit;resize:vertical;line-height:1.5;}
   .sugestao-row textarea:focus{outline:none;border-color:var(--gold);}
   .sugestao-row-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
-  .sugestao-row button{padding:9px 20px;border-radius:10px;border:none;background:var(--gold);color:#000;font-weight:700;font-size:12px;cursor:pointer;transition:filter .15s ease;}
+  .sugestao-row button{padding:9px 20px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:12px;cursor:pointer;transition:filter .15s ease;}
   .sugestao-row button:hover{filter:brightness(1.1);}
   .sugestao-row button:disabled{opacity:0.5;cursor:not-allowed;}
   .sugestao-status{font-size:11px;color:var(--muted);}
@@ -147,7 +147,11 @@
     .sugestoes-wrap{grid-template-columns:1fr;}
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/vivo.css">
+<link rel="stylesheet" href="assets/css/marca.css">
 </head>
 <body>
 
@@ -164,7 +168,7 @@
 
   <div class="app" id="app">
     <header class="top">
-      <h1>⭐ Painel de Avaliações</h1>
+      <h1><span class="marca-ad" aria-hidden="true">A&amp;D</span>Painel de Avaliações</h1>
       <div class="nav-links">
         <a href="index.html" class="active">Avaliações</a>
         <a href="crm.html">CRM</a>

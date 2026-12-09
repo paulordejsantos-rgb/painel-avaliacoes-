@@ -1,0 +1,138 @@
+/* ============================================================
+   Tema da marca — A Casa & Designer (marinho + dourado)
+   Mesmas cores e fontes do site acasaedesigner.com, em versão
+   escura para uso diário. Carregado DEPOIS do <style> de cada
+   página e de vivo.css: as variáveis abaixo substituem as antigas
+   (preto + cinza) em todas as telas internas do painel.
+   Importado por: index, crm, financeiro, leads, instalacao,
+   documentos, central, manual, notificacoes, whatsapp.
+   ============================================================ */
+
+:root {
+  /* Paleta do site: navy #0f1e33, dourado #C9A84C → #F0D08F, marfim */
+  --bg: #0c1a2e;          /* fundo da página (marinho profundo) */
+  --card: #13243d;        /* cartões e painéis */
+  --card-2: #182c48;      /* destaque suave dentro de cartões */
+  --field: #0a1626;       /* campos, trilhas de barra, linhas de link */
+  --border: #233a5a;      /* bordas */
+  --line-strong: #34507a; /* estrelas apagadas, scrollbar em foco */
+  --gold: #C9A84C;
+  --gold-light: #F0D08F;
+  --gold-grad: linear-gradient(135deg, #C9A84C, #F0D08F);
+  --on-gold: #0f1e33;     /* texto sobre botão dourado */
+  --txt: #F6F2E9;         /* marfim do site */
+  --muted: #9FB0C6;
+  --radius-card: 18px;
+  --shadow-card: 0 18px 40px -24px rgba(0, 0, 0, .55);
+}
+
+/* ---------- Tipografia ---------- */
+body {
+  font-family: 'Work Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(201, 168, 76, .07), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { letter-spacing: -0.02em; }
+.main-intro h2 { font-size: 26px; font-weight: 600; }
+.main-intro p { font-size: 14px; line-height: 1.5; }
+
+/* ---------- Cabeçalho ---------- */
+header.top {
+  background: rgba(12, 26, 46, .88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 28px;
+}
+header.top h1 {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 17px; font-weight: 600; color: var(--txt);
+}
+.marca-ad {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 11px;
+  background: var(--gold-grad); color: var(--on-gold);
+  font-family: 'Instrument Serif', Georgia, serif; font-style: italic;
+  font-size: 17px; font-weight: 400; letter-spacing: 0;
+  box-shadow: 0 6px 18px -8px rgba(201, 168, 76, .7);
+  flex-shrink: 0;
+}
+header.top .nav-links { gap: 4px; font-size: 13.5px; }
+header.top .nav-links a {
+  padding: 7px 11px; border-radius: 999px;
+  transition: background-color .15s ease, color .15s ease;
+}
+header.top .nav-links a::after { display: none; } /* troca o sublinho por pílula */
+header.top .nav-links a:hover { color: var(--txt); background: rgba(255, 255, 255, .05); }
+header.top .nav-links a.active {
+  color: var(--on-gold); background: var(--gold-grad); font-weight: 600;
+}
+header.top button {
+  border-radius: 999px; color: var(--txt);
+  transition: border-color .15s ease, color .15s ease;
+}
+header.top button:hover { border-color: var(--gold); color: var(--gold-light); }
+header.top.vivo-scrolled { background-color: rgba(12, 26, 46, .94); }
+
+/* ---------- Cartões ---------- */
+.kpi, .stat-card, .panel, .table-wrap, .tabela-wrap, .hub-card, .sec,
+.contato-card, .followup-card, .upload-card, .tempo-card, .relatorio-section {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.kpi .val, .stat-card .val { color: var(--gold-light); }
+
+/* Cabeçalhos de tabela */
+th {
+  color: var(--muted);
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .06em;
+}
+
+/* ---------- Campos e botões ---------- */
+input, select, textarea { font-family: inherit; }
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold) !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, .18);
+}
+
+/* ---------- Tela de login ---------- */
+.login-wrap {
+  background:
+    radial-gradient(700px 400px at 50% 0%, rgba(201, 168, 76, .10), transparent 70%);
+}
+.login-box {
+  border-radius: 22px;
+  padding: 36px 30px;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7);
+}
+.login-box h1 {
+  font-family: 'Instrument Serif', Georgia, serif; font-style: italic;
+  font-weight: 400; font-size: 30px; color: var(--gold-light);
+}
+.login-box button { background: var(--gold-grad); }
+
+/* ---------- Diversos ---------- */
+::selection { background: rgba(201, 168, 76, .35); color: var(--txt); }
+::-webkit-scrollbar-thumb:hover { background: var(--line-strong); }
+
+@media (max-width: 720px) {
+  header.top { padding: 12px 16px; }
+  .marca-ad { width: 32px; height: 32px; font-size: 15px; }
+}
+
+/* Alto contraste (barra de acessibilidade): volta ao preto e branco */
+html.a11y-contraste {
+  --field: #ffffff;
+  --card-2: #ffffff;
+  --line-strong: #000000;
+  --gold-light: #000000;
+  --gold-grad: #000000;
+  --on-gold: #ffffff;
+}
+html.a11y-contraste body { background: #fff; }
+html.a11y-contraste header.top { background: #fff; }

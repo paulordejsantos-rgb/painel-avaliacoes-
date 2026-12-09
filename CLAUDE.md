@@ -2,10 +2,12 @@
 
 Painel administrativo estático (HTML + Supabase, hospedado na Vercel). Cada aba é um `.html`: `index.html` (Avaliações), `crm`, `financeiro`, `leads`, `instalacao`, `central`. Páginas públicas: `avaliar.html`, `proposta.html`, demos dos restaurantes (`pizzaria-premium/`, `burger-foundry/`, `bistro-elegante/`, `peso-e-sabor/`).
 
-## Padrão visual (referência: `central.html`)
-- Tema escuro: `--bg:#0d0d0d`, `--card:#161616`, `--border:#2a2a2a`, `--gold:#C9A84C`.
-- Header sticky com `.nav-links` (a aba atual leva `class="active"`), cards com raio 16px, ícone em tile dourado translúcido, hover com borda dourada.
-- Novas telas devem copiar esse padrão; não reintroduzir estilos inline no menu.
+## Padrão visual (referência: `central.html` + `assets/css/marca.css`)
+- Tema da marca (mesmas cores e fontes do acasaedesigner.com, versão escura): `assets/css/marca.css`, carregado DEPOIS do `<style>` da página e de `vivo.css`. Ele redefine as variáveis: `--bg:#0c1a2e` (marinho), `--card:#13243d`, `--card-2`, `--field:#0a1626` (campos/trilhas), `--border:#233a5a`, `--gold:#C9A84C`, `--gold-light`, `--gold-grad`, `--on-gold:#0f1e33` (texto sobre dourado), `--txt:#F6F2E9`, `--muted:#9FB0C6`. Fontes: Work Sans (texto) e Instrument Serif itálico (monograma/login).
+- Nas páginas, não usar cor fixa (`#000`, cinzas): usar as variáveis acima (`var(--field)`, `var(--on-gold)` etc.). O `:root` antigo de cada página fica só como reserva.
+- Header sticky com monograma `<span class="marca-ad">A&amp;D</span>` + nome da aba; `.nav-links` com a aba atual em `class="active"` (pílula dourada). Cards com raio 18px e sombra suave.
+- Não pôr `::before`/`::after` em `<tr>`: o Chrome cria uma coluna extra e desalinha a tabela (o realce de linha fica na 1ª `td`, em `vivo.css`).
+- Novas telas devem copiar esse padrão e importar `vivo.css` + `marca.css`; não reintroduzir estilos inline no menu.
 
 ## Aba Avaliações (`index.html`)
 - Lista de restaurantes: constante `RESTAURANTES` (única fonte) — sempre em ordem alfabética pt-BR. Alimenta o filtro, o painel de desempenho e a "Sugestão do Dia".

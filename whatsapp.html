@@ -6,7 +6,7 @@
 <title>Conversas do WhatsApp — A Casa & Designer</title>
 
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0d0d0d">
+<meta name="theme-color" content="#0c1a2e">
 <link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/images/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
@@ -27,8 +27,8 @@
   .login-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;width:100%;max-width:360px;}
   .login-box h1{font-size:20px;color:var(--gold);margin:0 0 4px;text-align:center;}
   .login-box p{font-size:13px;color:var(--muted);margin:0 0 24px;text-align:center;}
-  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:#000;color:var(--txt);font-size:14px;}
-  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:#000;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
+  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
+  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
   .login-box button:disabled{opacity:0.5;cursor:not-allowed;}
   .login-err{color:#e35b5b;font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
 
@@ -64,7 +64,7 @@
   .btn-voltar{display:none;background:transparent;border:1px solid var(--border);color:var(--muted);padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer;}
   .chat-corpo{flex:1;padding:20px;overflow-y:auto;max-height:62vh;display:flex;flex-direction:column;gap:10px;}
   .bolha{max-width:70%;padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.4;white-space:pre-wrap;word-break:break-word;}
-  .bolha-recebida{align-self:flex-start;background:#000;border:1px solid var(--border);border-bottom-left-radius:4px;}
+  .bolha-recebida{align-self:flex-start;background:var(--field);border:1px solid var(--border);border-bottom-left-radius:4px;}
   .bolha-enviada{align-self:flex-end;background:rgba(201,168,76,0.16);border:1px solid rgba(201,168,76,0.4);border-bottom-right-radius:4px;color:var(--txt);}
   .bolha-hora{display:block;margin-top:4px;font-size:10px;color:var(--muted);text-align:right;}
   .empty{padding:40px;text-align:center;color:var(--muted);}
@@ -78,7 +78,11 @@
     .btn-voltar{display:inline-block;}
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/vivo.css">
+<link rel="stylesheet" href="assets/css/marca.css">
 </head>
 <body>
 
@@ -95,7 +99,7 @@
 
   <div class="app" id="app">
     <header class="top">
-      <h1>💬 Conversas do WhatsApp</h1>
+      <h1><span class="marca-ad" aria-hidden="true">A&amp;D</span>Conversas do WhatsApp</h1>
       <div class="nav-links">
         <a href="index.html">Avaliações</a>
         <a href="crm.html">CRM</a>

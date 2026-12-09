@@ -6,7 +6,7 @@
 <title>Instalação — A Casa & Designer</title>
 
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0d0d0d">
+<meta name="theme-color" content="#0c1a2e">
 <link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/images/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
@@ -27,8 +27,8 @@
   .login-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;width:100%;max-width:360px;}
   .login-box h1{font-size:20px;color:var(--gold);margin:0 0 4px;text-align:center;}
   .login-box p{font-size:13px;color:var(--muted);margin:0 0 24px;text-align:center;}
-  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:#000;color:var(--txt);font-size:14px;}
-  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:#000;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
+  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
+  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
   .login-err{color:#e35b5b;font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
 
   .app{display:none;}
@@ -68,7 +68,7 @@
   .status-perdido{background:rgba(227,91,91,0.15);color:#e35b5b;}
 
   .prog-wrap{display:flex;flex-direction:column;gap:5px;min-width:160px;}
-  .prog-bar{background:#000;border:1px solid var(--border);border-radius:6px;height:8px;overflow:hidden;}
+  .prog-bar{background:var(--field);border:1px solid var(--border);border-radius:6px;height:8px;overflow:hidden;}
   .prog-fill{height:100%;background:var(--gold);border-radius:6px;transition:width .3s;}
   .prog-fill.completo{background:#5ac878;}
   .prog-label{font-size:11px;color:var(--muted);}
@@ -85,7 +85,11 @@
   .loading{padding:40px;text-align:center;color:var(--muted);}
   .empty{padding:40px;text-align:center;color:var(--muted);}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/vivo.css">
+<link rel="stylesheet" href="assets/css/marca.css">
 </head>
 <body>
 
@@ -102,7 +106,7 @@
 
   <div class="app" id="app">
     <header class="top">
-      <h1>🔧 Instalação</h1>
+      <h1><span class="marca-ad" aria-hidden="true">A&amp;D</span>Instalação</h1>
       <div class="nav-links">
         <a href="index.html">Avaliações</a>
         <a href="crm.html">CRM</a>
