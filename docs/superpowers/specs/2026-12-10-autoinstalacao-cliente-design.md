@@ -82,7 +82,9 @@ Cada passo tem um texto curto de "como fazer". O texto vira também o novo manua
 
 ## Envio do e-mail
 
-Botão abre o Gmail (link de composição) com tudo preenchido; o Paulo envia da própria conta. Grátis, sem configurar servidor de e-mail. Automatizar depois (função no Supabase + serviço de e-mail) é outra tarefa.
+Remetente oficial: **contato@acasaedesigner.com** (caixa de e-mail da Hostinger, decidido pelo Paulo em 10/12/2026) — é o e-mail comercial e de contato.
+
+O botão "Enviar manual" abre um e-mail já preenchido (destinatário, assunto, texto) pelo link padrão de e-mail (`mailto:`) e oferece também "Copiar texto", para colar no webmail da Hostinger (mail.hostinger.com) caso o computador abra outro programa. O Paulo envia da caixa contato@. Grátis, sem configurar servidor. Automatizar o envio (função no Supabase usando o SMTP da Hostinger) é outra tarefa. *(Escolha do Claude: mailto + copiar, porque o webmail da Hostinger não aceita e-mail pré-preenchido por link.)*
 
 ## Frente 2 — textos (depois da Frente 1)
 
@@ -98,7 +100,8 @@ Os 30 dias sem mensalidade começam quando o dono marca o passo 8 "Cardápio fun
 ## Valores e QR Codes (decididos pelo Paulo em 10/12/2026)
 
 - Sem entrada: o cliente não paga nada durante os 30 dias. Se desistir dentro deles, não paga nada.
-- Se continuar: paga a implantação inteira (Profissional R$ 2.000 / Premium R$ 3.000) em até 3 vezes, e a mensalidade (R$ 300 / R$ 450) começa ao fim dos 30 dias. Contrato de 6 meses, renovação automática (mantido).
+- Se continuar: paga a implantação (Profissional R$ 2.000 / Premium R$ 3.000) **à vista ou em até 3 vezes**, à escolha do cliente.
+- Mensalidade (R$ 300 / R$ 450): começa ao fim dos 30 dias de carência, **independente** de a implantação ter sido parcelada. Linha do tempo máxima: assinatura → até 15 dias para instalar → 30 dias de carência → 1ª mensalidade (no máximo 45 dias após a assinatura). Contrato de 6 meses, renovação automática (mantido).
 - QR Codes: o dono baixa o PDF na aba Documentos do portal e imprime ele mesmo. O Paulo gera o PDF antes de liberar (item interno "QR Codes gerados").
 
 ## Deixado para quem constrói
