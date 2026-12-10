@@ -110,6 +110,11 @@
     estado.numMesas = (r.data && r.data.num_mesas) || 0;
 
     await recarregar();
+    // O tempo real precisa do login ANTES de assinar o canal; sem isso o banco
+    // trata a tela como visitante e não manda nenhum pedido (só a recarga de 60 s).
+    var sessao = await sb.auth.getSession();
+    var token = sessao.data && sessao.data.session && sessao.data.session.access_token;
+    if (token && sb.realtime && sb.realtime.setAuth) await sb.realtime.setAuth(token);
     conectar();
     pedirTelaAcesa();
     timerRelogio = setInterval(function () { cfg.render(estado); }, 30000);   // atualiza "há X min"

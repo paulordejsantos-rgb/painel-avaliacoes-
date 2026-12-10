@@ -14,6 +14,7 @@ function montar(opcoes = {}) {
     addEventListener() {}, setAttribute() {}, classList: { toggle: () => false },
   });
   const canais = [];
+  const ordem = [];
   let falharCarga = opcoes.falharCarga || 0;
   const consulta = () => {
     const q = {
@@ -27,11 +28,12 @@ function montar(opcoes = {}) {
     return q;
   };
   const sb = {
-    auth: { getSession: async () => ({ data: { session: { user: { id: 'u' } } } }), signOut: async () => {} },
+    auth: { getSession: async () => ({ data: { session: { user: { id: 'u' }, access_token: 'TOKEN-DO-LOGIN' } } }), signOut: async () => {} },
+    realtime: { setAuth: async (t) => { ordem.push('setAuth:' + t); } },
     rpc: async () => ({ data: true, error: null }),
     from: consulta,
     channel(nome) {
-      const ch = { nome, cb: null, on() { return ch; }, subscribe(cb) { ch.cb = cb; return ch; } };
+      const ch = { nome, cb: null, on() { return ch; }, subscribe(cb) { ordem.push('subscribe'); ch.cb = cb; return ch; } };
       canais.push(ch);
       return ch;
     },
@@ -52,7 +54,7 @@ function montar(opcoes = {}) {
   ctx.window.document = ctx.document;
   vm.createContext(ctx);
   vm.runInContext(CODIGO, ctx);
-  return { window, canais, el };
+  return { window, canais, el, ordem };
 }
 
 const espera = ms => new Promise(r => setTimeout(r, ms));
@@ -79,4 +81,12 @@ test('a faixa "Sem conexão" some quando uma recarga dá certo', async (t) => {
   el('op-faixa').hidden = false;          // uma recarga anterior falhou e mostrou a faixa
   await window.OperacaoTela.recarregar();
   assert.strictEqual(el('op-faixa').hidden, true);
+});
+
+test('o canal em tempo real recebe o login antes de assinar (senão o banco trata como visitante)', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
+  const { window, ordem } = montar();
+  await window.iniciarTelaOperacao({ restaurante: 'Pizzaria Premium', tela: 'caixa', titulo: 'Caixa', render() {} });
+  for (let i = 0; i < 100; i++) await Promise.resolve();
+  assert.deepStrictEqual(ordem.slice(0, 2), ['setAuth:TOKEN-DO-LOGIN', 'subscribe']);
 });
