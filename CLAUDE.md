@@ -63,6 +63,7 @@ Spec: `docs/superpowers/specs/2026-12-10-autoinstalacao-cliente-design.md`. O do
 - Regras (passos, %, prazos, avisos, texto do e-mail) ficam todas em `assets/js/instalacao-cliente.js`, testadas com `npm test`. Os 8 ids dos passos também estão na função SQL: mudou num lugar, mude no outro.
 - Prazos: instalar até 15 dias após `liberado_em`; carência de 30 dias a partir do passo "Cardápio funcionando" (ou do fim dos 15 dias, o que vier antes); aviso de parado após 7 dias sem atividade; aviso quando faltam 5 dias para o fim da carência.
 - Migração: `migracoes/2026-12-10_instalacao_cliente.sql` (aplicada em 10/12/2026; desfazer com `_ROLLBACK.sql`).
+- Reforço (`migracoes/2026-12-10_instalacao_cliente_reforco.sql`, aplicado em 10/12/2026, teste em `migracoes/testes/`): índice único `leads_restaurante_unico` (um lead por restaurante) e `marcar_passo_instalacao` só grava com `liberado_em` preenchido.
 - Restaurante novo: a lista de nomes do CHECK também está em `instalacao_cliente.restaurante` e `leads.restaurante`, e o slug do portal em `SLUG_POR_RESTAURANTE` de `instalacao-cliente.js` (além de `index.html` e `instalacao.html`).
 
 ## Como testar sem senha
