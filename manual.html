@@ -230,7 +230,14 @@
           <div><h3>Instalação</h3><span class="tag">instalacao.html</span></div>
         </div>
         <span class="quem">Admin e Colaborador</span>
-        <p>Acompanha o progresso de implantação do cardápio digital em cada cliente fechado: <em>não iniciado</em>, <em>em andamento</em> ou <em>concluído</em>. A instalação é 100% remota — não exige visita presencial nem custo extra para o cliente.</p>
+        <p>Acompanha a instalação de cada cliente. Quem instala é o próprio dono, seguindo os 8 passos da aba Instalação do portal dele; aqui você vê o progresso de cada um.</p>
+        <ul>
+          <li><strong>Enviar manual</strong> (só admin) — depois do contrato assinado e do login do dono criado, abra a linha do cliente e clique. O painel pede o portal do restaurante e o e-mail do dono, libera a instalação e mostra o e-mail pronto: <em>Abrir no e-mail</em> ou <em>Copiar texto</em> para colar no webmail. Envie de contato@acasaedesigner.com. A senha vai separada, pelo WhatsApp.</li>
+          <li><strong>Instalação do cliente</strong> — coluna com "X/8 passos" e a data de cada passo ao abrir a linha.</li>
+          <li><strong>Prazos</strong> — o dono tem até 15 dias para instalar. Os 30 dias sem mensalidade começam quando ele marca "Cardápio funcionando" (ou ao fim dos 15 dias, o que vier antes).</li>
+          <li><strong>Avisos</strong> — "Parado há 7+ dias — ligar" e "Carência acaba em até 5 dias". O cartão <em>Precisam de atenção</em> conta esses clientes.</li>
+          <li><strong>Checklist interno</strong> — o que é seu: antes de liberar (cardápio, QR Codes, contrato, login, manual) e acompanhamento (follow-up, cobrança para o fim dos 30 dias).</li>
+        </ul>
       </div>
 
       <div class="sec" id="documentos">
@@ -304,9 +311,10 @@
         <p>Cada restaurante cliente tem seu próprio login (e-mail e senha), diferente do login de admin. Ao entrar, cai numa versão enxuta do painel, só com o que é dele:</p>
         <ul>
           <li><strong>Avaliações</strong> — só as avaliações do próprio restaurante.</li>
-          <li><strong>Documentos</strong> — só os próprios documentos, em modo leitura (sem enviar ou excluir).</li>
+          <li><strong>Documentos</strong> — só os próprios documentos, em modo leitura (sem enviar ou excluir). É daqui que o dono baixa o PDF dos QR Codes.</li>
+          <li><strong>Instalação</strong> — o guia com os 8 passos, que o dono marca conforme termina, com o prazo para instalar e as datas dos 30 dias sem mensalidade. Aparece liberado depois que você clica em <em>Enviar manual</em>.</li>
         </ul>
-        <p>O endereço é <code>/&lt;nome-do-restaurante&gt;/</code> dentro do próprio Painel A&D (ex.: <code>painel-avaliacoes-one.vercel.app/bistro-elegante/</code>) — importante não confundir com o cardápio digital público do restaurante, que é um site separado (veja abaixo).</p>
+        <p>O endereço é <code>/&lt;nome-do-restaurante&gt;/</code> dentro do próprio Painel A&D (ex.: <code>painel.acasaedesigner.com/bistro-elegante/</code>) — importante não confundir com o cardápio digital público do restaurante, que é um site separado (veja abaixo).</p>
         <div class="nota">Login e senha de cada restaurante são cadastrados manualmente pelo admin no Supabase; o cliente não se cadastra sozinho.</div>
       </div>
 
