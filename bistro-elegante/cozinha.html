@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c1a2e">
+<title>Cozinha — Bistrô Elegante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/css/marca.css">
+<link rel="stylesheet" href="/assets/css/operacao.css">
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="/assets/js/operacao.js"></script>
+<script src="/assets/js/operacao-telas.js"></script>
+</head>
+<body>
+<div id="op-raiz"></div>
+
+<script>
+(function () {
+  'use strict';
+  var RESTAURANTE = 'Bistrô Elegante';
+  var ATENCAO_MIN = 15, ATRASO_MIN = 25;
+  var OP = window.Operacao;
+  var T = window.OperacaoTela;
+  var esc = T.esc;
+  var ocupado = false;
+
+  function render(estado) {
+    var el = document.getElementById('op-conteudo');
+    if (!el) return;
+    var agora = new Date();
+    var fila = estado.pedidos
+      .filter(function (p) { return p.estado === 'recebido' || p.estado === 'preparando'; })
+      .sort(function (a, b) { return new Date(a.criado_em) - new Date(b.criado_em); });
+
+    if (!fila.length) {
+      el.innerHTML = '<h2 class="op-secao-titulo">Pedidos na fila</h2><p class="op-vazio">Nenhum pedido esperando. Os novos aparecem aqui sozinhos.</p>';
+      return;
+    }
+
+    el.innerHTML = '<h2 class="op-secao-titulo">Pedidos na fila (' + fila.length + ')</h2><div class="op-fila">' +
+      fila.map(function (p) {
+        var min = OP.minutosDesde(p.criado_em, agora);
+        var classe = min >= ATRASO_MIN ? ' atrasado' : (min >= ATENCAO_MIN ? ' atencao' : '');
+        var botao = p.estado === 'recebido'
+          ? '<button type="button" class="op-btn secundario" data-de="recebido" data-id="' + esc(p.id) + '">Começar</button>'
+          : '<button type="button" class="op-btn" data-de="preparando" data-id="' + esc(p.id) + '">Pronto</button>';
+        return '<article class="op-cartao' + classe + '" aria-label="Mesa ' + esc(p.mesa) + ', esperando há ' + min + ' minutos">' +
+          '<div class="op-cartao-topo"><span class="op-cartao-mesa">Mesa ' + esc(p.mesa) + '</span>' +
+          '<span class="op-espera">' + min + ' min</span></div>' +
+          '<span class="op-estado ' + esc(p.estado) + '">' + esc(OP.ROTULO_ESTADO[p.estado]) + '</span>' +
+          '<ul class="op-itens">' + (p.itens || []).map(function (it) {
+            return '<li><b>' + esc(it.qtd) + '×</b> ' + esc(it.nome) + (it.obs ? '<span class="op-obs">Obs.: ' + esc(it.obs) + '</span>' : '') + '</li>';
+          }).join('') + '</ul>' + botao + '</article>';
+      }).join('') + '</div>';
+  }
+
+  document.addEventListener('click', async function (e) {
+    var btn = e.target.closest('.op-cartao button[data-id]');
+    if (!btn || ocupado) return;
+    ocupado = true; btn.disabled = true;
+    try {
+      await T.rpc('avancar_pedido', { p_pedido: btn.dataset.id, p_de: btn.dataset.de });
+      await T.recarregar();
+    } finally { ocupado = false; btn.disabled = false; }
+  });
+
+  iniciarTelaOperacao({ restaurante: RESTAURANTE, tela: 'cozinha', titulo: 'Cozinha', render: render });
+})();
+</script>
+</body>
+</html>
