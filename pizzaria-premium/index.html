@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painel de Avaliações</title>
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="/assets/js/instalacao-cliente.js"></script>
+<script src="/assets/js/portal-instalacao.js"></script>
 <style>
   :root{
     --bg:#0d0d0d; --card:#161616; --border:#2a2a2a; --gold:#C9A84C;
@@ -18,8 +20,8 @@
   .login-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;width:100%;max-width:360px;}
   .login-box h1{font-size:20px;color:var(--gold);margin:0 0 4px;text-align:center;}
   .login-box p{font-size:13px;color:var(--muted);margin:0 0 24px;text-align:center;}
-  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:#000;color:var(--txt);font-size:14px;}
-  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:#000;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
+  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
+  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
   .login-box button:disabled{opacity:0.5;cursor:not-allowed;}
   .login-err{color:#e35b5b;font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
 
@@ -65,6 +67,10 @@
   .empty{padding:40px;text-align:center;color:var(--muted);}
   .loading{padding:40px;text-align:center;color:var(--muted);}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/marca.css">
 </head>
 <body>
 
@@ -85,6 +91,7 @@
       <div class="nav-links">
         <a id="nav-avaliacoes" class="active" onclick="mostrarSecao('avaliacoes')">Avaliações</a>
         <a id="nav-documentos" onclick="mostrarSecao('documentos')">Documentos</a>
+        <a id="nav-instalacao" onclick="mostrarSecao('instalacao')">Instalação</a>
       </div>
       <button onclick="fazerLogout()">Sair</button>
     </header>
@@ -108,6 +115,10 @@
 
       <div id="secao-documentos" style="display:none;">
         <div id="documentos-container" class="loading">Carregando...</div>
+      </div>
+
+      <div id="secao-instalacao" style="display:none;">
+        <div id="instalacao-container" class="loading">Carregando...</div>
       </div>
     </div>
   </div>
@@ -254,6 +265,9 @@ function mostrarSecao(nome){
   document.getElementById('secao-documentos').style.display = nome === 'documentos' ? 'block' : 'none';
   document.getElementById('nav-avaliacoes').classList.toggle('active', nome === 'avaliacoes');
   document.getElementById('nav-documentos').classList.toggle('active', nome === 'documentos');
+  document.getElementById('secao-instalacao').style.display = nome === 'instalacao' ? 'block' : 'none';
+  document.getElementById('nav-instalacao').classList.toggle('active', nome === 'instalacao');
+  if(nome === 'instalacao') carregarInstalacao();
   if(nome === 'documentos' && !documentosCarregados){
     documentosCarregados = true;
     carregarDocumentos();
@@ -317,11 +331,19 @@ async function carregarDocumentos(){
   renderDocumentos(data || []);
 }
 
+let restauranteDoDono = null;
+
+async function carregarInstalacao(){
+  if(!restauranteDoDono) await carregarNomeRestaurante();
+  if(restauranteDoDono) carregarInstalacaoPortal(sb, restauranteDoDono);
+}
+
 async function carregarNomeRestaurante(){
   const { data: { user } } = await sb.auth.getUser();
   if(!user) return;
   const { data } = await sb.from('perfis_restaurante').select('restaurante').eq('user_id', user.id).maybeSingle();
   if(data && data.restaurante){
+    restauranteDoDono = data.restaurante;
     document.getElementById('titulo-header').textContent = '⭐ ' + data.restaurante;
   }
 }

@@ -56,8 +56,17 @@ Painel administrativo estático (HTML + Supabase, hospedado na Vercel). Cada aba
 - Restaurante novo na operação: `insert into public.operacao_restaurantes (restaurante, num_mesas, demonstracao) values (...)` (com OK do Paulo) + páginas `/<slug>/caixa.html` e `cozinha.html` copiadas trocando o nome.
 - Testar sem senha: abrir a tela local e chamar `OperacaoTela.mostrarParaTeste({ numMesas: 12, comandas: [...], pedidos: [...], avisos: [...] })`.
 
+## Autoinstalação do cliente (desde 10/12/2026)
+Spec: `docs/superpowers/specs/2026-12-10-autoinstalacao-cliente-design.md`. O dono instala sozinho; o Paulo acompanha.
+- Fluxo: contrato assinado → login do dono (`/novo-cliente`) → em `instalacao.html`, botão **Enviar manual** (só admin) liga o lead ao restaurante (`leads.restaurante`, `leads.email_dono`), cria a linha em `instalacao_cliente` com `liberado_em` e mostra o e-mail pronto (abrir no e-mail ou copiar; enviar de contato@acasaedesigner.com; senha vai separada pelo WhatsApp).
+- O dono marca os 8 passos na aba **Instalação** do portal (`assets/js/portal-instalacao.js`). Ele só LÊ a própria linha; grava pela função `marcar_passo_instalacao(p_passo, p_feito)` (security definer, valida restaurante e passo). O aviso do advisor "authenticated pode executar security definer" para essa função é intencional.
+- Regras (passos, %, prazos, avisos, texto do e-mail) ficam todas em `assets/js/instalacao-cliente.js`, testadas com `npm test`. Os 8 ids dos passos também estão na função SQL: mudou num lugar, mude no outro.
+- Prazos: instalar até 15 dias após `liberado_em`; carência de 30 dias a partir do passo "Cardápio funcionando" (ou do fim dos 15 dias, o que vier antes); aviso de parado após 7 dias sem atividade; aviso quando faltam 5 dias para o fim da carência.
+- Migração: `migracoes/2026-12-10_instalacao_cliente.sql` (aplicada em 10/12/2026; desfazer com `_ROLLBACK.sql`).
+- Restaurante novo: a lista de nomes do CHECK também está em `instalacao_cliente.restaurante` e `leads.restaurante`, e o slug do portal em `SLUG_POR_RESTAURANTE` de `instalacao-cliente.js` (além de `index.html` e `instalacao.html`).
+
 ## Como testar sem senha
 O login usa Supabase Auth. Para ver a tela localmente: `python -m http.server`, abrir a página, esconder `#login-wrap`, mostrar `#app`, chamar `montarFiltroRestaurantes()` e preencher `todasAvaliacoes` com dados de exemplo + `aplicarFiltros()`.
 
 ## Armadilha: service worker
-`sw.js` usa cache "stale-while-revalidate" nas páginas admin. Após editar uma página, o navegador pode mostrar a versão antiga uma vez. Em testes, desregistre o SW e limpe o cache. Ao mudar muito, suba `CACHE_NAME` (hoje `painel-ad-v4`); o pré-cache já usa `cache:'reload'` para não pegar cópia velha do cache HTTP. Observação: `central.html` e `instalacao.html` não estão em `PRECACHE_URLS`/`ADMIN_PATHS`.
+`sw.js` usa cache "stale-while-revalidate" nas páginas admin. Após editar uma página, o navegador pode mostrar a versão antiga uma vez. Em testes, desregistre o SW e limpe o cache. Ao mudar muito, suba `CACHE_NAME` (hoje `painel-ad-v17`); o pré-cache já usa `cache:'reload'` para não pegar cópia velha do cache HTTP. Observação: `central.html` não está em `PRECACHE_URLS`/`ADMIN_PATHS`. O SW só serve páginas admin e `/assets/images/`; scripts e CSS vêm sempre da rede.

@@ -136,3 +136,29 @@ html.a11y-contraste {
 }
 html.a11y-contraste body { background: #fff; }
 html.a11y-contraste header.top { background: #fff; }
+
+/* ---------- Instalação do cliente (portal e painel) ---------- */
+#instalacao-container, .inst-topo, .inst-passos, .inst-datas { text-align: left; }
+.inst-topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+.inst-topo h2 { margin: 0 0 6px; font-size: 24px; }
+.inst-topo p { margin: 0; color: var(--muted); font-size: 14px; }
+.inst-prog { min-width: 220px; font-size: 13px; }
+.inst-barra { height: 10px; border-radius: 99px; background: var(--field); overflow: hidden; margin-top: 8px; }
+.inst-barra span { display: block; height: 100%; background: var(--gold-grad); border-radius: 99px; transition: width .4s ease; }
+.inst-datas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.inst-datas div { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+.inst-datas span { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+.inst-datas strong { color: var(--gold-light); font-size: 16px; }
+.inst-passos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.inst-passo label { display: flex; align-items: flex-start; gap: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; cursor: pointer; transition: border-color .15s ease; }
+.inst-passo label:hover { border-color: var(--gold); }
+.inst-passo input { width: 20px; height: 20px; min-width: 20px; margin-top: 4px; accent-color: var(--gold); cursor: pointer; }
+.inst-num { width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background: var(--field); color: var(--gold-light); display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; }
+.inst-txt strong { display: block; font-size: 15px; margin-bottom: 4px; }
+.inst-txt small { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.inst-passo.feito label { border-color: rgba(201, 168, 76, .45); }
+.inst-passo.feito .inst-num { background: var(--gold-grad); color: var(--on-gold); }
+.inst-passo.feito .inst-txt strong { color: var(--gold-light); }
+.inst-vazio { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; }
+.inst-vazio h3 { margin: 0 0 8px; }
+.inst-vazio p { margin: 0; color: var(--muted); line-height: 1.6; }
