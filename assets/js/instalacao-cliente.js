@@ -108,11 +108,26 @@
     return {
       assunto: assunto,
       corpo: corpo,
-      mailto: 'mailto:' + dados.emailDono + '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo)
+      mailto: 'mailto:' + encodeURIComponent(dados.emailDono).replace(/%40/g, '@') + '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo)
     };
   }
 
+  // Confere os dados do dono antes de liberar. Devolve a mensagem de erro ou null.
+  function validarDadosDono(o) {
+    if (!o.restaurante) return 'Escolha o portal do restaurante.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email || '')) return 'Informe um e-mail válido.';
+    var lead = o.leads.filter(function (l) { return l.id === o.leadId; })[0] || {};
+    var reg = lead.restaurante && o.instPorRest[lead.restaurante];
+    if (reg && reg.liberado_em && lead.restaurante !== o.restaurante) {
+      return 'A instalação deste cliente já foi liberada no portal ' + lead.restaurante + '. O portal não pode ser trocado.';
+    }
+    var outro = o.leads.filter(function (l) { return l.id !== o.leadId && l.restaurante === o.restaurante; })[0];
+    if (outro) return 'Este portal já está ligado a outro cliente: ' + (outro.nome_restaurante || outro.nome_contato || 'sem nome') + '.';
+    return null;
+  }
+
   var api = {
+    validarDadosDono: validarDadosDono,
     PASSOS_CLIENTE: PASSOS_CLIENTE,
     SLUG_POR_RESTAURANTE: SLUG_POR_RESTAURANTE,
     urlPortal: urlPortal,

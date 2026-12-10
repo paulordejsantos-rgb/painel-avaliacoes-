@@ -82,3 +82,33 @@ test('emailManual monta assunto, corpo e mailto codificado', () => {
   assert.ok(e.mailto.startsWith('mailto:ana@x.com?subject='));
   assert.ok(e.mailto.includes('Peso%20%26%20Sabor'));
 });
+
+test('validarDadosDono pede portal e e-mail válidos', () => {
+  const base = { leads: [{ id: 'a' }], leadId: 'a', instPorRest: {} };
+  assert.equal(IC.validarDadosDono({ ...base, restaurante: '', email: 'a@b.com' }), 'Escolha o portal do restaurante.');
+  assert.equal(IC.validarDadosDono({ ...base, restaurante: 'Peso & Sabor', email: 'joao@x' }), 'Informe um e-mail válido.');
+  assert.equal(IC.validarDadosDono({ ...base, restaurante: 'Peso & Sabor', email: 'joao@x.com' }), null);
+});
+
+test('validarDadosDono recusa portal já ligado a outro cliente', () => {
+  const leads = [{ id: 'a', restaurante: null }, { id: 'b', nome_restaurante: 'Casa B', restaurante: 'Peso & Sabor' }];
+  assert.equal(
+    IC.validarDadosDono({ leads, leadId: 'a', restaurante: 'Peso & Sabor', email: 'x@y.com', instPorRest: {} }),
+    'Este portal já está ligado a outro cliente: Casa B.'
+  );
+  assert.equal(IC.validarDadosDono({ leads, leadId: 'b', restaurante: 'Peso & Sabor', email: 'x@y.com', instPorRest: {} }), null);
+});
+
+test('validarDadosDono não deixa trocar o portal depois de liberado', () => {
+  const leads = [{ id: 'a', restaurante: 'Bistrô Elegante' }];
+  const instPorRest = { 'Bistrô Elegante': { liberado_em: '2026-12-01T12:00:00Z' } };
+  assert.match(
+    IC.validarDadosDono({ leads, leadId: 'a', restaurante: 'Peso & Sabor', email: 'x@y.com', instPorRest }),
+    /já foi liberada no portal Bistrô Elegante/
+  );
+  assert.equal(IC.validarDadosDono({ leads, leadId: 'a', restaurante: 'Bistrô Elegante', email: 'novo@y.com', instPorRest }), null);
+});
+
+test('emailManual codifica o destinatário no mailto', () => {
+  assert.ok(IC.emailManual({ restaurante: 'Peso & Sabor', nomeContato: 'Ana', emailDono: 'a+b@x.com' }).mailto.startsWith('mailto:a%2Bb@x.com?subject='));
+});

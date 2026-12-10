@@ -487,25 +487,29 @@ function fecharModalManual(){
 function abrirEnviarManual(leadId){
   const l = leads.find(x => x.id === leadId);
   if(!l) return;
-  if(!l.restaurante || !l.email_dono) mostrarFormDono(l);
-  else liberarEMostrarEmail(l);
+  mostrarFormDono(l);
   document.getElementById('modal-manual').classList.add('open');
 }
 
+// Passo 1: conferir (ou preencher) portal e e-mail do dono. Nada é liberado aqui.
 function mostrarFormDono(l){
+  const reg = regCliente(l);
+  const liberado = reg && reg.liberado_em;
   const opcoes = RESTAURANTES.map(r =>
     `<option value="${esc(r)}" ${l.restaurante === r ? 'selected' : ''}>${esc(r)}</option>`).join('');
-  document.getElementById('mm-titulo').textContent = 'Dados do dono — ' + (l.nome_restaurante || l.nome_contato || '');
+  document.getElementById('mm-titulo').textContent = (liberado ? 'Reenviar manual — ' : 'Enviar manual — ') + (l.nome_restaurante || l.nome_contato || '');
   document.getElementById('mm-corpo').innerHTML = `
-    <p>Para enviar o manual, ligue este cliente ao portal dele e informe o e-mail de login do dono.</p>
+    <p>${liberado
+      ? 'A instalação foi liberada em ' + dataBR(reg.liberado_em) + '. Reenviar não muda essa data. Confira o e-mail do dono.'
+      : 'Confira o portal do restaurante e o e-mail de login do dono. A instalação só é liberada quando você abrir ou copiar o e-mail.'}</p>
     <label for="mm-rest">Portal do restaurante</label>
-    <select id="mm-rest"><option value="">Escolha…</option>${opcoes}</select>
+    <select id="mm-rest" ${liberado ? 'disabled' : ''}><option value="">Escolha…</option>${opcoes}</select>
     <label for="mm-email">E-mail de login do dono</label>
     <input id="mm-email" type="email" value="${esc(l.email_dono || '')}" placeholder="dono@restaurante.com.br">
     <div class="modal-err" id="mm-err"></div>
     <div class="modal-actions">
       <button onclick="fecharModalManual()">Cancelar</button>
-      <button class="principal" id="mm-salvar" onclick="salvarDadosDono('${l.id}')">Salvar e continuar</button>
+      <button class="principal" id="mm-salvar" onclick="salvarDadosDono('${l.id}')">Continuar</button>
     </div>`;
 }
 
@@ -514,49 +518,31 @@ async function salvarDadosDono(leadId){
   const restaurante = document.getElementById('mm-rest').value;
   const email = document.getElementById('mm-email').value.trim();
   const err = document.getElementById('mm-err');
-  if(!restaurante){ err.textContent = 'Escolha o portal do restaurante.'; return; }
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent = 'Informe um e-mail válido.'; return; }
-  document.getElementById('mm-salvar').disabled = true;
-  const { error } = await sb.from('leads').update({ restaurante, email_dono: email }).eq('id', leadId);
-  if(error){
-    document.getElementById('mm-salvar').disabled = false;
-    err.textContent = 'Não foi possível salvar: ' + error.message;
-    return;
-  }
-  l.restaurante = restaurante;
-  l.email_dono = email;
-  liberarEMostrarEmail(l);
-}
-
-async function liberarEMostrarEmail(l){
-  document.getElementById('mm-titulo').textContent = 'Enviar manual — ' + l.restaurante;
-  document.getElementById('mm-corpo').innerHTML = '<p>Liberando a instalação…</p>';
-
-  // Libera a instalação (só na primeira vez; reenviar não muda a data).
-  let reg = instPorRest[l.restaurante];
-  if(!reg || !reg.liberado_em){
-    const agora = new Date().toISOString();
-    const r = reg
-      ? await sb.from('instalacao_cliente').update({ liberado_em: agora }).eq('restaurante', l.restaurante).select().single()
-      : await sb.from('instalacao_cliente').insert({ restaurante: l.restaurante, liberado_em: agora }).select().single();
-    if(r.error){
-      document.getElementById('mm-corpo').innerHTML = `<p class="modal-err">Não foi possível liberar: ${esc(r.error.message)}</p>
-        <div class="modal-actions"><button onclick="fecharModalManual()">Fechar</button></div>`;
+  const erro = IC.validarDadosDono({ leads, leadId, restaurante, email, instPorRest });
+  if(erro){ err.textContent = erro; return; }
+  if(l.restaurante !== restaurante || l.email_dono !== email){
+    document.getElementById('mm-salvar').disabled = true;
+    const { error } = await sb.from('leads').update({ restaurante, email_dono: email }).eq('id', leadId);
+    if(error){
+      document.getElementById('mm-salvar').disabled = false;
+      err.textContent = 'Não foi possível salvar: ' + error.message;
       return;
     }
-    instPorRest[l.restaurante] = r.data;
+    l.restaurante = restaurante;
+    l.email_dono = email;
+    renderTabela();
   }
+  mostrarEmail(l);
+}
 
-  if(!(l.checklist_instalacao || {}).manual_enviado){
-    const novo = { ...(l.checklist_instalacao || {}), manual_enviado: true };
-    const { error } = await sb.from('leads').update({ checklist_instalacao: novo }).eq('id', l.id);
-    if(!error) l.checklist_instalacao = novo;
-  }
-
+// Passo 2: mostrar o e-mail. A liberação acontece ao abrir ou copiar.
+function mostrarEmail(l){
   const e = IC.emailManual({ restaurante: l.restaurante, nomeContato: l.nome_contato, emailDono: l.email_dono });
   window.__emailManual = e;
+  window.__leadManual = l.id;
+  document.getElementById('mm-titulo').textContent = 'Enviar manual — ' + l.restaurante;
   document.getElementById('mm-corpo').innerHTML = `
-    <p>Instalação liberada. Envie este e-mail de <strong>contato@acasaedesigner.com</strong> para <strong>${esc(l.email_dono)}</strong>. A senha vai separada, pelo WhatsApp.</p>
+    <p>Envie este e-mail de <strong>contato@acasaedesigner.com</strong> para <strong>${esc(l.email_dono)}</strong>. A senha vai separada, pelo WhatsApp. Ao abrir ou copiar, a instalação fica liberada para o dono.</p>
     <label for="mm-assunto">Assunto</label>
     <input id="mm-assunto" readonly value="${esc(e.assunto)}">
     <label for="mm-texto">Mensagem</label>
@@ -565,10 +551,40 @@ async function liberarEMostrarEmail(l){
     <div class="modal-actions">
       <button onclick="fecharModalManual()">Fechar</button>
       <button onclick="copiarEmailManual()">Copiar texto</button>
-      <button class="principal" onclick="location.href = window.__emailManual.mailto">Abrir no e-mail</button>
+      <button class="principal" onclick="abrirEmailManual()">Abrir no e-mail</button>
     </div>`;
+}
+
+// Libera a instalação (só na primeira vez) e marca "manual enviado".
+async function registrarEnvio(){
+  const l = leads.find(x => x.id === window.__leadManual);
+  const msg = document.getElementById('mm-err');
+  let reg = instPorRest[l.restaurante];
+  if(!reg || !reg.liberado_em){
+    const agora = new Date().toISOString();
+    const r = reg
+      ? await sb.from('instalacao_cliente').update({ liberado_em: agora }).eq('restaurante', l.restaurante).select().single()
+      : await sb.from('instalacao_cliente').insert({ restaurante: l.restaurante, liberado_em: agora }).select().single();
+    if(r.error){
+      msg.style.color = '';
+      msg.textContent = 'O e-mail foi preparado, mas não consegui liberar a instalação: ' + r.error.message;
+      return false;
+    }
+    instPorRest[l.restaurante] = r.data;
+  }
+  if(!(l.checklist_instalacao || {}).manual_enviado){
+    const novo = { ...(l.checklist_instalacao || {}), manual_enviado: true };
+    const { error } = await sb.from('leads').update({ checklist_instalacao: novo }).eq('id', l.id);
+    if(!error) l.checklist_instalacao = novo;
+  }
   renderStats();
   renderTabela();
+  return true;
+}
+
+async function abrirEmailManual(){
+  const mailto = window.__emailManual.mailto;
+  if(await registrarEnvio()) location.href = mailto;
 }
 
 async function copiarEmailManual(){
@@ -591,10 +607,17 @@ async function copiarEmailManual(){
   if(copiou){
     msg.style.color = '#5ac878';
     msg.textContent = 'Texto copiado. Cole no webmail da Hostinger.';
+    if(await registrarEnvio()){
+      msg.style.color = '#5ac878';
+      msg.textContent = 'Texto copiado e instalação liberada. Cole no webmail da Hostinger.';
+    }
   }else{
     document.getElementById('mm-texto').select();
     msg.style.color = '';
-    msg.textContent = 'Não consegui copiar sozinho. O texto está selecionado: use Ctrl+C.';
+    const ok = await registrarEnvio();
+    document.getElementById('mm-texto').select();
+    msg.style.color = '';
+    msg.textContent = 'Não consegui copiar sozinho. O texto está selecionado: use Ctrl+C.' + (ok ? ' A instalação já está liberada.' : '');
   }
 }
 
