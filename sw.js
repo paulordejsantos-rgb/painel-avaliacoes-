@@ -1,10 +1,11 @@
-const CACHE_NAME = 'painel-ad-v16';
+const CACHE_NAME = 'painel-ad-v17';
 
 const PRECACHE_URLS = [
   './index.html',
   './crm.html',
   './financeiro.html',
   './leads.html',
+  './instalacao.html',
   './documentos.html',
   './manual.html',
   './notificacoes.html',
@@ -22,7 +23,7 @@ const PRECACHE_URLS = [
 // Só o painel administrativo faz parte deste PWA — as páginas públicas
 // (avaliar.html, portais dos restaurantes) ficam de fora do cache para
 // nunca servir uma versão desatualizada para clientes/convidados.
-const ADMIN_PATHS = ['/', '/index.html', '/crm.html', '/financeiro.html', '/leads.html', '/documentos.html', '/manual.html', '/notificacoes.html', '/whatsapp.html', '/manifest.json'];
+const ADMIN_PATHS = ['/', '/index.html', '/crm.html', '/financeiro.html', '/leads.html', '/instalacao.html', '/documentos.html', '/manual.html', '/notificacoes.html', '/whatsapp.html', '/manifest.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
