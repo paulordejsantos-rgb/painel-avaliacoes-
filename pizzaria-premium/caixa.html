@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c1a2e">
+<title>Caixa — Pizzaria Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/css/marca.css">
+<link rel="stylesheet" href="/assets/css/operacao.css">
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="/assets/js/operacao.js"></script>
+<script src="/assets/js/operacao-telas.js"></script>
+</head>
+<body>
+<div id="op-raiz"></div>
+
+<dialog class="op-dialogo" id="dlg-mesa" aria-labelledby="dlg-mesa-titulo">
+  <div class="op-dialogo-topo">
+    <h2 id="dlg-mesa-titulo">Mesa</h2>
+    <button type="button" class="op-btn-sec" data-acao="fechar-dialogo">Voltar</button>
+  </div>
+  <div class="op-dialogo-corpo" id="dlg-mesa-corpo"></div>
+  <div class="op-dialogo-rodape" id="dlg-mesa-rodape"></div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var RESTAURANTE = 'Pizzaria Premium';
+  var OP = window.Operacao;
+  var T = window.OperacaoTela;
+  var esc = T.esc;
+  var ultimo = null;          // último estado recebido
+  var mesaAberta = null;      // número da mesa cujo detalhe está aberto
+  var ocupado = false;
+
+  function pedidosDaComanda(id) { return ultimo.pedidos.filter(function (p) { return p.comanda_id === id; }); }
+  function comandaDaMesa(m) { return ultimo.comandas.find(function (c) { return c.mesa === m; }); }
+  function nomeAviso(t) { return t === 'conta' ? 'pediu a conta' : 'chama o garçom'; }
+
+  function itensHtml(itens) {
+    return '<ul class="op-itens">' + (itens || []).map(function (it) {
+      return '<li>' + esc(it.qtd) + '× ' + esc(it.nome) + (it.obs ? '<span class="op-obs">Obs.: ' + esc(it.obs) + '</span>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  function render(estado) {
+    ultimo = estado;
+    var el = document.getElementById('op-conteudo');
+    if (!el) return;
+    var agora = new Date();
+
+    // Avisos: chamados pendentes + pedidos prontos para levar
+    var linhas = [];
+    estado.avisos.forEach(function (a) {
+      linhas.push('<div class="op-aviso"><div class="op-aviso-txt">Mesa ' + esc(a.mesa) + ' ' + nomeAviso(a.tipo) +
+        '<small>há ' + OP.minutosDesde(a.criado_em, agora) + ' min</small></div>' +
+        '<button type="button" class="op-btn" data-acao="atender" data-id="' + esc(a.id) + '">Atendido</button></div>');
+    });
+    estado.pedidos.filter(function (p) { return p.estado === 'pronto'; }).forEach(function (p) {
+      linhas.push('<div class="op-aviso pronto"><div class="op-aviso-txt">Pedido da mesa ' + esc(p.mesa) + ' está pronto' +
+        '<small>pronto há ' + OP.minutosDesde(p.pronto_em, agora) + ' min</small></div>' +
+        '<button type="button" class="op-btn" data-acao="entregar" data-id="' + esc(p.id) + '">Entregue</button></div>');
+    });
+
+    var grade = OP.gradeMesas(estado.numMesas, estado.comandas, estado.avisos).map(function (g) {
+      if (!g.aberta) {
+        return '<div class="op-mesa"><div class="op-mesa-num">Mesa<b>' + g.mesa + '</b></div>' +
+          '<div class="op-mesa-info">Livre</div>' +
+          '<button type="button" class="op-btn secundario" data-acao="abrir" data-mesa="' + g.mesa + '">Abrir mesa</button></div>';
+      }
+      var c = comandaDaMesa(g.mesa);
+      var peds = pedidosDaComanda(c.id);
+      var prontos = peds.filter(function (p) { return p.estado === 'pronto'; }).length;
+      var selos = '';
+      if (g.avisos) selos += '<span class="op-selo alerta">' + g.avisos + (g.avisos > 1 ? ' chamados' : ' chamado') + '</span>';
+      if (peds.length) selos += '<span class="op-selo">' + peds.length + (peds.length > 1 ? ' pedidos' : ' pedido') + '</span>';
+      if (prontos) selos += '<span class="op-selo ok">' + prontos + ' pronto' + (prontos > 1 ? 's' : '') + '</span>';
+      return '<button type="button" class="op-mesa aberta' + (g.avisos ? ' chamando' : '') + '" data-acao="ver" data-mesa="' + g.mesa + '"' +
+        ' aria-label="Mesa ' + g.mesa + ', aberta, código ' + esc(c.codigo.split('').join(' ')) + '">' +
+        '<div class="op-mesa-num">Mesa<b>' + g.mesa + '</b></div>' +
+        '<div><div class="op-codigo-rotulo">Código da mesa</div><div class="op-codigo">' + esc(c.codigo) + '</div></div>' +
+        '<div class="op-mesa-info">Aberta há ' + OP.minutosDesde(c.aberta_em, agora) + ' min</div>' +
+        '<div class="op-selos">' + selos + '</div></button>';
+    }).join('');
+
+    el.innerHTML =
+      (linhas.length ? '<h2 class="op-secao-titulo">Avisos</h2><div class="op-avisos">' + linhas.join('') + '</div>' : '') +
+      '<h2 class="op-secao-titulo">Mesas</h2>' +
+      (estado.numMesas ? '<div class="op-grade">' + grade + '</div>' : '<p class="op-vazio">Nenhuma mesa configurada para este restaurante.</p>');
+
+    if (mesaAberta != null) renderDetalhe();
+  }
+
+  function renderDetalhe() {
+    var dlg = document.getElementById('dlg-mesa');
+    var c = comandaDaMesa(mesaAberta);
+    if (!c) { fecharDetalhe(); return; }                 // fechada em outro aparelho
+    var peds = pedidosDaComanda(c.id);
+    var soma = peds.reduce(function (s, p) { return s + Number(p.total); }, 0);
+    document.getElementById('dlg-mesa-titulo').textContent = 'Mesa ' + c.mesa + ' · código ' + c.codigo;
+    var valorAtual = document.getElementById('valor-pago');
+    if (valorAtual && document.activeElement === valorAtual && dlg.open) return;   // não atrapalha quem está digitando
+    var valorDigitado = valorAtual ? valorAtual.value : null;
+
+    document.getElementById('dlg-mesa-corpo').innerHTML =
+      (peds.length ? peds.map(function (p) {
+        return '<div class="op-pedido"><div class="op-pedido-topo"><span>' +
+          new Date(p.criado_em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) +
+          ' · ' + OP.formatarBRL(Number(p.total)) + '</span><span class="op-estado ' + esc(p.estado) + '">' +
+          esc(OP.ROTULO_ESTADO[p.estado] || p.estado) + '</span></div>' + itensHtml(p.itens) +
+          (p.estado === 'pronto' ? '<button type="button" class="op-btn" data-acao="entregar" data-id="' + esc(p.id) + '">Marcar entregue</button>' : '') +
+          '</div>';
+      }).join('') : '<p class="op-vazio">Nenhum pedido pelo cardápio ainda.</p>') +
+      '<div class="op-total">Pedidos pelo cardápio: ' + OP.formatarBRL(soma) + '</div>' +
+      '<label class="op-campo">Valor pago (na maquininha ou em dinheiro)' +
+      '<input id="valor-pago" inputmode="decimal" autocomplete="off" value="' +
+      esc(valorDigitado != null ? valorDigitado : soma.toFixed(2).replace('.', ',')) + '"></label>';
+
+    document.getElementById('dlg-mesa-rodape').innerHTML =
+      '<button type="button" class="op-btn perigo" data-acao="fechar-mesa" data-id="' + esc(c.id) + '">Fechar mesa</button>';
+    if (!dlg.open) dlg.showModal();
+  }
+
+  function fecharDetalhe() {
+    mesaAberta = null;
+    var dlg = document.getElementById('dlg-mesa');
+    if (dlg.open) dlg.close();
+  }
+  document.getElementById('dlg-mesa').addEventListener('close', function () { mesaAberta = null; });
+
+  function lerValor(txt) {
+    var t = String(txt || '').trim().replace(/^R\$\s*/, '');
+    if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
+    var v = Number(t);
+    return t !== '' && isFinite(v) && v >= 0 ? Math.round(v * 100) / 100 : null;
+  }
+
+  async function agir(btn) {
+    if (ocupado) return;
+    var acao = btn.dataset.acao;
+    if (acao === 'fechar-dialogo') { fecharDetalhe(); return; }
+    if (acao === 'ver') { mesaAberta = Number(btn.dataset.mesa); renderDetalhe(); return; }
+
+    ocupado = true; btn.disabled = true;
+    try {
+      if (acao === 'abrir') {
+        await T.rpc('abrir_mesa', { p_restaurante: RESTAURANTE, p_mesa: Number(btn.dataset.mesa) });
+      } else if (acao === 'atender') {
+        await T.rpc('atender_aviso', { p_aviso: btn.dataset.id });
+      } else if (acao === 'entregar') {
+        await T.rpc('avancar_pedido', { p_pedido: btn.dataset.id });
+      } else if (acao === 'fechar-mesa') {
+        var c = ultimo.comandas.find(function (x) { return x.id === btn.dataset.id; });
+        var valor = lerValor(document.getElementById('valor-pago').value);
+        if (valor == null) { alert('Informe o valor pago. Ex.: 120,50'); return; }
+        var pendentes = pedidosDaComanda(c.id).filter(function (p) { return p.estado !== 'entregue'; }).length;
+        var msg = pendentes
+          ? pendentes + (pendentes > 1 ? ' pedidos ainda não entregues' : ' pedido ainda não entregue') + ' — fechar a mesa ' + c.mesa + ' mesmo assim?'
+          : 'Fechar a mesa ' + c.mesa + ' com ' + OP.formatarBRL(valor) + ' pagos?';
+        if (!confirm(msg)) return;
+        var ok = await T.rpc('fechar_mesa', { p_comanda: c.id, p_valor_pago: valor });
+        if (ok) fecharDetalhe();
+      }
+      await T.recarregar();
+    } finally {
+      ocupado = false; btn.disabled = false;
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-acao]');
+    if (btn) agir(btn);
+  });
+
+  iniciarTelaOperacao({ restaurante: RESTAURANTE, tela: 'caixa', titulo: 'Caixa', render: render });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+/* ============================================================
+   Telas de operação (Caixa, Cozinha) — sobre marca.css.
+   Botões grandes: uso com pressa e mãos ocupadas.
+   ============================================================ */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--txt); min-height: 100vh; }
+button { font-family: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 2px; }
+
+/* ---------- Login ---------- */
+.op-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.op-login-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card);
+  padding: 32px 28px; width: 100%; max-width: 380px; box-shadow: var(--shadow-card); }
+.op-login-box h1 { margin: 0 0 4px; text-align: center; color: var(--gold); font-size: 24px; }
+.op-login-box p { margin: 0 0 24px; text-align: center; color: var(--muted); }
+.op-login-box input { width: 100%; padding: 14px; margin-bottom: 12px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--field); color: var(--txt); font-size: 16px; }
+.op-login-box button { width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: var(--gold-grad);
+  color: var(--on-gold); font-weight: 700; font-size: 16px; }
+.op-login-erro { color: #ff8a80; text-align: center; margin-top: 12px; min-height: 20px; }
+
+/* ---------- Topo ---------- */
+.op-topo { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; padding: 12px 20px; background: rgba(12, 26, 46, .94);
+  border-bottom: 1px solid var(--border); backdrop-filter: blur(10px); }
+.op-titulo { display: flex; align-items: center; gap: 12px; }
+.op-titulo strong { display: block; font-size: 20px; }
+.op-titulo small { color: var(--muted); font-size: 13px; }
+.op-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.op-btn-sec { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--card); color: var(--txt); font-size: 14px; font-weight: 600; }
+.op-faixa { background: #8a2a1f; color: #fff; text-align: center; padding: 10px; font-weight: 700; }
+
+.op-conteudo { padding: 20px; max-width: 1400px; margin: 0 auto; }
+.op-vazio { color: var(--muted); text-align: center; padding: 40px 0; font-size: 18px; }
+.op-secao-titulo { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
+  margin: 8px 0 12px; font-weight: 600; }
+
+/* ---------- Botões principais ---------- */
+.op-btn { min-height: 52px; padding: 0 18px; border-radius: 12px; border: 0; font-size: 17px; font-weight: 700;
+  background: var(--gold-grad); color: var(--on-gold); }
+.op-btn.secundario { background: var(--card-2); color: var(--txt); border: 1px solid var(--line-strong); }
+.op-btn.perigo { background: #b3412f; color: #fff; }
+.op-btn:disabled { opacity: .5; cursor: wait; }
+
+/* ---------- Avisos (Caixa) ---------- */
+.op-avisos { display: grid; gap: 10px; margin-bottom: 24px; }
+.op-aviso { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #3a2b0c; border: 2px solid var(--gold); border-radius: 14px; padding: 12px 16px; }
+.op-aviso.pronto { background: #0f3a2a; border-color: #3ccf8e; }
+.op-aviso-txt { font-size: 20px; font-weight: 700; }
+.op-aviso-txt small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+
+/* ---------- Grade de mesas (Caixa) ---------- */
+.op-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.op-mesa { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card);
+  padding: 16px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; text-align: left; color: var(--txt); }
+.op-mesa.aberta { border: 2px solid var(--gold); background: var(--card-2); }
+.op-mesa.chamando { animation: op-pulso 1.2s ease-in-out infinite; }
+.op-mesa-num { font-size: 15px; color: var(--muted); font-weight: 600; }
+.op-mesa-num b { font-size: 30px; color: var(--txt); display: block; }
+.op-codigo { font-size: 34px; font-weight: 800; letter-spacing: .18em; color: var(--gold-light);
+  font-variant-numeric: tabular-nums; }
+.op-codigo-rotulo { font-size: 12px; color: var(--muted); }
+.op-mesa-info { font-size: 13px; color: var(--muted); }
+.op-selos { display: flex; gap: 6px; flex-wrap: wrap; }
+.op-selo { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--field); }
+.op-selo.alerta { background: var(--gold); color: var(--on-gold); }
+.op-selo.ok { background: #1f6b4a; color: #fff; }
+.op-mesa .op-btn { margin-top: auto; }
+@keyframes op-pulso { 50% { box-shadow: 0 0 0 6px rgba(201, 168, 76, .35); } }
+@media (prefers-reduced-motion: reduce) { .op-mesa.chamando { animation: none; outline: 3px solid var(--gold); } }
+
+/* ---------- Detalhe da mesa (Caixa) ---------- */
+dialog.op-dialogo { width: min(640px, 94vw); max-height: 90vh; border: 1px solid var(--border); border-radius: var(--radius-card);
+  background: var(--card); color: var(--txt); padding: 0; }
+dialog.op-dialogo::backdrop { background: rgba(0, 0, 0, .65); }
+.op-dialogo-corpo { padding: 20px; overflow: auto; max-height: calc(90vh - 90px); }
+.op-dialogo-topo { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px;
+  border-bottom: 1px solid var(--border); }
+.op-dialogo-topo h2 { margin: 0; font-size: 22px; }
+.op-dialogo-rodape { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; padding: 14px 20px;
+  border-top: 1px solid var(--border); }
+.op-pedido { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: var(--field); }
+.op-pedido-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.op-itens { margin: 0; padding-left: 0; list-style: none; }
+.op-itens li { padding: 3px 0; font-size: 16px; }
+.op-obs { display: block; font-size: 14px; color: var(--gold-light); font-weight: 600; }
+.op-total { font-size: 20px; font-weight: 800; text-align: right; margin: 12px 0; }
+.op-campo { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.op-campo input { padding: 14px; font-size: 22px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--field); color: var(--txt); }
+
+.op-estado { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+.op-estado.recebido { background: #23466e; color: #fff; }
+.op-estado.preparando { background: #8a6a12; color: #fff; }
+.op-estado.pronto { background: #1f6b4a; color: #fff; }
+.op-estado.entregue { background: var(--line-strong); color: var(--txt); }
+
+/* ---------- Cozinha ---------- */
+.op-fila { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.op-cartao { background: var(--card); border: 2px solid var(--border); border-radius: var(--radius-card);
+  padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.op-cartao.atencao { border-color: #e0a526; }
+.op-cartao.atrasado { border-color: #ff5a4a; }
+.op-cartao-topo { display: flex; justify-content: space-between; align-items: baseline; }
+.op-cartao-mesa { font-size: 28px; font-weight: 800; }
+.op-espera { font-size: 18px; font-weight: 700; color: var(--muted); }
+.op-cartao.atencao .op-espera { color: #f2c14e; }
+.op-cartao.atrasado .op-espera { color: #ff8a80; }
+.op-cartao .op-itens li { font-size: 20px; }
+.op-cartao .op-btn { margin-top: auto; min-height: 60px; font-size: 20px; }
+
+/* ---------- Alto contraste ---------- */
+body.hc { background: #000 !important; color: #fff; }
+body.hc .op-topo, body.hc .op-mesa, body.hc .op-cartao, body.hc dialog.op-dialogo, body.hc .op-pedido,
+body.hc .op-login-box { background: #000; border-color: #fff; color: #fff; }
+body.hc .op-mesa.aberta, body.hc .op-aviso { border-color: #ff0; background: #000; }
+body.hc .op-codigo, body.hc .op-obs { color: #ff0; }
+body.hc .op-btn { background: #ff0; color: #000; }
+body.hc .op-btn.secundario, body.hc .op-btn-sec { background: #000; color: #fff; border: 2px solid #fff; }
+body.hc .op-mesa-info, body.hc .op-espera, body.hc .op-titulo small { color: #fff; }
