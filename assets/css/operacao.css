@@ -122,3 +122,5 @@ body.hc .op-codigo, body.hc .op-obs { color: #ff0; }
 body.hc .op-btn { background: #ff0; color: #000; }
 body.hc .op-btn.secundario, body.hc .op-btn-sec { background: #000; color: #fff; border: 2px solid #fff; }
 body.hc .op-mesa-info, body.hc .op-espera, body.hc .op-titulo small { color: #fff; }
+
+.op-bloqueio { background: rgba(220, 60, 60, .15); border: 1px solid #d9534f; border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; font-weight: 600; }

@@ -45,8 +45,8 @@
         var min = OP.minutosDesde(p.criado_em, agora);
         var classe = min >= ATRASO_MIN ? ' atrasado' : (min >= ATENCAO_MIN ? ' atencao' : '');
         var botao = p.estado === 'recebido'
-          ? '<button type="button" class="op-btn secundario" data-id="' + esc(p.id) + '">Começar</button>'
-          : '<button type="button" class="op-btn" data-id="' + esc(p.id) + '">Pronto</button>';
+          ? '<button type="button" class="op-btn secundario" data-de="recebido" data-id="' + esc(p.id) + '">Começar</button>'
+          : '<button type="button" class="op-btn" data-de="preparando" data-id="' + esc(p.id) + '">Pronto</button>';
         return '<article class="op-cartao' + classe + '" aria-label="Mesa ' + esc(p.mesa) + ', esperando há ' + min + ' minutos">' +
           '<div class="op-cartao-topo"><span class="op-cartao-mesa">Mesa ' + esc(p.mesa) + '</span>' +
           '<span class="op-espera">' + min + ' min</span></div>' +
@@ -62,7 +62,7 @@
     if (!btn || ocupado) return;
     ocupado = true; btn.disabled = true;
     try {
-      await T.rpc('avancar_pedido', { p_pedido: btn.dataset.id });
+      await T.rpc('avancar_pedido', { p_pedido: btn.dataset.id, p_de: btn.dataset.de });
       await T.recarregar();
     } finally { ocupado = false; btn.disabled = false; }
   });

@@ -63,7 +63,7 @@
     estado.pedidos.filter(function (p) { return p.estado === 'pronto'; }).forEach(function (p) {
       linhas.push('<div class="op-aviso pronto"><div class="op-aviso-txt">Pedido da mesa ' + esc(p.mesa) + ' está pronto' +
         '<small>pronto há ' + OP.minutosDesde(p.pronto_em, agora) + ' min</small></div>' +
-        '<button type="button" class="op-btn" data-acao="entregar" data-id="' + esc(p.id) + '">Entregue</button></div>');
+        '<button type="button" class="op-btn" data-acao="entregar" data-de="pronto" data-id="' + esc(p.id) + '">Entregue</button></div>');
     });
 
     var grade = OP.gradeMesas(estado.numMesas, estado.comandas, estado.avisos).map(function (g) {
@@ -76,6 +76,7 @@
       var peds = pedidosDaComanda(c.id);
       var prontos = peds.filter(function (p) { return p.estado === 'pronto'; }).length;
       var selos = '';
+      if (bloqueada(c)) selos += '<span class="op-selo alerta">Bloqueada</span>';
       if (g.avisos) selos += '<span class="op-selo alerta">' + g.avisos + (g.avisos > 1 ? ' chamados' : ' chamado') + '</span>';
       if (peds.length) selos += '<span class="op-selo">' + peds.length + (peds.length > 1 ? ' pedidos' : ' pedido') + '</span>';
       if (prontos) selos += '<span class="op-selo ok">' + prontos + ' pronto' + (prontos > 1 ? 's' : '') + '</span>';
@@ -95,6 +96,8 @@
     if (mesaAberta != null) renderDetalhe();
   }
 
+  function bloqueada(c) { return c.bloqueada_ate && new Date(c.bloqueada_ate) > new Date(); }
+
   function renderDetalhe() {
     var dlg = document.getElementById('dlg-mesa');
     var c = comandaDaMesa(mesaAberta);
@@ -107,12 +110,13 @@
     var valorDigitado = valorAtual ? valorAtual.value : null;
 
     document.getElementById('dlg-mesa-corpo').innerHTML =
+      (bloqueada(c) ? '<p class="op-bloqueio" role="alert">Mesa bloqueada por muitos códigos errados. Toque em <b>Novo código</b> e passe o código novo ao cliente.</p>' : '') +
       (peds.length ? peds.map(function (p) {
         return '<div class="op-pedido"><div class="op-pedido-topo"><span>' +
           new Date(p.criado_em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) +
           ' · ' + OP.formatarBRL(Number(p.total)) + '</span><span class="op-estado ' + esc(p.estado) + '">' +
           esc(OP.ROTULO_ESTADO[p.estado] || p.estado) + '</span></div>' + itensHtml(p.itens) +
-          (p.estado === 'pronto' ? '<button type="button" class="op-btn" data-acao="entregar" data-id="' + esc(p.id) + '">Marcar entregue</button>' : '') +
+          (p.estado === 'pronto' ? '<button type="button" class="op-btn" data-acao="entregar" data-de="pronto" data-id="' + esc(p.id) + '">Marcar entregue</button>' : '') +
           '</div>';
       }).join('') : '<p class="op-vazio">Nenhum pedido pelo cardápio ainda.</p>') +
       '<div class="op-total">Pedidos pelo cardápio: ' + OP.formatarBRL(soma) + '</div>' +
@@ -121,6 +125,7 @@
       esc(valorDigitado != null ? valorDigitado : soma.toFixed(2).replace('.', ',')) + '"></label>';
 
     document.getElementById('dlg-mesa-rodape').innerHTML =
+      '<button type="button" class="op-btn secundario" data-acao="novo-codigo" data-id="' + esc(c.id) + '">Novo código</button>' +
       '<button type="button" class="op-btn perigo" data-acao="fechar-mesa" data-id="' + esc(c.id) + '">Fechar mesa</button>';
     if (!dlg.open) dlg.showModal();
   }
@@ -152,7 +157,10 @@
       } else if (acao === 'atender') {
         await T.rpc('atender_aviso', { p_aviso: btn.dataset.id });
       } else if (acao === 'entregar') {
-        await T.rpc('avancar_pedido', { p_pedido: btn.dataset.id });
+        await T.rpc('avancar_pedido', { p_pedido: btn.dataset.id, p_de: btn.dataset.de });
+      } else if (acao === 'novo-codigo') {
+        if (!confirm('Gerar um código novo para esta mesa? O código antigo deixa de valer e a mesa é destravada.')) return;
+        await T.rpc('novo_codigo', { p_comanda: btn.dataset.id });
       } else if (acao === 'fechar-mesa') {
         var c = ultimo.comandas.find(function (x) { return x.id === btn.dataset.id; });
         var valor = lerValor(document.getElementById('valor-pago').value);

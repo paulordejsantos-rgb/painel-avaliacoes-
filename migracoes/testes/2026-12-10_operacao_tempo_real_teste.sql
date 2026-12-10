@@ -77,12 +77,16 @@ begin
   assert public.fazer_pedido('Pizzaria Premium', 3, v_cod, v_item)->>'erro' = 'limite', '11º pedido passou';
 
   -- Avançar pedido
-  assert public.avancar_pedido(v_ped)->>'estado' = 'preparando';
-  assert public.avancar_pedido(v_ped)->>'estado' = 'pronto';
-  assert public.avancar_pedido(v_ped)->>'estado' = 'entregue';
+  assert public.avancar_pedido(v_ped, 'recebido')->>'estado' = 'preparando';
+  -- toque duplo / tela velha: quem viu 'recebido' não avança de novo
+  r := public.avancar_pedido(v_ped, 'recebido');
+  assert r->>'estado' = 'preparando' and (r->>'mudou')::boolean, 'avançou com etapa velha: ' || r::text;
+  assert (select estado from public.pedidos where id = v_ped) = 'preparando', 'etapa velha mudou o pedido';
+  assert public.avancar_pedido(v_ped, 'preparando')->>'estado' = 'pronto';
+  assert public.avancar_pedido(v_ped, 'pronto')->>'estado' = 'entregue';
   assert (select preparando_em is not null and pronto_em is not null and entregue_em is not null from public.pedidos where id = v_ped), 'horários';
   begin
-    perform public.avancar_pedido(v_ped);
+    perform public.avancar_pedido(v_ped, 'entregue');
     assert false, 'avançou depois de entregue';
   exception when others then
     if sqlerrm like 'avançou depois de entregue' then raise; end if;
@@ -131,6 +135,21 @@ begin
   assert public.conferir_codigo('Pizzaria Premium', 3, 'xxxx')->>'erro' = 'bloqueada', '5º erro não bloqueou';
   assert (select bloqueada_ate > now() from public.comandas where restaurante = 'Pizzaria Premium' and mesa = 3 and fechada_em is null), 'bloqueio não gravado';
   assert public.conferir_codigo('Pizzaria Premium', 3, v_cod2)->>'erro' = 'bloqueada', 'código certo passou durante o bloqueio';
+
+  -- Caixa destrava com um código novo; o velho deixa de valer
+  select id into v_com from public.comandas where restaurante = 'Pizzaria Premium' and mesa = 3 and fechada_em is null;
+  r := public.novo_codigo(v_com);
+  assert r->>'codigo' ~ '^\d{4}$' and r->>'codigo' <> v_cod2, 'novo código: ' || r::text;
+  assert (public.conferir_codigo('Pizzaria Premium', 3, r->>'codigo')->>'ok')::boolean, 'novo código não destravou';
+  assert public.conferir_codigo('Pizzaria Premium', 3, v_cod2)->>'erro' = 'codigo_errado', 'código velho ainda vale';
+  -- equipe de outro restaurante não gera código aqui
+  perform set_config('request.jwt.claims', json_build_object('sub', v_eqB, 'role', 'authenticated')::text, true);
+  begin
+    perform public.novo_codigo(v_com);
+    assert false, 'outro restaurante gerou código';
+  exception when others then
+    if sqlerrm like 'outro restaurante gerou código' then raise; end if;
+  end;
 
   raise exception 'TESTE_OK';
 end $$;
