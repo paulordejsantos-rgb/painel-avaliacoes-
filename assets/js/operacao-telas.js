@@ -84,7 +84,7 @@
   }
 
   async function sair() {
-    if (canal) { sb.removeChannel(canal); canal = null; }
+    if (canal) { var velho = canal; canal = null; sb.removeChannel(velho); }
     [timerRecon, timerCarga, timerRelogio, timerSeguranca].forEach(function (t) { clearTimeout(t); clearInterval(t); });
     await sb.auth.signOut();
     location.reload();
@@ -147,6 +147,7 @@
     }
     conhecidos = agora;
 
+    marcarConexao(true);
     cfg.render(estado);
   }
 
@@ -158,13 +159,16 @@
   // ---------- Tempo real ----------
   function conectar() {
     clearTimeout(timerRecon);
-    if (canal) { sb.removeChannel(canal); canal = null; }
+    if (canal) { var velho = canal; canal = null; sb.removeChannel(velho); }
     var filtro = 'restaurante=eq.' + cfg.restaurante;
-    canal = sb.channel('op-' + cfg.tela + '-' + Date.now());
+    var este = sb.channel('op-' + cfg.tela + '-' + Date.now());
+    canal = este;
     ['comandas', 'pedidos', 'avisos'].forEach(function (t) {
-      canal.on('postgres_changes', { event: '*', schema: 'public', table: t, filter: filtro }, agendarCarga);
+      este.on('postgres_changes', { event: '*', schema: 'public', table: t, filter: filtro }, agendarCarga);
     });
-    canal.subscribe(function (status) {
+    este.subscribe(function (status) {
+      // Remover um canal antigo dispara CLOSED nele: ignora, senão vira laço de reconexão.
+      if (este !== canal) return;
       if (status === 'SUBSCRIBED') { marcarConexao(true); agendarCarga(); }
       else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
         marcarConexao(false);
