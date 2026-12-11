@@ -111,6 +111,18 @@
 
         <div class="hub-card">
           <div class="hub-card-head">
+            <div class="hub-icon">💰</div>
+            <div>
+              <h3>Tabela de preços</h3>
+              <span>Uso interno — no site aparece "Sob consulta"</span>
+            </div>
+          </div>
+          <ul id="tabela-precos" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--txt);"></ul>
+          <p style="margin:0;font-size:12px;color:var(--muted);">30 dias sem mensalidade · implantação à vista ou em até 3x · contrato de 6 meses. Os mesmos valores do contrato.</p>
+        </div>
+
+        <div class="hub-card">
+          <div class="hub-card-head">
             <div class="hub-icon">🍕</div>
             <div>
               <h3>Operação — Pizzaria Premium</h3>
@@ -310,6 +322,17 @@ if ('serviceWorker' in navigator) {
     });
   });
 }
+</script>
+<script src="assets/js/precos.js"></script>
+<script>
+(function () {
+  var ul = document.getElementById('tabela-precos');
+  Precos.PLANOS.forEach(function (p) {
+    var li = document.createElement('li');
+    li.textContent = p.nome + ': ' + Precos.formatarReais(p.implantacao) + ' de implantação + ' + Precos.formatarReais(p.mensal) + '/mês';
+    ul.appendChild(li);
+  });
+})();
 </script>
 <script src="assets/js/vivo.js" defer></script>
 </body>
