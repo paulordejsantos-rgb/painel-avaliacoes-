@@ -146,8 +146,8 @@
       .filter(Boolean);
     trechos.forEach(function (trecho) {
       var u = new SpeechSynthesisUtterance(trecho);
-      u.lang = 'pt-BR';
-      u.rate = 0.95;
+      if (window.Voz) window.Voz.prepararFala(u); // voz de narrador (assets/js/voz.js)
+      else { u.lang = 'pt-BR'; u.rate = 0.95; }
       window.speechSynthesis.speak(u);
     });
   }
