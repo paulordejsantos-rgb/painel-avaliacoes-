@@ -90,6 +90,7 @@
     <header class="top">
       <h1><span class="marca-ad" aria-hidden="true">A&amp;D</span>Manual</h1>
       <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
         <a href="index.html">Avaliações</a>
         <a href="crm.html">CRM</a>
         <a href="financeiro.html">Financeiro</a>
@@ -116,6 +117,7 @@
       <div class="toc">
         <a href="#visao-geral">Visão geral</a>
         <a href="#colaboradores">Colaboradores (equipe)</a>
+        <a href="#dashboard">Dashboard</a>
         <a href="#avaliacoes">Avaliações</a>
         <a href="#crm">CRM</a>
         <a href="#financeiro">Financeiro</a>
@@ -171,11 +173,28 @@
           <li><strong>Instalação</strong> — acompanha e atualiza o progresso normalmente.</li>
           <li><strong>Documentos</strong> — envia, baixa e exclui, igual admin.</li>
         </ul>
-        <p>Os links de <strong>CRM</strong> e <strong>Financeiro</strong> somem do menu para colaboradores, e essas duas páginas bloqueiam e mandam de volta para Avaliações quem tentar abri-las direto pelo endereço.</p>
+        <p>Os links de <strong>Dashboard</strong>, <strong>CRM</strong> e <strong>Financeiro</strong> somem do menu para colaboradores, e essas três páginas bloqueiam e mandam de volta para Avaliações quem tentar abri-las direto pelo endereço.</p>
         <div class="nota">Não existe uma tela para o próprio Paulo criar colaboradores sozinho ainda — para dar acesso a alguém novo, é só pedir para o Claude cadastrar o e-mail dessa pessoa como colaborador.</div>
       </div>
 
       <h2 class="grupo">Abas do Painel A&D (uso do administrador)</h2>
+
+      <div class="sec" id="dashboard">
+        <div class="sec-head">
+          <div class="sec-icon">📊</div>
+          <div><h3>Dashboard</h3><span class="tag">dashboard.html</span></div>
+        </div>
+        <span class="quem">Só Admin</span>
+        <p>Visão geral do negócio numa tela só, lida direto do banco toda vez que a página abre (ou no botão "Atualizar").</p>
+        <ul>
+          <li>Cartões no topo: clientes ativos, negociações em andamento, valor a receber, conversas no WhatsApp, avaliações, nota do cardápio digital, pedidos pela mesa e vendas desses pedidos.</li>
+          <li><strong>Funil comercial</strong>: quantos contatos do CRM estão em cada etapa, com a implantação somada.</li>
+          <li><strong>Avaliações por restaurante</strong>: notas médias do cardápio digital, do cardápio tradicional e do estabelecimento.</li>
+          <li><strong>Operação nas mesas</strong>: comandas, pedidos e vendas de cada restaurante.</li>
+          <li><strong>Cobranças</strong>: valores pagos, pendentes e atrasados do Financeiro.</li>
+        </ul>
+        <p>Como mostra valores do CRM e do Financeiro, colaboradores não veem o link e são mandados para Avaliações se abrirem o endereço. Os cálculos ficam em <code>assets/js/dashboard.js</code> (testados com <code>npm test</code>).</p>
+      </div>
 
       <div class="sec" id="avaliacoes">
         <div class="sec-head">
@@ -420,7 +439,7 @@ async function aplicarRestricaoColaborador(){
   if(admin) return;
   const { data: colaborador } = await sb.from('colaboradores').select('user_id').eq('user_id', user.id).maybeSingle();
   if(!colaborador) return;
-  document.querySelectorAll('.nav-links a[href="crm.html"], .nav-links a[href="financeiro.html"]').forEach(function(el){ el.remove(); });
+  document.querySelectorAll('.nav-links a[href="dashboard.html"], .nav-links a[href="crm.html"], .nav-links a[href="financeiro.html"]').forEach(function(el){ el.remove(); });
 }
 
 async function mostrarApp(){

@@ -81,6 +81,7 @@
     <header class="top">
       <h1><span class="marca-ad" aria-hidden="true">A&amp;D</span>Notificações</h1>
       <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
         <a href="index.html">Avaliações</a>
         <a href="crm.html">CRM</a>
         <a href="financeiro.html">Financeiro</a>
@@ -161,7 +162,7 @@ async function aplicarRestricaoColaborador(){
   if(admin) return;
   const { data: colaborador } = await sb.from('colaboradores').select('user_id').eq('user_id', user.id).maybeSingle();
   if(!colaborador) return;
-  document.querySelectorAll('.nav-links a[href="crm.html"], .nav-links a[href="financeiro.html"]').forEach(function(el){ el.remove(); });
+  document.querySelectorAll('.nav-links a[href="dashboard.html"], .nav-links a[href="crm.html"], .nav-links a[href="financeiro.html"]').forEach(function(el){ el.remove(); });
 }
 
 const ICONE_POR_TIPO = {

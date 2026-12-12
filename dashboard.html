@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — A Casa & Designer</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0c1a2e">
+<link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/images/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Painel A&D">
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<style>
+  :root{
+    --bg:#0d0d0d; --card:#161616; --border:#2a2a2a; --gold:#C9A84C;
+    --txt:#F0EDE8; --muted:#999;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;}
+
+  .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+  .login-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;width:100%;max-width:360px;}
+  .login-box h1{font-size:20px;color:var(--gold);margin:0 0 4px;text-align:center;}
+  .login-box p{font-size:13px;color:var(--muted);margin:0 0 24px;text-align:center;}
+  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
+  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
+  .login-box button:disabled{opacity:0.5;cursor:not-allowed;}
+  .login-err{color:#e35b5b;font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
+
+  .app{display:none;}
+  .app.show{display:block;}
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:10;flex-wrap:wrap;gap:10px;}
+  header.top h1{font-size:18px;color:var(--gold);margin:0;}
+  header.top .nav-links{display:flex;gap:14px;font-size:13px;flex-wrap:wrap;}
+  header.top .nav-links a{color:var(--muted);text-decoration:none;}
+  header.top .nav-links a.active{color:var(--gold);font-weight:700;}
+  header.top button{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:8px;font-size:13px;cursor:pointer;}
+
+  .main{max-width:1200px;margin:0 auto;padding:28px 20px 60px;}
+  .main-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:0 0 18px;}
+  .main-intro h2{font-size:22px;margin:0 0 6px;color:var(--txt);}
+  .main-intro p{font-size:13px;color:var(--muted);margin:0;}
+  .resumo{color:var(--txt) !important;font-size:15px !important;margin-top:8px !important;}
+  .resumo b{color:var(--gold-light);font-variant-numeric:tabular-nums;}
+  .atualizar{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);}
+  .atualizar button{background:transparent;border:1px solid var(--border);color:var(--txt);padding:8px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit;}
+  .atualizar button:hover{border-color:var(--gold);color:var(--gold-light);}
+  .aviso-demo{margin:0 0 22px;padding:10px 14px;border-radius:12px;background:var(--card-2);border:1px solid var(--border);color:var(--muted);font-size:13px;}
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px;}
+  .kpi{position:relative;overflow:hidden;background:linear-gradient(155deg,var(--card-2) 0%,var(--card) 60%);border:1px solid var(--border);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;}
+  .kpi .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;}
+  .kpi .val{font-size:32px;font-weight:700;color:var(--gold);line-height:1.1;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .kpi .sub{font-size:12px;color:var(--muted);}
+  .kpi.alerta .val{color:#e35b5b;}
+
+  .duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:16px;}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px;min-width:0;}
+  .duas .panel{margin-bottom:0;}
+  .panel h3{font-size:16px;margin:0 0 4px;color:var(--txt);}
+  .panel .desc{font-size:12px;color:var(--muted);margin:0 0 16px;}
+  .erro{color:#e35b5b;font-size:13px;margin:0;}
+  .vazio{color:var(--muted);font-size:13px;margin:0;}
+
+  .barra-linha{display:grid;grid-template-columns:minmax(110px,36%) 1fr 64px;align-items:center;gap:12px;padding:5px 0;font-size:13px;}
+  .barra-linha .rot{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .barra{height:10px;border-radius:99px;background:var(--field);overflow:hidden;}
+  .barra span{display:block;height:100%;background:var(--gold-grad);border-radius:99px;transition:width .4s ease;}
+  .barra span.apagada{background:var(--line-strong);}
+  .barra-linha .num{text-align:right;color:var(--gold-light);font-variant-numeric:tabular-nums;}
+  .barra-linha .num small{display:block;color:var(--muted);font-size:11px;}
+  .grupo{padding:10px 0;border-top:1px solid var(--border);}
+  .grupo:first-child{border-top:0;padding-top:0;}
+  .grupo-nome{font-weight:600;margin:0 0 4px;font-size:14px;}
+  .grupo-nome span{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px;}
+
+  .tabela-wrap{overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);}
+  td{padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap;}
+  th.r,td.r{text-align:right;font-variant-numeric:tabular-nums;}
+  .selo{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;background:rgba(201,168,76,0.12);color:var(--gold-light);}
+
+  .situacoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;}
+  .situacao{background:var(--field);border:1px solid var(--border);border-radius:14px;padding:14px 16px;}
+  .situacao span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+  .situacao strong{display:block;font-size:22px;color:var(--gold-light);margin:4px 0 2px;font-variant-numeric:tabular-nums;}
+  .situacao small{color:var(--muted);font-size:12px;}
+  .situacao.atrasado strong.tem{color:#e35b5b;}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/vivo.css">
+<link rel="stylesheet" href="assets/css/marca.css">
+</head>
+<body>
+
+  <div class="login-wrap" id="login-wrap">
+    <div class="login-box">
+      <h1>Dashboard</h1>
+      <p>A Casa & Designer</p>
+      <input type="email" id="login-email" placeholder="E-mail" autocomplete="username">
+      <input type="password" id="login-senha" placeholder="Senha" autocomplete="current-password">
+      <button id="login-btn" onclick="fazerLogin()">Entrar</button>
+      <div class="login-err" id="login-err"></div>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <header class="top">
+      <h1><span class="marca-ad" aria-hidden="true">A&amp;D</span>Dashboard</h1>
+      <div class="nav-links">
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="index.html">Avaliações</a>
+        <a href="crm.html">CRM</a>
+        <a href="financeiro.html">Financeiro</a>
+        <a href="leads.html">Leads</a>
+        <a href="instalacao.html">Instalação</a>
+        <a href="documentos.html">Documentos</a>
+        <a href="central.html">Central</a>
+        <a href="notificacoes.html">Notificações</a>
+        <a href="whatsapp.html">WhatsApp</a>
+        <a href="manual.html">Manual</a>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <a class="sino-notificacoes" href="notificacoes.html" title="Notificações" aria-label="Notificações">🔔<span class="sino-badge" hidden></span></a>
+        <button onclick="fazerLogout()">Sair</button>
+      </div>
+    </header>
+
+    <div class="main">
+      <div class="main-intro">
+        <div>
+          <h2>Visão geral</h2>
+          <p class="resumo" id="resumo">Carregando os números…</p>
+        </div>
+        <div class="atualizar">
+          <span id="atualizado-em"></span>
+          <button type="button" id="btn-atualizar">Atualizar</button>
+        </div>
+      </div>
+      <p class="aviso-demo">Os restaurantes do painel (Pizzaria Premium, The Burger Foundry, Bistrô Elegante e Peso &amp; Sabor) são demonstrações: avaliações, comandas e pedidos vêm dos testes feitos neles.</p>
+
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">Clientes ativos</div><div class="val" id="k-clientes">—</div><div class="sub">Na etapa “Cliente ativo” do CRM</div></div>
+        <div class="kpi"><div class="lbl">Em negociação</div><div class="val" id="k-negociacoes">—</div><div class="sub">De novo lead até contrato assinado</div></div>
+        <div class="kpi" id="kpi-receber"><div class="lbl">A receber</div><div class="val" id="k-receber">—</div><div class="sub" id="k-receber-sub">Cobranças pendentes e atrasadas</div></div>
+        <div class="kpi"><div class="lbl">Conversas no WhatsApp</div><div class="val" id="k-conversas">—</div><div class="sub">Números que já escreveram</div></div>
+        <div class="kpi"><div class="lbl">Avaliações</div><div class="val" id="k-avaliacoes">—</div><div class="sub">Enviadas pelos clientes na mesa</div></div>
+        <div class="kpi"><div class="lbl">Nota do cardápio digital</div><div class="val" id="k-nota">—</div><div class="sub">Média de 1 a 5</div></div>
+        <div class="kpi"><div class="lbl">Pedidos pela mesa</div><div class="val" id="k-pedidos">—</div><div class="sub">Feitos no cardápio digital</div></div>
+        <div class="kpi"><div class="lbl">Vendas pelos pedidos</div><div class="val" id="k-vendas">—</div><div class="sub">Soma dos pedidos pela mesa</div></div>
+      </div>
+
+      <div class="duas">
+        <section class="panel">
+          <h3>Funil comercial</h3>
+          <p class="desc">Contatos do CRM em cada etapa, com os valores de implantação somados.</p>
+          <div id="funil"><p class="vazio">Carregando…</p></div>
+        </section>
+        <section class="panel">
+          <h3>Avaliações por restaurante</h3>
+          <p class="desc">Notas médias de 1 a 5: cardápio digital, cardápio tradicional e estabelecimento.</p>
+          <div id="avaliacoes"><p class="vazio">Carregando…</p></div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h3>Operação nas mesas</h3>
+        <p class="desc">Comandas, pedidos e vendas de cada restaurante que usa o pedido pela mesa.</p>
+        <div class="tabela-wrap">
+          <table>
+            <thead><tr><th>Restaurante</th><th>Modo</th><th class="r">Mesas</th><th class="r">Comandas</th><th class="r">Abertas agora</th><th class="r">Pedidos</th><th class="r">Vendas</th></tr></thead>
+            <tbody id="operacao"><tr><td colspan="7" class="vazio">Carregando…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>Cobranças</h3>
+        <p class="desc">Valores lançados no Financeiro, por situação.</p>
+        <div class="situacoes" id="cobrancas"><p class="vazio">Carregando…</p></div>
+      </section>
+    </div>
+  </div>
+
+<script src="assets/js/dashboard.js"></script>
+<script>
+const SUPABASE_URL = 'https://chwxepwdsyspcdkalaic.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNod3hlcHdkc3lzcGNka2FsYWljIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0NjUxOTksImV4cCI6MjA5MjA0MTE5OX0.sCcGeN9AxTBTNDMlOia2JPJR-HRxo2vQDHB6ojhbXWk';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const RESTAURANTES = ['Pizzaria Premium', 'The Burger Foundry', 'Bistrô Elegante', 'Peso & Sabor'];
+
+async function fazerLogin(){
+  const email = document.getElementById('login-email').value.trim();
+  const senha = document.getElementById('login-senha').value;
+  const btn = document.getElementById('login-btn');
+  const err = document.getElementById('login-err');
+  err.textContent = '';
+  if(!email || !senha){ err.textContent = 'Preencha e-mail e senha.'; return; }
+  btn.disabled = true;
+  btn.textContent = 'Entrando...';
+  const { error } = await sb.auth.signInWithPassword({ email, password: senha });
+  btn.disabled = false;
+  btn.textContent = 'Entrar';
+  if(error){ err.textContent = 'E-mail ou senha inválidos.'; return; }
+  mostrarApp();
+}
+
+async function fazerLogout(){
+  await sb.auth.signOut();
+  document.getElementById('app').classList.remove('show');
+  document.getElementById('login-wrap').style.display = 'flex';
+  document.getElementById('login-email').value = '';
+  document.getElementById('login-senha').value = '';
+}
+
+const SLUG_POR_RESTAURANTE = {
+  'Pizzaria Premium': 'pizzaria-premium',
+  'The Burger Foundry': 'burger-foundry',
+  'Bistrô Elegante': 'bistro-elegante',
+  'Peso & Sabor': 'peso-e-sabor'
+};
+
+async function redirecionarSeRestaurante(){
+  const { data: { user } } = await sb.auth.getUser();
+  if(!user) return false;
+  const { data } = await sb.from('perfis_restaurante').select('restaurante').eq('user_id', user.id).maybeSingle();
+  if(data && data.restaurante && SLUG_POR_RESTAURANTE[data.restaurante]){
+    window.location.href = '/' + SLUG_POR_RESTAURANTE[data.restaurante] + '/';
+    return true;
+  }
+  return false;
+}
+
+// O dashboard mostra valores do CRM e do Financeiro: só admin vê (igual crm.html).
+async function bloquearSeNaoAdmin(){
+  const { data: { user } } = await sb.auth.getUser();
+  if(!user) return false;
+  const { data: admin } = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
+  if(admin) return false;
+  window.location.href = 'index.html';
+  return true;
+}
+
+async function mostrarApp(){
+  if(await redirecionarSeRestaurante()) return;
+  if(await bloquearSeNaoAdmin()) return;
+  document.getElementById('login-wrap').style.display = 'none';
+  document.getElementById('app').classList.add('show');
+  carregarDashboard();
+  if(window.vivoInitSinoNotificacoes) window.vivoInitSinoNotificacoes(sb);
+}
+
+/* ---------- Desenho (todo texto do banco entra por textContent) ---------- */
+function el(tag, classe, texto){
+  const e = document.createElement(tag);
+  if(classe) e.className = classe;
+  if(texto !== undefined) e.textContent = texto;
+  return e;
+}
+function texto(id, valor){ document.getElementById(id).textContent = valor; }
+function falhou(id, mensagem){ document.getElementById(id).replaceChildren(el('p', 'erro', mensagem)); }
+
+function linhaBarra(rotulo, pct, valorTxt, subTxt, apagada){
+  const linha = el('div', 'barra-linha');
+  linha.title = rotulo + ': ' + valorTxt + (subTxt ? ' · ' + subTxt : '');
+  linha.append(el('span', 'rot', rotulo));
+  const barra = el('div', 'barra');
+  const preenchido = el('span', apagada ? 'apagada' : '');
+  preenchido.style.width = Math.max(0, Math.min(100, pct)) + '%';
+  barra.append(preenchido);
+  linha.append(barra);
+  const num = el('span', 'num', valorTxt);
+  if(subTxt) num.append(el('small', '', subTxt));
+  linha.append(num);
+  return linha;
+}
+
+function desenharResumo(r){
+  texto('k-clientes', r.clientesAtivos);
+  texto('k-negociacoes', r.negociacoes);
+  texto('k-receber', Dashboard.formatarReais(r.aReceber));
+  texto('k-receber-sub', r.atrasado > 0 ? Dashboard.formatarReais(r.atrasado) + ' em atraso' : 'Cobranças pendentes e atrasadas');
+  document.getElementById('kpi-receber').classList.toggle('alerta', r.atrasado > 0);
+  texto('k-conversas', r.conversas);
+  texto('k-avaliacoes', r.avaliacoes);
+  texto('k-nota', Dashboard.formatarNota(r.notaDigital));
+  texto('k-pedidos', r.pedidos);
+  texto('k-vendas', Dashboard.formatarReais(r.vendas));
+
+  const p = document.getElementById('resumo');
+  p.replaceChildren(
+    'Hoje: ', el('b', '', String(r.negociacoes)), ' negociação(ões) em andamento, ',
+    el('b', '', String(r.clientesAtivos)), ' cliente(s) ativo(s) e ',
+    el('b', '', Dashboard.formatarReais(r.aReceber)), ' a receber.'
+  );
+}
+
+function desenharFunil(contatos){
+  const etapas = Dashboard.montarFunil(contatos);
+  const max = Math.max(1, ...etapas.map(e => e.contatos));
+  const box = document.getElementById('funil');
+  box.replaceChildren(...etapas.map(e => linhaBarra(
+    e.rotulo, 100 * e.contatos / max, String(e.contatos),
+    e.implantacao > 0 ? Dashboard.formatarReais(e.implantacao) : '',
+    e.estagio === 'perdido' || e.estagio === 'cliente_inativo'
+  )));
+}
+
+function desenharAvaliacoes(avaliacoes){
+  const box = document.getElementById('avaliacoes');
+  box.replaceChildren();
+  Dashboard.avaliacoesPorRestaurante(avaliacoes, RESTAURANTES).forEach(r => {
+    const g = el('div', 'grupo');
+    const nome = el('p', 'grupo-nome', r.restaurante);
+    nome.append(el('span', '', r.avaliacoes ? r.avaliacoes + ' avaliação(ões)' : 'sem avaliações ainda'));
+    g.append(nome);
+    [['Cardápio digital', r.digital, false], ['Cardápio tradicional', r.tradicional, true], ['Estabelecimento', r.estabelecimento, false]]
+      .forEach(([rotulo, nota, apagada]) => {
+        if(nota === null) return;
+        g.append(linhaBarra(rotulo, 100 * nota / 5, Dashboard.formatarNota(nota), '', apagada));
+      });
+    box.append(g);
+  });
+}
+
+function desenharOperacao(operacao, comandas, pedidos){
+  const tb = document.getElementById('operacao');
+  const linhas = Dashboard.operacaoPorRestaurante(operacao, comandas, pedidos);
+  if(!linhas.length){
+    const td = el('td', 'vazio', 'Nenhum restaurante usa o pedido pela mesa ainda.');
+    td.colSpan = 7;
+    const tr = el('tr'); tr.append(td); tb.replaceChildren(tr);
+    return;
+  }
+  tb.replaceChildren(...linhas.map(l => {
+    const tr = el('tr');
+    tr.append(el('td', '', l.restaurante));
+    const modo = el('td'); modo.append(el('span', 'selo', l.modo)); tr.append(modo);
+    [l.mesas, l.comandas, l.abertas, l.pedidos].forEach(v => tr.append(el('td', 'r', String(v))));
+    tr.append(el('td', 'r', Dashboard.formatarReais(l.vendas)));
+    return tr;
+  }));
+}
+
+function desenharCobrancas(cobrancas){
+  const box = document.getElementById('cobrancas');
+  box.replaceChildren(...Dashboard.cobrancasPorStatus(cobrancas).map(s => {
+    const d = el('div', 'situacao ' + s.status);
+    d.append(el('span', '', s.rotulo));
+    d.append(el('strong', s.status === 'atrasado' && s.valor > 0 ? 'tem' : '', Dashboard.formatarReais(s.valor)));
+    d.append(el('small', '', s.quantidade + ' cobrança(s)'));
+    return d;
+  }));
+}
+
+/* ---------- Leitura do banco (só as colunas usadas; nada de nome ou telefone) ---------- */
+async function carregarDashboard(){
+  const btn = document.getElementById('btn-atualizar');
+  btn.disabled = true;
+  btn.textContent = 'Atualizando…';
+  const [aval, contatos, pedidos, comandas, operacao, cobrancas, conversas] = await Promise.all([
+    sb.from('avaliacoes').select('restaurante, nota_digital, nota_tradicional, nota_estabelecimento'),
+    sb.from('crm_contatos').select('estagio, valor_estimado, valor_mensal'),
+    sb.from('pedidos').select('restaurante, total'),
+    sb.from('comandas').select('restaurante, fechada_em'),
+    sb.from('operacao_restaurantes').select('restaurante, num_mesas, demonstracao'),
+    sb.from('financeiro_cobrancas').select('status, valor'),
+    sb.from('whatsapp_conversas').select('telefone', { count: 'exact', head: true })
+  ]);
+
+  const r = Dashboard.resumir({
+    avaliacoes: aval.data || [], contatos: contatos.data || [], pedidos: pedidos.data || [],
+    cobrancas: cobrancas.data || [], conversas: Array.from({ length: conversas.count || 0 })
+  });
+  desenharResumo(r);
+  if(conversas.error) texto('k-conversas', '—');
+
+  if(contatos.error) falhou('funil', 'Não foi possível carregar o funil do CRM.'); else desenharFunil(contatos.data);
+  if(aval.error) falhou('avaliacoes', 'Não foi possível carregar as avaliações.'); else desenharAvaliacoes(aval.data);
+  if(operacao.error || comandas.error || pedidos.error){
+    const td = el('td', 'erro', 'Não foi possível carregar a operação.'); td.colSpan = 7;
+    const tr = el('tr'); tr.append(td); document.getElementById('operacao').replaceChildren(tr);
+  } else desenharOperacao(operacao.data, comandas.data, pedidos.data);
+  if(cobrancas.error) falhou('cobrancas', 'Não foi possível carregar as cobranças.'); else desenharCobrancas(cobrancas.data);
+
+  texto('atualizado-em', 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }));
+  btn.disabled = false;
+  btn.textContent = 'Atualizar';
+}
+
+document.getElementById('btn-atualizar').addEventListener('click', carregarDashboard);
+
+(async function init(){
+  const { data: { session } } = await sb.auth.getSession();
+  if(session){ mostrarApp(); }
+})();
+
+document.getElementById('login-senha').addEventListener('keydown', e => {
+  if(e.key === 'Enter') fazerLogin();
+});
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(err){
+      console.warn('Falha ao registrar service worker:', err);
+    });
+  });
+}
+</script>
+<script src="assets/js/vivo.js" defer></script>
+</body>
+</html>
