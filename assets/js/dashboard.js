@@ -111,8 +111,16 @@
     });
   }
 
+  // Conversas = telefones distintos em whatsapp_mensagens (a tabela
+  // whatsapp_conversas não tem política de leitura para o painel).
+  function contarConversas(mensagens) {
+    var vistos = {};
+    (mensagens || []).forEach(function (m) { if (m.telefone) vistos[m.telefone] = true; });
+    return Object.keys(vistos).length;
+  }
+
   var api = {
-    ETAPAS_FUNIL: ETAPAS_FUNIL, formatarReais: formatarReais, formatarNota: formatarNota,
+    ETAPAS_FUNIL: ETAPAS_FUNIL, contarConversas: contarConversas, formatarReais: formatarReais, formatarNota: formatarNota,
     montarFunil: montarFunil, resumir: resumir, avaliacoesPorRestaurante: avaliacoesPorRestaurante,
     operacaoPorRestaurante: operacaoPorRestaurante, cobrancasPorStatus: cobrancasPorStatus
   };

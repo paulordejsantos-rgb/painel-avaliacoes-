@@ -6,7 +6,7 @@
 <title>Dashboard — A Casa & Designer</title>
 
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0c1a2e">
+<meta name="theme-color" content="#fbfaf7">
 <link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/images/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
@@ -98,6 +98,28 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/vivo.css">
 <link rel="stylesheet" href="assets/css/marca.css">
+<style id="tema-site">
+  /* Dashboard nas cores do site acasaedesigner.com (marfim, azul-marinho e
+     dourado, src/index.css do site), em vez do tema escuro das outras abas.
+     Fica fora do modo alto contraste, que continua preto e branco. */
+  :root:not(.a11y-contraste){
+    --bg:#fbfaf7; --card:#ffffff; --card-2:#f4eee2; --field:#e9eef5;
+    --border:#e7e1d4; --line-strong:#0f1e33;
+    --gold:#8a6d24; --gold-light:#8a6d24; --gold-grad:linear-gradient(135deg,#c4a34f,#eed091);
+    --on-gold:#0f1e33; --txt:#0f1e33; --muted:#4a5466;
+    --shadow-card:0 16px 40px -20px rgba(15,30,51,.16);
+  }
+  :root:not(.a11y-contraste) body{background:var(--bg);}
+  :root:not(.a11y-contraste) header.top,
+  :root:not(.a11y-contraste) header.top.vivo-scrolled{background:rgba(251,250,247,.92);box-shadow:0 1px 0 var(--border);}
+  :root:not(.a11y-contraste) header.top .nav-links a:hover{background:rgba(15,30,51,.06);}
+  :root:not(.a11y-contraste) .kpi .val{color:var(--txt);}
+  :root:not(.a11y-contraste) .kpi.alerta .val,
+  :root:not(.a11y-contraste) .situacao.atrasado strong.tem{color:#b42318;}
+  :root:not(.a11y-contraste) .situacao{background:var(--card-2);}
+  :root:not(.a11y-contraste) .aviso-demo{background:#f7edd6;}
+  :root:not(.a11y-contraste) .erro{color:#b42318;}
+</style>
 </head>
 <body>
 
@@ -373,12 +395,12 @@ async function carregarDashboard(){
     sb.from('comandas').select('restaurante, fechada_em'),
     sb.from('operacao_restaurantes').select('restaurante, num_mesas, demonstracao'),
     sb.from('financeiro_cobrancas').select('status, valor'),
-    sb.from('whatsapp_conversas').select('telefone', { count: 'exact', head: true })
+    sb.from('whatsapp_mensagens').select('telefone').limit(5000)
   ]);
 
   const r = Dashboard.resumir({
     avaliacoes: aval.data || [], contatos: contatos.data || [], pedidos: pedidos.data || [],
-    cobrancas: cobrancas.data || [], conversas: Array.from({ length: conversas.count || 0 })
+    cobrancas: cobrancas.data || [], conversas: Array.from({ length: Dashboard.contarConversas(conversas.data) })
   });
   desenharResumo(r);
   if(conversas.error) texto('k-conversas', '—');

@@ -74,6 +74,11 @@ test('operacaoPorRestaurante cruza comandas e pedidos de cada casa', () => {
   ]);
 });
 
+test('contarConversas conta cada telefone uma vez só', () => {
+  assert.equal(D.contarConversas([{ telefone: '5521' }, { telefone: '5521' }, { telefone: '5511' }, { telefone: null }]), 2);
+  assert.equal(D.contarConversas(null), 0);
+});
+
 test('cobrancasPorStatus sempre traz Pago, Pendente e Atrasado', () => {
   const linhas = D.cobrancasPorStatus([{ status: 'pendente', valor: 300 }, { status: 'pendente', valor: '150.5' }]);
   assert.deepEqual(linhas, [
