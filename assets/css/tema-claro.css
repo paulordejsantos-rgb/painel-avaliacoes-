@@ -1,0 +1,89 @@
+/* ============================================================
+   Tema claro do painel — cores do site acasaedesigner.com
+   (marfim #fbfaf7, azul-marinho #0f1e33, dourado #8a6d24 com
+   degradê #c4a34f → #eed091; src/index.css do site).
+   Carregado DEPOIS de marca.css só nas abas do administrador
+   (index, crm, financeiro, leads, instalacao, documentos, central,
+   notificacoes, whatsapp, manual, dashboard). O portal e as telas
+   dos restaurantes continuam com marca.css escuro.
+   O modo alto contraste (html.a11y-contraste) fica de fora e
+   continua preto e branco.
+   ============================================================ */
+
+:root:not(.a11y-contraste) {
+  --bg: #fbfaf7;          /* marfim do site */
+  --card: #ffffff;
+  --card-2: #f4eee2;
+  --field: #eef1f6;       /* campos e trilhas de barra */
+  --border: #e2dccd;
+  --line-strong: #b9c2d0; /* estrelas apagadas */
+  --gold: #8a6d24;        /* dourado escuro: legível como texto no claro */
+  --gold-light: #7a5f1c;
+  --gold-grad: linear-gradient(135deg, #c4a34f, #eed091);
+  --on-gold: #0f1e33;
+  --txt: #0f1e33;         /* azul-marinho */
+  --muted: #2e3a4f;       /* texto secundário escuro o bastante para ler */
+  --shadow-card: 0 16px 40px -22px rgba(15, 30, 51, .18);
+  /* Cores de situação, escurecidas para fundo claro */
+  --ok: #1f7a3d;
+  --aviso: #8a5a00;
+  --info: #1f5f9e;
+  --roxo: #6b3fa0;
+  --erro: #b42318;
+  --laranja: #a04a00;
+  color-scheme: light;
+}
+
+:root:not(.a11y-contraste) body {
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(196, 163, 79, .10), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--txt);
+}
+
+/* Cabeçalho */
+:root:not(.a11y-contraste) header.top,
+:root:not(.a11y-contraste) header.top.vivo-scrolled {
+  background: rgba(251, 250, 247, .94);
+  box-shadow: 0 1px 0 var(--border);
+}
+:root:not(.a11y-contraste) header.top .nav-links { font-size: 15px; }
+:root:not(.a11y-contraste) header.top .nav-links a { color: var(--txt); }
+:root:not(.a11y-contraste) header.top .nav-links a:hover { background: rgba(15, 30, 51, .06); }
+:root:not(.a11y-contraste) header.top .nav-links a.active { color: var(--on-gold); background: var(--gold-grad); }
+:root:not(.a11y-contraste) header.top button:hover { color: var(--gold); }
+
+/* Textos: maiores e escuros */
+:root:not(.a11y-contraste) .main-intro p { font-size: 16px; color: var(--muted); }
+:root:not(.a11y-contraste) th { color: var(--txt); font-size: 13px; }
+:root:not(.a11y-contraste) .kpi .val,
+:root:not(.a11y-contraste) .stat-card .val { color: var(--txt); }
+:root:not(.a11y-contraste) .kpi .lbl,
+:root:not(.a11y-contraste) .stat-card .lbl { color: var(--txt); font-weight: 600; font-size: 13px; }
+:root:not(.a11y-contraste) .kpi .sub { font-size: 14px; }
+
+/* Botões e faixas douradas: degradê claro com texto marinho */
+:root:not(.a11y-contraste) .login-box button,
+:root:not(.a11y-contraste) .btn-salvar,
+:root:not(.a11y-contraste) .btn-novo,
+:root:not(.a11y-contraste) .upload-row button,
+:root:not(.a11y-contraste) .tab-btn.active,
+:root:not(.a11y-contraste) .sugestao-row button,
+:root:not(.a11y-contraste) .add-interacao button,
+:root:not(.a11y-contraste) .sec .quem {
+  background: var(--gold-grad);
+  color: var(--on-gold);
+}
+:root:not(.a11y-contraste) .prog-fill,
+:root:not(.a11y-contraste) .funil-bar { background: var(--gold-grad); }
+
+/* Login */
+:root:not(.a11y-contraste) .login-box { box-shadow: 0 30px 60px -30px rgba(15, 30, 51, .25); }
+:root:not(.a11y-contraste) .login-box h1 { color: var(--gold); }
+
+:root:not(.a11y-contraste) ::selection { background: rgba(196, 163, 79, .35); color: var(--txt); }
+
+/* Botões que a página fixa com !important */
+:root:not(.a11y-contraste) .btn-novo { background: var(--gold-grad) !important; color: var(--on-gold) !important; }
+:root:not(.a11y-contraste) code { color: var(--txt); }

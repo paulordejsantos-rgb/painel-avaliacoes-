@@ -31,7 +31,7 @@
   .login-box p{font-size:13px;color:var(--muted);margin:0 0 24px;text-align:center;}
   .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
   .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
-  .login-err{color:#e35b5b;font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
+  .login-err{color:var(--erro,#e35b5b);font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
 
   .app{display:none;}
   .app.show{display:block;}
@@ -49,7 +49,7 @@
   .stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
   .stat-card .lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:4px;}
   .stat-card .val{font-size:20px;font-weight:700;color:var(--gold);}
-  .stat-card.alerta .val{color:#e35b5b;}
+  .stat-card.alerta .val{color:var(--erro,#e35b5b);}
 
   .filters{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
   .filters select{background:var(--card);color:var(--txt);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;}
@@ -65,20 +65,20 @@
   .lead-restaurante{font-size:11px;color:var(--muted);}
   .valor-cel{color:var(--gold);font-weight:700;white-space:nowrap;}
   .status-badge{font-size:11px;padding:4px 10px;border-radius:10px;font-weight:700;white-space:nowrap;}
-  .status-novo{background:rgba(122,176,232,0.15);color:#7ab0e8;}
+  .status-novo{background:rgba(122,176,232,0.15);color:var(--info,#7ab0e8);}
   .status-contatado{background:rgba(201,168,76,0.15);color:var(--gold);}
-  .status-proposta_enviada{background:rgba(232,184,74,0.15);color:#e8b84a;}
-  .status-negociacao{background:rgba(180,120,220,0.15);color:#b478dc;}
-  .status-aguardando_pagamento{background:rgba(232,140,74,0.15);color:#e88c4a;}
-  .status-fechado{background:rgba(90,200,120,0.15);color:#5ac878;}
-  .status-perdido{background:rgba(227,91,91,0.15);color:#e35b5b;}
+  .status-proposta_enviada{background:rgba(232,184,74,0.15);color:var(--aviso,#e8b84a);}
+  .status-negociacao{background:rgba(180,120,220,0.15);color:var(--roxo,#b478dc);}
+  .status-aguardando_pagamento{background:rgba(232,140,74,0.15);color:var(--laranja,#e88c4a);}
+  .status-fechado{background:rgba(90,200,120,0.15);color:var(--ok,#5ac878);}
+  .status-perdido{background:rgba(227,91,91,0.15);color:var(--erro,#e35b5b);}
   .followup-normal{font-size:11px;color:var(--muted);}
-  .followup-atencao{font-size:11px;padding:4px 10px;border-radius:10px;font-weight:700;white-space:nowrap;background:rgba(232,184,74,0.15);color:#e8b84a;}
-  .followup-urgente{font-size:11px;padding:4px 10px;border-radius:10px;font-weight:700;white-space:nowrap;background:rgba(227,91,91,0.15);color:#e35b5b;}
+  .followup-atencao{font-size:11px;padding:4px 10px;border-radius:10px;font-weight:700;white-space:nowrap;background:rgba(232,184,74,0.15);color:var(--aviso,#e8b84a);}
+  .followup-urgente{font-size:11px;padding:4px 10px;border-radius:10px;font-weight:700;white-space:nowrap;background:rgba(227,91,91,0.15);color:var(--erro,#e35b5b);}
   .acao-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block;}
   .acao-btn:hover{border-color:var(--gold);color:var(--gold);}
-  .acao-btn.whatsapp:hover{border-color:#5ac878;color:#5ac878;}
-  .acao-btn.reuniao:hover{border-color:#7ab0e8;color:#7ab0e8;}
+  .acao-btn.whatsapp:hover{border-color:var(--ok,#5ac878);color:var(--ok,#5ac878);}
+  .acao-btn.reuniao:hover{border-color:var(--info,#7ab0e8);color:var(--info,#7ab0e8);}
   .acao-btn:disabled{opacity:0.4;cursor:not-allowed;}
   .acao-btn:disabled:hover{border-color:var(--border);color:var(--muted);}
   .acao-cel{display:flex;gap:6px;flex-wrap:wrap;}
@@ -101,14 +101,14 @@
   .modal-actions button{flex:1;padding:11px;border-radius:8px;border:none;font-size:13px;font-weight:700;cursor:pointer;}
   .btn-salvar{background:var(--gold);color:var(--on-gold);}
   .btn-cancelar{background:transparent;border:1px solid var(--border) !important;color:var(--muted);}
-  .btn-excluir{background:transparent;border:1px solid #e35b5b !important;color:#e35b5b;margin-top:10px;width:100%;padding:10px;border-radius:8px;font-size:12px;cursor:pointer;}
+  .btn-excluir{background:transparent;border:1px solid var(--erro,#e35b5b) !important;color:var(--erro,#e35b5b);margin-top:10px;width:100%;padding:10px;border-radius:8px;font-size:12px;cursor:pointer;}
 
   .cobranca-box{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);}
   .cobranca-box h3{font-size:13px;color:var(--gold);margin:0 0 8px;}
   .cobranca-aviso{font-size:12px;color:var(--muted);}
   .btn-cobranca{width:100%;padding:11px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:700;font-size:13px;cursor:pointer;}
   .btn-cobranca:disabled{opacity:0.5;cursor:not-allowed;}
-  .cobranca-pago{font-size:12px;color:#5ac878;font-weight:700;}
+  .cobranca-pago{font-size:12px;color:var(--ok,#5ac878);font-weight:700;}
   .cobranca-link-row{display:flex;gap:8px;margin-top:12px;align-items:center;}
   .cobranca-link-row input{flex:1;font-size:12px;}
   .cobranca-link-row input[type="date"], .cobranca-link-row select{padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:12px;font-family:inherit;}
@@ -121,6 +121,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/vivo.css">
 <link rel="stylesheet" href="assets/css/marca.css">
+<link rel="stylesheet" href="assets/css/tema-claro.css">
 </head>
 <body>
 

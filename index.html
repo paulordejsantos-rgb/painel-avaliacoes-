@@ -31,7 +31,7 @@
   .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
   .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
   .login-box button:disabled{opacity:0.5;cursor:not-allowed;}
-  .login-err{color:#e35b5b;font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
+  .login-err{color:var(--erro,#e35b5b);font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
 
   /* ---- DASHBOARD ---- */
   .app{display:none;}
@@ -80,7 +80,7 @@
   .bar-line{display:grid;grid-template-columns:96px 1fr 34px;align-items:center;gap:10px;font-size:11px;color:var(--muted);}
   .bar-track{height:8px;border-radius:99px;background:var(--field);overflow:hidden;}
   .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#8f7433,var(--gold));transition:width .6s ease;}
-  .bar-fill.estab{background:linear-gradient(90deg,#3f6ea3,#7ab0e8);}
+  .bar-fill.estab{background:linear-gradient(90deg,#3f6ea3,var(--info,#7ab0e8));}
   .bar-val{text-align:right;color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums;}
 
   /* Filtros */
@@ -103,7 +103,7 @@
   .grp-meta{font-size:11px;color:var(--muted);}
   .tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;}
   .tag-digital{background:rgba(201,168,76,0.15);color:var(--gold);}
-  .tag-estab{background:rgba(90,150,220,0.15);color:#7ab0e8;}
+  .tag-estab{background:rgba(90,150,220,0.15);color:var(--info,#7ab0e8);}
   .btn-destaque{border:1px solid var(--border);background:transparent;color:var(--muted);padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,color .15s ease;}
   .btn-destaque:hover{border-color:var(--gold);color:var(--gold);}
   .btn-destaque.ativo{background:rgba(201,168,76,0.15);border-color:var(--gold);color:var(--gold);}
@@ -152,6 +152,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/vivo.css">
 <link rel="stylesheet" href="assets/css/marca.css">
+<link rel="stylesheet" href="assets/css/tema-claro.css">
 </head>
 <body>
 

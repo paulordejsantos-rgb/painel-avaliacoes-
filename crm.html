@@ -29,7 +29,7 @@
   .login-box p{font-size:13px;color:var(--muted);margin:0 0 24px;text-align:center;}
   .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
   .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
-  .login-err{color:#e35b5b;font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
+  .login-err{color:var(--erro,#e35b5b);font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
 
   .app{display:none;}
   .app.show{display:block;}
@@ -58,8 +58,8 @@
   .contato-card .empresa{font-size:11px;color:var(--muted);margin-top:2px;}
   .contato-card .meta{font-size:11px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;}
   .contato-card .valor{color:var(--gold);font-weight:700;}
-  .contato-card .prox{color:#e8b84a;}
-  .contato-card .prox.vencido{color:#e35b5b;font-weight:700;}
+  .contato-card .prox{color:var(--aviso,#e8b84a);}
+  .contato-card .prox.vencido{color:var(--erro,#e35b5b);font-weight:700;}
   .empty-col{font-size:11px;color:var(--muted);text-align:center;padding:14px 0;}
 
   .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:200;align-items:center;justify-content:center;padding:20px;}
@@ -73,7 +73,7 @@
   .modal-actions button{flex:1;padding:11px;border-radius:8px;border:none;font-size:13px;font-weight:700;cursor:pointer;}
   .btn-salvar{background:var(--gold);color:var(--on-gold);}
   .btn-cancelar{background:transparent;border:1px solid var(--border) !important;color:var(--muted);}
-  .btn-excluir{background:transparent;border:1px solid #e35b5b !important;color:#e35b5b;margin-top:10px;width:100%;padding:10px;border-radius:8px;font-size:12px;cursor:pointer;}
+  .btn-excluir{background:transparent;border:1px solid var(--erro,#e35b5b) !important;color:var(--erro,#e35b5b);margin-top:10px;width:100%;padding:10px;border-radius:8px;font-size:12px;cursor:pointer;}
 
   .interacoes-list{margin-top:10px;display:flex;flex-direction:column;gap:8px;max-height:180px;overflow-y:auto;}
   .interacao-item{background:var(--field);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;}
@@ -93,11 +93,11 @@
   .followups-list{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;}
   .followup-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;min-width:200px;cursor:pointer;}
   .followup-card:hover{border-color:var(--gold);}
-  .followup-card.vencido{border-color:#e35b5b;}
+  .followup-card.vencido{border-color:var(--erro,#e35b5b);}
   .followup-card .nome{font-size:13px;font-weight:700;}
   .followup-card .empresa{font-size:11px;color:var(--muted);margin-top:2px;}
-  .followup-card .data{font-size:11px;margin-top:6px;color:#e8b84a;font-weight:700;}
-  .followup-card.vencido .data{color:#e35b5b;}
+  .followup-card .data{font-size:11px;margin-top:6px;color:var(--aviso,#e8b84a);font-weight:700;}
+  .followup-card.vencido .data{color:var(--erro,#e35b5b);}
   .followups-empty{font-size:12px;color:var(--muted);}
 
   .relatorio-section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:18px;}
@@ -118,6 +118,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/vivo.css">
 <link rel="stylesheet" href="assets/css/marca.css">
+<link rel="stylesheet" href="assets/css/tema-claro.css">
 </head>
 <body>
 

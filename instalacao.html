@@ -29,7 +29,7 @@
   .login-box p{font-size:13px;color:var(--muted);margin:0 0 24px;text-align:center;}
   .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
   .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
-  .login-err{color:#e35b5b;font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
+  .login-err{color:var(--erro,#e35b5b);font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
 
   .app{display:none;}
   .app.show{display:block;}
@@ -60,17 +60,17 @@
   .lead-nome{font-weight:700;}
   .expand-arrow{display:inline-block;width:14px;color:var(--gold);}
   .status-badge{font-size:11px;padding:4px 10px;border-radius:10px;font-weight:700;white-space:nowrap;}
-  .status-novo{background:rgba(122,176,232,0.15);color:#7ab0e8;}
+  .status-novo{background:rgba(122,176,232,0.15);color:var(--info,#7ab0e8);}
   .status-contatado{background:rgba(201,168,76,0.15);color:var(--gold);}
-  .status-proposta_enviada{background:rgba(232,184,74,0.15);color:#e8b84a;}
-  .status-negociacao{background:rgba(180,120,220,0.15);color:#b478dc;}
-  .status-fechado{background:rgba(90,200,120,0.15);color:#5ac878;}
-  .status-perdido{background:rgba(227,91,91,0.15);color:#e35b5b;}
+  .status-proposta_enviada{background:rgba(232,184,74,0.15);color:var(--aviso,#e8b84a);}
+  .status-negociacao{background:rgba(180,120,220,0.15);color:var(--roxo,#b478dc);}
+  .status-fechado{background:rgba(90,200,120,0.15);color:var(--ok,#5ac878);}
+  .status-perdido{background:rgba(227,91,91,0.15);color:var(--erro,#e35b5b);}
 
   .prog-wrap{display:flex;flex-direction:column;gap:5px;min-width:160px;}
   .prog-bar{background:var(--field);border:1px solid var(--border);border-radius:6px;height:8px;overflow:hidden;}
   .prog-fill{height:100%;background:var(--gold);border-radius:6px;transition:width .3s;}
-  .prog-fill.completo{background:#5ac878;}
+  .prog-fill.completo{background:var(--ok,#5ac878);}
   .prog-label{font-size:11px;color:var(--muted);}
 
   .checklist-row td{padding:0;border-bottom:1px solid var(--border);}
@@ -80,20 +80,20 @@
   .checklist-item{display:flex;align-items:flex-start;gap:10px;padding:6px 0;}
   .checklist-item input[type=checkbox]{width:18px;height:18px;min-width:18px;margin-top:1px;accent-color:var(--gold);cursor:pointer;}
   .checklist-item label{font-size:13px;line-height:1.4;cursor:pointer;}
-  .checklist-item.done label{color:#5ac878;}
+  .checklist-item.done label{color:var(--ok,#5ac878);}
 
   .loading{padding:40px;text-align:center;color:var(--muted);}
   .empty{padding:40px;text-align:center;color:var(--muted);}
   .cli-cell{display:flex;flex-direction:column;gap:5px;min-width:170px;}
   .cli-alertas{display:flex;flex-wrap:wrap;gap:4px;}
-  .alerta{font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:rgba(227,91,91,0.15);color:#e35b5b;white-space:nowrap;}
-  .alerta.aviso{background:rgba(232,184,74,0.15);color:#e8b84a;}
+  .alerta{font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:rgba(227,91,91,0.15);color:var(--erro,#e35b5b);white-space:nowrap;}
+  .alerta.aviso{background:rgba(232,184,74,0.15);color:var(--aviso,#e8b84a);}
   .cli-nao{font-size:12px;color:var(--muted);}
   .cli-painel{display:flex;flex-direction:column;gap:12px;}
   .cli-datas{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:var(--muted);}
   .cli-datas strong{color:var(--gold-light);}
   .cli-passo{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:4px 0;border-bottom:1px dashed var(--border);}
-  .cli-passo.feito{color:#5ac878;}
+  .cli-passo.feito{color:var(--ok,#5ac878);}
   .cli-passo small{color:var(--muted);white-space:nowrap;}
   .btn-manual{align-self:flex-start;padding:9px 16px;border-radius:999px;border:none;background:var(--gold-grad);color:var(--on-gold);font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;}
   .checklist-inline.duas-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
@@ -109,13 +109,14 @@
   .modal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
   .modal-actions button{flex:1;padding:11px;border-radius:8px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
   .modal-actions button.principal{background:var(--gold-grad);color:var(--on-gold);border:none;}
-  .modal-err{color:#e35b5b;font-size:12px;margin-top:10px;min-height:16px;}
+  .modal-err{color:var(--erro,#e35b5b);font-size:12px;margin-top:10px;min-height:16px;}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/vivo.css">
 <link rel="stylesheet" href="assets/css/marca.css">
+<link rel="stylesheet" href="assets/css/tema-claro.css">
 </head>
 <body>
 
@@ -606,10 +607,10 @@ async function copiarEmailManual(){
     ta.remove();
   }
   if(copiou){
-    msg.style.color = '#5ac878';
+    msg.style.color = 'var(--ok,#5ac878)';
     msg.textContent = 'Texto copiado. Cole no webmail da Hostinger.';
     if(await registrarEnvio()){
-      msg.style.color = '#5ac878';
+      msg.style.color = 'var(--ok,#5ac878)';
       msg.textContent = 'Texto copiado e instalação liberada. Cole no webmail da Hostinger.';
     }
   }else{

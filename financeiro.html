@@ -29,7 +29,7 @@
   .login-box p{font-size:13px;color:var(--muted);margin:0 0 24px;text-align:center;}
   .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
   .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
-  .login-err{color:#e35b5b;font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
+  .login-err{color:var(--erro,#e35b5b);font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
 
   .app{display:none;}
   .app.show{display:block;}
@@ -46,7 +46,7 @@
   .stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
   .stat-card .lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:4px;}
   .stat-card .val{font-size:20px;font-weight:700;color:var(--gold);}
-  .stat-card.alerta .val{color:#e35b5b;}
+  .stat-card.alerta .val{color:var(--erro,#e35b5b);}
 
   .filters{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
   .filters select{background:var(--card);color:var(--txt);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;}
@@ -62,8 +62,8 @@
   .tipo-badge{font-size:10px;padding:3px 8px;border-radius:10px;background:var(--field);border:1px solid var(--border);color:var(--muted);white-space:nowrap;}
   .status-badge{font-size:11px;padding:4px 10px;border-radius:10px;font-weight:700;white-space:nowrap;}
   .status-pendente{background:rgba(201,168,76,0.15);color:var(--gold);}
-  .status-pago{background:rgba(90,200,120,0.15);color:#5ac878;}
-  .status-atrasado{background:rgba(227,91,91,0.15);color:#e35b5b;}
+  .status-pago{background:rgba(90,200,120,0.15);color:var(--ok,#5ac878);}
+  .status-atrasado{background:rgba(227,91,91,0.15);color:var(--erro,#e35b5b);}
   .acao-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer;white-space:nowrap;}
   .acao-btn:hover{border-color:var(--gold);color:var(--gold);}
   .loading{padding:40px;text-align:center;color:var(--muted);}
@@ -74,6 +74,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/vivo.css">
 <link rel="stylesheet" href="assets/css/marca.css">
+<link rel="stylesheet" href="assets/css/tema-claro.css">
 </head>
 <body>
 

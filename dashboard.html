@@ -30,7 +30,7 @@
   .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
   .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
   .login-box button:disabled{opacity:0.5;cursor:not-allowed;}
-  .login-err{color:#e35b5b;font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
+  .login-err{color:var(--erro,#e35b5b);font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
 
   .app{display:none;}
   .app.show{display:block;}
@@ -57,14 +57,14 @@
   .kpi .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;}
   .kpi .val{font-size:32px;font-weight:700;color:var(--gold);line-height:1.1;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .kpi .sub{font-size:12px;color:var(--muted);}
-  .kpi.alerta .val{color:#e35b5b;}
+  .kpi.alerta .val{color:var(--erro,#e35b5b);}
 
   .duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:16px;}
   .panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px;min-width:0;}
   .duas .panel{margin-bottom:0;}
   .panel h3{font-size:16px;margin:0 0 4px;color:var(--txt);}
   .panel .desc{font-size:12px;color:var(--muted);margin:0 0 16px;}
-  .erro{color:#e35b5b;font-size:13px;margin:0;}
+  .erro{color:var(--erro,#e35b5b);font-size:13px;margin:0;}
   .vazio{color:var(--muted);font-size:13px;margin:0;}
 
   .barra-linha{display:grid;grid-template-columns:minmax(110px,36%) 1fr 64px;align-items:center;gap:12px;padding:5px 0;font-size:13px;}
@@ -91,13 +91,14 @@
   .situacao span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
   .situacao strong{display:block;font-size:22px;color:var(--gold-light);margin:4px 0 2px;font-variant-numeric:tabular-nums;}
   .situacao small{color:var(--muted);font-size:12px;}
-  .situacao.atrasado strong.tem{color:#e35b5b;}
+  .situacao.atrasado strong.tem{color:var(--erro,#e35b5b);}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/vivo.css">
 <link rel="stylesheet" href="assets/css/marca.css">
+<link rel="stylesheet" href="assets/css/tema-claro.css">
 <style id="tema-site">
   /* Dashboard nas cores do site acasaedesigner.com (marfim, azul-marinho e
      dourado, src/index.css do site), em vez do tema escuro das outras abas.
