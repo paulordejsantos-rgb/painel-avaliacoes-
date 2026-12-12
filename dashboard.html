@@ -106,7 +106,7 @@
     --bg:#fbfaf7; --card:#ffffff; --card-2:#f4eee2; --field:#e9eef5;
     --border:#e7e1d4; --line-strong:#0f1e33;
     --gold:#8a6d24; --gold-light:#8a6d24; --gold-grad:linear-gradient(135deg,#c4a34f,#eed091);
-    --on-gold:#0f1e33; --txt:#0f1e33; --muted:#4a5466;
+    --on-gold:#0f1e33; --txt:#0f1e33; --muted:#2e3a4f;
     --shadow-card:0 16px 40px -20px rgba(15,30,51,.16);
   }
   :root:not(.a11y-contraste) body{background:var(--bg);}
@@ -116,6 +116,31 @@
   :root:not(.a11y-contraste) .kpi .val{color:var(--txt);}
   :root:not(.a11y-contraste) .kpi.alerta .val,
   :root:not(.a11y-contraste) .situacao.atrasado strong.tem{color:#b42318;}
+  /* Letras maiores e mais escuras (pedido do Paulo: estavam apagadas e pequenas) */
+  :root:not(.a11y-contraste) body{font-size:16px;}
+  :root:not(.a11y-contraste) header.top .nav-links{font-size:15px;}
+  :root:not(.a11y-contraste) header.top .nav-links a{color:#0f1e33;}
+  :root:not(.a11y-contraste) .main-intro h2{font-size:30px;}
+  :root:not(.a11y-contraste) .resumo{font-size:17px !important;}
+  :root:not(.a11y-contraste) .atualizar{font-size:14px;color:#0f1e33;}
+  :root:not(.a11y-contraste) .aviso-demo{font-size:15px;color:#0f1e33;}
+  :root:not(.a11y-contraste) .kpi .lbl{font-size:13px;font-weight:600;color:#0f1e33;}
+  :root:not(.a11y-contraste) .kpi .val{font-size:36px;}
+  :root:not(.a11y-contraste) .kpi .sub{font-size:14px;}
+  :root:not(.a11y-contraste) .panel h3{font-size:20px;}
+  :root:not(.a11y-contraste) .panel .desc{font-size:15px;}
+  :root:not(.a11y-contraste) .barra-linha{font-size:15px;}
+  :root:not(.a11y-contraste) .barra-linha .num{color:#0f1e33;font-weight:600;}
+  :root:not(.a11y-contraste) .barra-linha .num small{font-size:13px;font-weight:400;}
+  :root:not(.a11y-contraste) .grupo-nome{font-size:16px;}
+  :root:not(.a11y-contraste) .grupo-nome span{font-size:14px;}
+  :root:not(.a11y-contraste) table{font-size:15px;}
+  :root:not(.a11y-contraste) th{color:#0f1e33;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em;}
+  :root:not(.a11y-contraste) .selo{font-size:13px;color:#0f1e33;background:#f7edd6;}
+  :root:not(.a11y-contraste) .situacao span{font-size:13px;font-weight:600;color:#0f1e33;}
+  :root:not(.a11y-contraste) .situacao strong{font-size:26px;color:#0f1e33;}
+  :root:not(.a11y-contraste) .situacao small{font-size:14px;}
+  :root:not(.a11y-contraste) .vazio{font-size:15px;}
   :root:not(.a11y-contraste) .situacao{background:var(--card-2);}
   :root:not(.a11y-contraste) .aviso-demo{background:#f7edd6;}
   :root:not(.a11y-contraste) .erro{color:#b42318;}
