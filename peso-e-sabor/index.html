@@ -253,6 +253,7 @@ function aplicarFiltros(){
 
 async function carregarAvaliacoes(){
   document.getElementById('tabela-container').innerHTML = '<div class="loading">Carregando...</div>';
+  if(!await temCasa('tabela-container')) return;
   let busca = sb.from('avaliacoes').select('*');
   if(visaoAdmin) busca = busca.eq('restaurante', restauranteDoDono);
   const { data, error } = await busca
@@ -340,6 +341,7 @@ function renderDocumentos(lista){
 }
 
 async function carregarDocumentos(){
+  if(!await temCasa('documentos-container')){ documentosCarregados = false; return; }
   let busca = sb.from('documentos').select('*');
   if(visaoAdmin) busca = busca.eq('restaurante', restauranteDoDono);
   const { data, error } = await busca
@@ -354,13 +356,21 @@ async function carregarDocumentos(){
 let restauranteDoDono = null;
 let visaoAdmin = false;   // administrador vendo o portal da casa (só a casa desta pasta)
 
-async function carregarInstalacao(){
+// Sem saber de qual casa é o login (internet caiu ou login de outro tipo), explica em vez de ficar em "Carregando...".
+async function temCasa(container){
   if(!restauranteDoDono) await carregarNomeRestaurante();
+  if(restauranteDoDono) return true;
+  document.getElementById(container).innerHTML = '<div class="empty">Não foi possível abrir os dados da casa. Confira a internet e se você entrou com o login do dono. <br><br><button type="button" class="hj-btn cheio" onclick="location.reload()">Tentar de novo</button></div>';
+  return false;
+}
+
+async function carregarInstalacao(){
+  if(!await temCasa('instalacao-container')) return;
   if(visaoAdmin){
     document.getElementById('instalacao-container').innerHTML = '<div class="empty">Aqui o dono marca os passos da instalação. Você acompanha pela aba <a href="/instalacao.html">Instalação do painel</a>.</div>';
     return;
   }
-  if(restauranteDoDono) carregarInstalacaoPortal(sb, restauranteDoDono);
+  carregarInstalacaoPortal(sb, restauranteDoDono);
 }
 
 async function carregarNomeRestaurante(){
