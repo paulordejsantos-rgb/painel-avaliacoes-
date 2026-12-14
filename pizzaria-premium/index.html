@@ -7,6 +7,8 @@
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <script src="/assets/js/instalacao-cliente.js"></script>
 <script src="/assets/js/portal-instalacao.js"></script>
+<script src="/assets/js/hoje.js"></script>
+<script src="/assets/js/portal-hoje.js"></script>
 <style>
   :root{
     --bg:#0d0d0d; --card:#161616; --border:#2a2a2a; --gold:#C9A84C;
@@ -71,6 +73,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/marca.css">
+<link rel="stylesheet" href="/assets/css/hoje.css">
 </head>
 <body>
 
@@ -89,6 +92,7 @@
     <header class="top">
       <h1 id="titulo-header">⭐ Painel de Avaliações</h1>
       <div class="nav-links">
+        <a id="nav-hoje" onclick="mostrarSecao('hoje')" hidden>Hoje</a>
         <a id="nav-avaliacoes" class="active" onclick="mostrarSecao('avaliacoes')">Avaliações</a>
         <a id="nav-documentos" onclick="mostrarSecao('documentos')">Documentos</a>
         <a id="nav-instalacao" onclick="mostrarSecao('instalacao')">Instalação</a>
@@ -97,6 +101,10 @@
     </header>
 
     <div class="main">
+      <div id="secao-hoje" style="display:none;">
+        <div id="hoje-container" class="loading">Carregando...</div>
+      </div>
+
       <div id="secao-avaliacoes">
         <div class="stats" id="stats"></div>
 
@@ -151,6 +159,10 @@ async function fazerLogin(){
 }
 
 async function fazerLogout(){
+  HojePortal.fechar();
+  hojeAberto = false;
+  restauranteDoDono = null;
+  document.getElementById('nav-hoje').hidden = true;
   await sb.auth.signOut();
   document.getElementById('app').classList.remove('show');
   document.getElementById('login-wrap').style.display = 'flex';
@@ -202,10 +214,10 @@ function renderTabela(lista){
     return `
       <tr>
         <td class="muted">${formatarData(a.created_at)}</td>
-        <td class="muted">${a.mesa || '—'}</td>
+        <td class="muted">${a.mesa ? esc(a.mesa) : '—'}</td>
         <td><span class="tag ${tagClass}">${tagLabel}</span></td>
         <td>${notasCol}</td>
-        <td class="sugestao">${a.sugestao ? a.sugestao : '<span class="muted">—</span>'}</td>
+        <td class="sugestao">${a.sugestao ? esc(a.sugestao) : '<span class="muted">—</span>'}</td>
       </tr>`;
   }).join('');
 
@@ -261,6 +273,8 @@ function esc(t){
 }
 
 function mostrarSecao(nome){
+  document.getElementById('secao-hoje').style.display = nome === 'hoje' ? 'block' : 'none';
+  document.getElementById('nav-hoje').classList.toggle('active', nome === 'hoje');
   document.getElementById('secao-avaliacoes').style.display = nome === 'avaliacoes' ? 'block' : 'none';
   document.getElementById('secao-documentos').style.display = nome === 'documentos' ? 'block' : 'none';
   document.getElementById('nav-avaliacoes').classList.toggle('active', nome === 'avaliacoes');
@@ -345,7 +359,18 @@ async function carregarNomeRestaurante(){
   if(data && data.restaurante){
     restauranteDoDono = data.restaurante;
     document.getElementById('titulo-header').textContent = '⭐ ' + data.restaurante;
+    abrirHoje();
   }
+}
+
+// A aba Hoje só aparece nas casas ligadas em assets/js/portal-hoje.js; nelas, é a primeira tela.
+let hojeAberto = false;
+function abrirHoje(){
+  if(hojeAberto || !HojePortal.temHoje(restauranteDoDono)) return;
+  hojeAberto = true;
+  document.getElementById('nav-hoje').hidden = false;
+  mostrarSecao('hoje');
+  HojePortal.abrir(sb, restauranteDoDono);
 }
 
 function mostrarApp(){

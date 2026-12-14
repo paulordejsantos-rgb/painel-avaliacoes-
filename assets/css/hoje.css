@@ -1,0 +1,72 @@
+/* Aba Hoje do portal do restaurante. Usa as variáveis de marca.css. */
+#hoje-container { color: var(--txt); padding: 0; text-align: left; font-size: 16px; line-height: 1.5; --suave: #B4C2D5; }
+#hoje-container h2, #hoje-container h3, #hoje-container h4, #hoje-container p, #hoje-container ul { margin: 0; padding: 0; }
+#hoje-container ul { list-style: none; }
+.hj-ola h2, .hj-carta h2 { font: 400 clamp(32px, 5vw, 48px)/1.08 'Instrument Serif', Georgia, serif; letter-spacing: 0; text-wrap: balance; }
+.hj-ola em { color: var(--gold-light); }
+.hj-ola p { color: var(--suave); font-size: 17px; padding-top: 8px !important; }
+.hj-numeros { display: grid; grid-template-columns: repeat(4, 1fr); margin: 26px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.hj-numeros div { padding: 18px 18px; border-left: 1px solid var(--border); min-width: 0; }
+.hj-numeros div:first-child { border-left: 0; padding-left: 0; }
+.hj-numeros dt { color: var(--suave); font-size: 15px; }
+.hj-numeros dd { margin: 2px 0 0; font-size: 27px; font-weight: 600; line-height: 1.25; }
+.hj-numeros small { display: block; color: var(--suave); font-size: 14px; font-weight: 400; margin-top: 4px; line-height: 1.4; }
+.hj-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.hj-bloco { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; min-width: 0; }
+.hj-largo { grid-column: 1 / -1; }
+.hj-bloco h3 { font-size: 20px; font-weight: 600; }
+.hj-bloco > p, .hj-presentes > p, .hj-q span { color: var(--suave); font-size: 15px; }
+.hj-urgente { background: var(--card-2); border-color: var(--gold); }
+.hj-lista { margin-top: 8px !important; }
+.hj-lista li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 14px 0; border-top: 1px solid var(--border); }
+.hj-lista li:first-child { border-top: 0; }
+.hj-q { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.hj-q b { display: block; font-weight: 600; }
+.hj-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 18px; border-radius: 99px; border: 1px solid var(--line-strong); background: transparent; color: var(--txt); font: 500 15px 'Work Sans', system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.hj-btn:hover { border-color: var(--gold-light); color: var(--gold-light); }
+.hj-btn.cheio { background: var(--gold-grad); border-color: transparent; color: var(--on-gold); font-weight: 600; }
+.hj-btn.discreto { border-color: transparent; color: #B4C2D5; padding-inline: 10px; text-decoration: underline; }
+.hj-btn:disabled { opacity: .55; cursor: wait; }
+.hj-btn:focus-visible, .hj-presentes select:focus-visible, .hj-carta :focus-visible { outline: 3px solid var(--gold-light); outline-offset: 2px; }
+.hj-bloco .hj-ok { color: #7fd69a; font-weight: 500; font-size: 15px; }
+.hj-vazio { padding-top: 14px !important; }
+.hj-elogio { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
+.hj-elogio blockquote { margin: 8px 0 0; font: italic 400 clamp(24px, 3vw, 31px)/1.2 'Instrument Serif', Georgia, serif; color: var(--gold-light); overflow-wrap: anywhere; }
+.hj-dia { flex: 0 0 58px; text-align: center; border: 1px solid var(--line-strong); border-radius: 12px; padding: 6px 4px; font-size: 14px; line-height: 1.25; color: var(--suave); }
+.hj-dia strong { display: block; font-size: 20px; color: var(--txt); }
+.hj-dia.hoje { background: var(--gold-grad); border-color: transparent; color: var(--on-gold); }
+.hj-dia.hoje strong { color: var(--on-gold); }
+.hj-presentes { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 20px; }
+.hj-presentes h4 { font-size: 17px; font-weight: 600; }
+.hj-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+.hj-tres label { font-size: 15px; font-weight: 500; min-width: 0; }
+.hj-tres select, .hj-carta select, .hj-carta textarea { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 10px 12px; border-radius: 12px; border: 1px solid #6b86ab; background: var(--field); color: var(--txt); font: 400 16px/1.5 'Work Sans', system-ui, sans-serif; }
+#hoje-container .hj-colunas { display: flex; gap: 8px; align-items: flex-end; margin: 16px 0 14px; overflow-x: auto; }
+.hj-colunas li { flex: 1 0 30px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 15px; }
+.hj-colunas i { width: min(34px, 80%); background: var(--gold); border-radius: 4px 4px 0 0; }
+.hj-colunas b { align-self: stretch; text-align: center; border-top: 1px solid var(--line-strong); margin-top: -5px; padding-top: 6px; font-weight: 400; color: var(--suave); }
+#hoje-container .hj-barras { display: grid; gap: 12px; margin-top: 16px; }
+.hj-barras li { display: grid; grid-template-columns: minmax(90px, 170px) 1fr 34px; gap: 12px; align-items: center; font-size: 15px; }
+.hj-barras span { overflow-wrap: anywhere; line-height: 1.3; }
+.hj-barras i { display: block; height: 14px; min-width: 4px; background: var(--gold); border-radius: 0 4px 4px 0; }
+.hj-barras strong { text-align: right; font-weight: 600; }
+.hj-carta { background: var(--card); color: var(--txt); border: 1px solid var(--gold); border-radius: 20px; padding: 26px; width: min(540px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow: auto; }
+.hj-carta::backdrop { background: rgba(5, 12, 24, .75); }
+.hj-carta h2 { font-size: 32px; margin: 0; overflow-wrap: anywhere; }
+.hj-carta label { display: block; margin-top: 16px; font-weight: 500; font-size: 16px; }
+.hj-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.hj-recado { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; width: max-content; max-width: calc(100vw - 32px); background: var(--txt); color: var(--on-gold); padding: 13px 20px; border-radius: 12px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.hj-recado.ver { opacity: 1; }
+@media (max-width: 800px) {
+  .hj-grade, .hj-tres { grid-template-columns: minmax(0, 1fr); }
+  .hj-numeros { grid-template-columns: 1fr 1fr; }
+  .hj-numeros div { padding: 15px 0 15px 15px; }
+  .hj-numeros div:nth-child(odd) { border-left: 0; padding-left: 0; padding-right: 10px; }
+  .hj-numeros div:nth-child(n+3) { border-top: 1px solid var(--border); }
+}
+@media (max-width: 520px) {
+  .hj-bloco { padding: 20px 18px; }
+  .hj-numeros dd { font-size: 22px; }
+  .hj-elogio { grid-template-columns: 1fr; justify-items: start; }
+  .hj-barras li { grid-template-columns: 110px 1fr 30px; gap: 8px; }
+}

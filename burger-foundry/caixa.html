@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/assets/css/marca.css">
 <link rel="stylesheet" href="/assets/css/operacao.css">
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="/assets/js/hoje.js"></script>
 <script src="/assets/js/operacao.js"></script>
 <script src="/assets/js/operacao-telas.js"></script>
 </head>
@@ -39,7 +40,10 @@
 
   function pedidosDaComanda(id) { return ultimo.pedidos.filter(function (p) { return p.comanda_id === id; }); }
   function comandaDaMesa(m) { return ultimo.comandas.find(function (c) { return c.mesa === m; }); }
-  function nomeAviso(t) { return t === 'conta' ? 'pediu a conta' : 'chama o garçom'; }
+  function nomeAviso(a) {
+    if (a.tipo === 'festa') return 'está comemorando ' + esc((window.Hoje.FESTAS[a.festa] || { mesa: 'uma data especial' }).mesa);
+    return a.tipo === 'conta' ? 'pediu a conta' : 'chama o garçom';
+  }
 
   function itensHtml(itens) {
     return '<ul class="op-itens">' + (itens || []).map(function (it) {
@@ -56,7 +60,8 @@
     // Avisos: chamados pendentes + pedidos prontos para levar
     var linhas = [];
     estado.avisos.forEach(function (a) {
-      linhas.push('<div class="op-aviso"><div class="op-aviso-txt">Mesa ' + esc(a.mesa) + ' ' + nomeAviso(a.tipo) +
+      linhas.push('<div class="op-aviso"><div class="op-aviso-txt">Mesa ' + esc(a.mesa) + ' ' + nomeAviso(a) +
+        (a.tipo === 'festa' ? '<small>' + esc(window.Hoje.textoFesta(a, estado.presentes)) + '</small>' : '') +
         '<small>há ' + OP.minutosDesde(a.criado_em, agora) + ' min</small></div>' +
         '<button type="button" class="op-btn" data-acao="atender" data-id="' + esc(a.id) + '">Atendido</button></div>');
     });

@@ -13,7 +13,7 @@
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   var cfg = null;
-  var estado = { restaurante: '', numMesas: 0, comandas: [], pedidos: [], avisos: [], conectado: false };
+  var estado = { restaurante: '', numMesas: 0, presentes: {}, comandas: [], pedidos: [], avisos: [], conectado: false };
   var canal = null, timerRecon = null, timerCarga = null, timerRelogio = null, timerSeguranca = null;
   var conhecidos = null;           // ids de pedidos/avisos já vistos (para tocar só no que é novo)
   var audioCtx = null;
@@ -136,6 +136,12 @@
       ]);
       ped = res[0]; avi = res[1];
       if (ped.error || avi.error) { marcarConexao(false); return; }
+    }
+
+    // Presente que a casa escolheu para cada comemoração (só muda o texto do aviso).
+    if (estado.avisos.concat(avi.data || []).some(function (a) { return a.tipo === 'festa'; })) {
+      var pre = await sb.from('presentes_casa').select('aniversario,casamento,noivado').eq('restaurante', cfg.restaurante).maybeSingle();
+      if (!pre.error && pre.data) estado.presentes = pre.data;
     }
 
     estado.restaurante = cfg.restaurante;

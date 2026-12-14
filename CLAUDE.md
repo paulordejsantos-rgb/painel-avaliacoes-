@@ -58,6 +58,13 @@ Painel administrativo estático (HTML + Supabase, hospedado na Vercel). Cada aba
 - Restaurante novo na operação: `insert into public.operacao_restaurantes (restaurante, num_mesas, demonstracao) values (...)` (com OK do Paulo) + páginas `/<slug>/caixa.html` e `cozinha.html` copiadas trocando o nome.
 - Testar sem senha: abrir a tela local e chamar `OperacaoTela.mostrarParaTeste({ numMesas: 12, comandas: [...], pedidos: [...], avisos: [...] })`.
 
+## Tela Hoje e comemorações (13/12/2026, Pizzaria Premium)
+- Spec: `docs/superpowers/specs/2026-12-13-tela-hoje-comemoracoes-design.md`. Regras puras em `assets/js/hoje.js` (teste `tests/hoje.test.js`), tela em `assets/js/portal-hoje.js` + `assets/css/hoje.css`. Casas ligadas: lista `CASAS` em `portal-hoje.js`.
+- Migração `migracoes/2026-12-13_comemoracoes.sql` (**ainda não aplicada**; tem `_ROLLBACK.sql` e teste). Ordem para publicar: banco, depois painel, depois cardápio.
+- `comemoracoes` guarda WhatsApp: só dono e admin leem (`eh_dono`); caixa, cozinha e colaborador não. O cliente entra por `avisar_festa` e `guardar_comemoracao`, com código da mesa e aceite.
+- Os ids de presentes e festas se repetem em `hoje.js`, na migração e em `app/Comemorar.tsx` do cardápio. As regras do cadastro se repetem em `app/operacao.ts` do cardápio. Mudou um, mude os outros.
+- Ver sem senha: no portal, mostre `#app`, `mostrarSecao('hoje')` e chame `HojePortal.mostrarParaTeste(casa, dados, quando)`; nada vai ao banco.
+
 ## Autoinstalação do cliente (desde 10/12/2026)
 Spec: `docs/superpowers/specs/2026-12-10-autoinstalacao-cliente-design.md`. O dono instala sozinho; o Paulo acompanha.
 - Fluxo: contrato assinado → login do dono (`/novo-cliente`) → em `instalacao.html`, botão **Enviar manual** (só admin) liga o lead ao restaurante (`leads.restaurante`, `leads.email_dono`), cria a linha em `instalacao_cliente` com `liberado_em` e mostra o e-mail pronto (abrir no e-mail ou copiar; enviar de contato@acasaedesigner.com; senha vai separada pelo WhatsApp).
