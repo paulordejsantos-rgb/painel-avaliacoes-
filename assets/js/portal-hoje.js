@@ -10,6 +10,7 @@
   var CASAS = ['Pizzaria Premium', 'The Burger Foundry', 'Bistrô Elegante'];
   var H = window.Hoje;
   var sb = null, restaurante = '', d = null, pessoa = null, canal = null, timer = null, espera = null, agoraTeste = null;
+  var geral = false;   // true no CRM do administrador (crm.html): contatos de todas as casas, sem a tela Hoje
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function el(id) { return document.getElementById(id); }
@@ -18,7 +19,27 @@
   function plural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
 
   // ---------- Dados ----------
+  async function carregarGeral() {
+    var r = await Promise.all([
+      sb.from('operacao_restaurantes').select('restaurante,plano'),
+      sb.from('comemoracoes').select('id,restaurante,tipo,nome,dia,mes,whatsapp,parabens_em,aceite_em'),
+      sb.from('presentes_casa').select('*')
+    ]);
+    if (r.some(function (x) { return x.error; })) {
+      if (d) aviso('Sem conexão. Os dados podem estar desatualizados.'); else erroCrm();
+      return;
+    }
+    d = { planos: {}, presentesDasCasas: {}, comemoracoes: r[1].data };
+    r[0].data.forEach(function (x) { d.planos[x.restaurante] = x.plano; });
+    r[2].data.forEach(function (x) { d.presentesDasCasas[x.restaurante] = x; });
+    desenharCrm();
+  }
+  function erroCrm() {
+    crmHtml = '';
+    el('crm-container').innerHTML = '<div class="empty">Não foi possível carregar os clientes. <button type="button" class="hj-btn" data-hj="recarregar">Tentar de novo</button></div>';
+  }
   async function carregar() {
+    if (geral) return carregarGeral();
     var inicio = H.inicioDoDia(agora());
     var mes = new Date(inicio.getTime() - 30 * 86400000).toISOString();
     var i = inicio.toISOString();
@@ -34,7 +55,7 @@
     if (r.some(function (x) { return x.error; })) {
       if (d) aviso('Sem conexão. Os dados podem estar desatualizados.');
       else el('hoje-container').innerHTML = '<div class="empty">Não foi possível carregar a tela Hoje. <button type="button" class="hj-btn" data-hj="recarregar">Tentar de novo</button></div>';
-      if (!d) { crmHtml = ''; el('crm-container').innerHTML = '<div class="empty">Não foi possível carregar os clientes. <button type="button" class="hj-btn" data-hj="recarregar">Tentar de novo</button></div>'; }
+      if (!d) erroCrm();
       return;
     }
     d = { plano: (r[0].data || {}).plano || 'profissional', cortesia: !!(r[0].data || {}).cortesia, comandas: r[1].data, pedidos: r[2].data, avisos: r[3].data,
@@ -158,7 +179,8 @@
   var crmHtml = '';
   function desenharCrm() {
     if (!d) return;
-    var dia = H.diaDoRestaurante(agora()), todos = H.clientes(d.comemoracoes, dia, d.plano);
+    var dia = H.diaDoRestaurante(agora()), todos = geral ? H.clientesDasCasas(d.comemoracoes, dia, d.planos) : H.clientes(d.comemoracoes, dia, d.plano);
+    if (geral && el('crm-casa').value) todos = H.filtrarClientes(todos, '', '', el('crm-casa').value);   // os números também são da casa escolhida
     var lista = H.filtrarClientes(todos, el('crm-busca').value, el('crm-tipo').value);
     var mesAtual = function (iso) { var x = H.diaDoRestaurante(new Date(iso)); return x.ano === dia.ano && x.mes === dia.mes; };
     var perto = todos.filter(function (p) { return p.festas[0].faltam <= 30; }).length;
@@ -167,14 +189,14 @@
       kpi('Neste mês', todos.filter(function (p) { return mesAtual(p.desde); }).length, 'cadastros feitos no cardápio') +
       kpi('Vão comemorar', perto, 'nos próximos 30 dias');
     el('crm-count').textContent = 'Mostrando ' + plural(lista.length, 'cliente', 'clientes');
-    var html = !todos.length ? '<div class="empty">Nenhum cliente ainda. Convide as mesas a tocar em “Comemorar” no cardápio: quem deixar o contato aparece aqui.</div>'
+    var html = !todos.length ? '<div class="empty">Nenhum cliente ainda. ' + (geral ? 'Quem' : 'Convide as mesas a tocar em “Comemorar” no cardápio: quem') + ' deixar o contato ' + (geral ? 'em “Comemorar” no cardápio ' : '') + 'aparece aqui.</div>'
       : !lista.length ? '<div class="empty">Nenhum cliente encontrado com essa busca.</div>'
-      : '<table><thead><tr><th>Cliente</th><th>WhatsApp</th><th>Comemorações</th><th>Cadastro</th></tr></thead><tbody>' + lista.map(linhaCrm).join('') + '</tbody></table>';
+      : '<table><thead><tr><th class="crm-col-nome">Cliente</th>' + (geral ? '<th>Restaurante</th>' : '') + '<th>WhatsApp</th><th class="crm-col-festas">Comemorações</th><th>Cadastro</th></tr></thead><tbody>' + lista.map(linhaCrm).join('') + '</tbody></table>';
     if (html === crmHtml) return;                         // a atualização de cada minuto não tira o foco de ninguém
     crmHtml = html; el('crm-container').className = ''; el('crm-container').innerHTML = html;
   }
   function linhaCrm(p) {
-    return '<tr class="item"><td data-label="Cliente"><span class="crm-nome">' + esc(p.nome) + '</span></td>' +
+    return '<tr class="item"><td data-label="Cliente"><span class="crm-nome">' + esc(p.nome) + '</span></td>' + (geral ? '<td data-label="Restaurante">' + esc(p.restaurante) + '</td>' : '') +
       '<td data-label="WhatsApp"><span class="crm-fone">' + esc(H.telefone(p.whatsapp)) + '</span></td><td data-label="Comemorações">' +
       p.festas.map(function (f) {
         var data = new Date(Date.UTC(2024, f.mes - 1, f.dia)).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -202,7 +224,7 @@
     faixa.id = 'hj-recado'; faixa.className = 'hj-recado'; faixa.setAttribute('role', 'status');
     document.body.appendChild(faixa);
   }
-  function escrever() { el('hj-texto').value = H.mensagem(pessoa, restaurante, el('hj-mimo').value); ligar(); }
+  function escrever() { el('hj-texto').value = H.mensagem(pessoa, pessoa.restaurante || restaurante, el('hj-mimo').value); ligar(); }
   function ligar() { el('hj-zap').href = H.linkWhatsApp(pessoa.whatsapp, el('hj-texto').value); }
 
   var tRecado;
@@ -221,7 +243,7 @@
     if (acao === 'carta') {
       pessoa = d.comemoracoes.find(function (c) { return c.id === id; }); if (!pessoa) return;
       el('hj-carta-titulo').textContent = 'Parabéns para ' + pessoa.nome;
-      el('hj-mimo').innerHTML = opcoes(pessoa.tipo, d.presentes[pessoa.tipo]);
+      el('hj-mimo').innerHTML = opcoes(pessoa.tipo, (geral ? d.presentesDasCasas[pessoa.restaurante] || {} : d.presentes)[pessoa.tipo]);
       escrever(); el('hj-carta').showModal(); return;
     }
     if (acao === 'apagar') {
@@ -286,18 +308,26 @@
     if (canal) { sb.removeChannel(canal); canal = null; }
     d = null; if (el('hoje-container')) el('hoje-container').innerHTML = '';
     crmHtml = ''; ['crm-stats', 'crm-container', 'crm-count'].forEach(function (id) { el(id).innerHTML = ''; });
-    el('crm-busca').value = ''; el('crm-tipo').value = '';
+    ['crm-busca', 'crm-tipo', 'crm-casa'].forEach(function (id) { if (el(id)) el(id).value = ''; });
+  }
+
+  // CRM do administrador: lê de novo cada vez que a aba é aberta.
+  async function abrirGeral(cliente) {
+    sb = cliente; geral = true; montarCarta();
+    await carregar();
   }
 
   window.HojePortal = {
+    abrirGeral: abrirGeral,
     temHoje: function (casa) { return CASAS.indexOf(casa) >= 0; }, abrir: abrir, fechar: fechar, filtrarCrm: desenharCrm,
     // Ver a tela sem senha (CLAUDE.md, "Como testar sem senha"): dados de exemplo, nada vai ao banco.
     mostrarParaTeste: function (casa, dados, quando) {
       restaurante = casa; d = dados; agoraTeste = quando ? new Date(quando) : null;
       sb = { rpc: async function (n, a) { window.HojePortal.chamadas.push([n, a]); return { error: null }; },
              from: function () { throw new Error('teste não lê o banco'); } };
-      carregar = async function () { desenhar(); desenharCrm(); };
-      montarCarta(); desenhar(); desenharCrm();
+      geral = !!dados.planos;                         // com planos por casa: CRM do administrador
+      carregar = async function () { if (!geral) desenhar(); desenharCrm(); };
+      montarCarta(); carregar();
     },
     chamadas: []
   };

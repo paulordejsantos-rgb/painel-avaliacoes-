@@ -49,3 +49,21 @@ test('Avaliações do portal segue a do administrador, sem o que é só dele', (
   for (const x of ['alternarDestaque', 'filtro-restaurante']) assert.ok(!t.includes(x), x);
   assert.ok(t.indexOf('/assets/css/portal.css') > 0 && t.indexOf('/assets/css/portal.css') < t.indexOf('/assets/css/tema-claro.css'));
 });
+
+test('CRM do administrador junta as casas sem misturar clientes nem planos', () => {
+  const l = H.clientesDasCasas([
+    c('1', 'Ana', 'aniversario', 28, 12, '21900000001', { restaurante: 'Pizzaria Premium' }),
+    c('2', 'Ana', 'aniversario', 28, 12, '21900000001', { restaurante: 'Bistrô Elegante' }),
+    c('3', 'Rui', 'noivado', 16, 12, '21900000003', { restaurante: 'Pizzaria Premium' })
+  ], HOJE, { 'Pizzaria Premium': 'profissional', 'Bistrô Elegante': 'premium' });
+  assert.deepEqual(l.map(p => [p.restaurante, p.nome, p.festas[0].podeParabens]),
+    [['Pizzaria Premium', 'Rui', true], ['Bistrô Elegante', 'Ana', true], ['Pizzaria Premium', 'Ana', false]]);
+  assert.deepEqual(H.filtrarClientes(l, 'ana', '', 'Pizzaria Premium').map(p => p.festas[0].id), ['1']);
+});
+test('CRM do administrador tem tudo o que o CRM do cliente tem', () => {
+  const adm = ler('crm.html'), portal = ler('pizzaria-premium/index.html').split('id="secao-crm"')[1].split('id="secao-documentos"')[0];
+  const ids = [...portal.matchAll(/id="(crm-[a-z]+)"/g)].map(m => m[1]);
+  assert.ok(ids.length >= 5);
+  for (const id of [...ids, 'crm-casa', 'tab-clientes', 'view-clientes']) assert.ok(adm.includes(`id="${id}"`), id);
+  for (const f of ['css/portal.css', 'css/hoje.css', 'js/hoje.js', 'js/portal-hoje.js']) assert.ok(adm.includes('assets/' + f), f);
+});

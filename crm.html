@@ -15,6 +15,9 @@
 <meta name="apple-mobile-web-app-title" content="Painel A&D">
 
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="assets/js/hoje.js"></script>
+<script src="assets/js/portal-hoje.js"></script>
+<link rel="stylesheet" href="assets/css/portal.css">
 <style>
   :root{
     --bg:#0d0d0d; --card:#161616; --border:#2a2a2a; --gold:#C9A84C;
@@ -39,7 +42,7 @@
   header.top .nav-links a{color:var(--muted);text-decoration:none;}
   header.top .nav-links a.active{color:var(--gold);font-weight:700;}
   header.top button{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:8px;font-size:13px;cursor:pointer;}
-  .btn-novo{background:var(--gold) !important;color:var(--on-gold) !important;font-weight:700;border:none !important;}
+  .btn-novo{margin-left:auto;min-height:44px;padding:9px 18px;border-radius:99px;font-size:14px;cursor:pointer;background:var(--gold) !important;color:var(--on-gold) !important;font-weight:700;border:none !important;}
 
   .main{max-width:1400px;margin:0 auto;padding:20px;}
 
@@ -84,7 +87,7 @@
 
   .loading{padding:40px;text-align:center;color:var(--muted);}
 
-  .tabs{display:flex;gap:8px;margin-bottom:18px;}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
   .tab-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:9px 18px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;}
   .tab-btn.active{background:var(--gold);color:var(--on-gold);border-color:var(--gold);}
 
@@ -118,6 +121,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/vivo.css">
 <link rel="stylesheet" href="assets/css/marca.css">
+<link rel="stylesheet" href="assets/css/hoje.css">
 <link rel="stylesheet" href="assets/css/tema-claro.css">
 <link rel="stylesheet" href="assets/css/menu-lateral.css">
 </head>
@@ -151,7 +155,6 @@
         <a href="manual.html">Manual</a>
       </div>
       <div style="display:flex;gap:10px;align-items:center;">
-        <button class="btn-novo" onclick="abrirNovoContato()">+ Novo Contato</button>
         <a class="sino-notificacoes" href="notificacoes.html" title="Notificações" aria-label="Notificações">🔔<span class="sino-badge" hidden></span></a>
         <button onclick="fazerLogout()">Sair</button>
       </div>
@@ -161,6 +164,8 @@
       <div class="tabs">
         <button class="tab-btn active" id="tab-funil" onclick="mudarAba('funil')">Funil</button>
         <button class="tab-btn" id="tab-relatorios" onclick="mudarAba('relatorios')">Relatórios</button>
+        <button class="tab-btn" id="tab-clientes" onclick="mudarAba('clientes')">Clientes das casas</button>
+        <button class="btn-novo" onclick="abrirNovoContato()">+ Novo Contato</button>
       </div>
 
       <div id="view-funil">
@@ -189,6 +194,38 @@
           <h3>Tempo médio no estágio atual</h3>
           <div class="tempo-grid" id="tempo-stats"></div>
         </div>
+      </div>
+
+      <div id="view-clientes" style="display:none;">
+        <div class="main-intro">
+          <h2>Clientes das casas</h2>
+          <p>Quem deixou o contato no cardápio de cada restaurante. É a mesma lista que o dono vê no CRM dele.</p>
+        </div>
+
+        <div class="stats" id="crm-stats"></div>
+
+        <div class="filters">
+          <input type="search" id="crm-busca" placeholder="Buscar por nome ou telefone" aria-label="Buscar por nome ou telefone" autocomplete="off" oninput="HojePortal.filtrarCrm()">
+          <select id="crm-casa" onchange="HojePortal.filtrarCrm()" aria-label="Filtrar por restaurante">
+            <option value="">Todos os restaurantes</option>
+            <option value="Bistrô Elegante">Bistrô Elegante</option>
+            <option value="Peso &amp; Sabor">Peso &amp; Sabor</option>
+            <option value="Pizzaria Premium">Pizzaria Premium</option>
+            <option value="The Burger Foundry">The Burger Foundry</option>
+          </select>
+          <select id="crm-tipo" onchange="HojePortal.filtrarCrm()" aria-label="Filtrar por comemoração">
+            <option value="">Todas as comemorações</option>
+            <option value="aniversario">Aniversário</option>
+            <option value="casamento">Aniversário de casamento</option>
+            <option value="noivado">Noivado</option>
+          </select>
+          <span class="count" id="crm-count" role="status"></span>
+        </div>
+
+        <div class="table-wrap">
+          <div id="crm-container" class="loading">Carregando...</div>
+        </div>
+        <p class="crm-nota">A pessoa aceitou receber mensagem do restaurante, só na data dela. Prefira que o dono envie o parabéns, do WhatsApp da casa. O que você marcar ou apagar aqui muda também no painel dele.</p>
       </div>
     </div>
   </div>
@@ -297,6 +334,8 @@ async function fazerLogin(){
 }
 
 async function fazerLogout(){
+  HojePortal.fechar();
+  mudarAba('funil');
   await sb.auth.signOut();
   document.getElementById('app').classList.remove('show');
   document.getElementById('login-wrap').style.display = 'flex';
@@ -397,6 +436,9 @@ function mudarAba(aba){
   document.getElementById('tab-relatorios').classList.toggle('active', aba === 'relatorios');
   document.getElementById('view-funil').style.display = aba === 'funil' ? 'block' : 'none';
   document.getElementById('view-relatorios').style.display = aba === 'relatorios' ? 'block' : 'none';
+  document.getElementById('tab-clientes').classList.toggle('active', aba === 'clientes');
+  document.getElementById('view-clientes').style.display = aba === 'clientes' ? 'block' : 'none';
+  if(aba === 'clientes') HojePortal.abrirGeral(sb);
   if(aba === 'relatorios') carregarRelatorios();
 }
 

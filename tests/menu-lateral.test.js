@@ -44,3 +44,7 @@ test('cada item do menu tem o seu ícone', () => {
     for (const l of links) assert.ok(ICONES[l], a + ': ' + l);
   }
 });
+test('cabeçalho do administrador não tem botão extra por cima da barra de acessibilidade', () => {
+  for (const a of ABAS) assert.ok(!ler(a + '.html').split('<header class="top">')[1].split('</header>')[0].includes('btn-novo'), a);
+  for (const a of ['crm', 'leads']) assert.ok(ler(a + '.html').includes('<button class="btn-novo"'), a);
+});

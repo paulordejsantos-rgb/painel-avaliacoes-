@@ -41,7 +41,7 @@
   header.top .nav-links a{color:var(--muted);text-decoration:none;}
   header.top .nav-links a.active{color:var(--gold);font-weight:700;}
   header.top button{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:8px;font-size:13px;cursor:pointer;}
-  .btn-novo{background:var(--gold) !important;color:var(--on-gold) !important;font-weight:700;border:none !important;}
+  .btn-novo{margin-left:auto;min-height:44px;padding:9px 18px;border-radius:99px;font-size:14px;cursor:pointer;background:var(--gold) !important;color:var(--on-gold) !important;font-weight:700;border:none !important;}
 
   .main{max-width:1400px;margin:0 auto;padding:20px;}
 
@@ -154,7 +154,6 @@
         <a href="manual.html">Manual</a>
       </div>
       <div style="display:flex;gap:10px;align-items:center;">
-        <button class="btn-novo" onclick="abrirNovoLead()">+ Novo Lead</button>
         <a class="sino-notificacoes" href="notificacoes.html" title="Notificações" aria-label="Notificações">🔔<span class="sino-badge" hidden></span></a>
         <button onclick="fazerLogout()">Sair</button>
       </div>
@@ -178,6 +177,7 @@
           <option value="recente">Mais recente primeiro</option>
           <option value="urgente">Mais urgente primeiro</option>
         </select>
+        <button class="btn-novo" onclick="abrirNovoLead()">+ Novo Lead</button>
       </div>
 
       <div class="tabela-wrap">

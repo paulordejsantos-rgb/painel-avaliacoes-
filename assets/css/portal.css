@@ -2,6 +2,7 @@
    Abas Avaliações e CRM do portal do restaurante (<casa>/index.html).
    Mesmo visual da aba Avaliações do administrador (index.html, estilo
    na própria página). Mudou lá, mude aqui. Carregado antes de vivo.css.
+   crm.html (aba Clientes das casas) também usa, antes do estilo dela.
    ============================================================ */
 .main{max-width:1200px;margin:0 auto;padding:28px 20px 60px;}
 .main-intro{margin:0 0 22px;}
@@ -49,7 +50,7 @@
 .filters .count{margin-left:auto;font-size:12px;color:var(--muted);}
 
 /* Tabela */
-.table-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.table-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow-x:auto;}
 table{width:100%;border-collapse:collapse;font-size:13px;}
 th{text-align:left;padding:12px 16px;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid var(--border);background:var(--field);}
 td{padding:13px 16px;border-bottom:1px solid var(--border);vertical-align:top;}
@@ -73,8 +74,8 @@ tr:last-child td{border-bottom:none;}
 .crm-festa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;}
 .crm-festa + .crm-festa{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
 .crm-festa div{flex:1 1 140px;min-width:0;}
-#crm-container th:first-child{width:24%;}
-#crm-container th:nth-child(3){width:50%;}
+.crm-col-nome{width:24%;}
+.crm-col-festas{width:46%;}
 .crm-festa small{display:block;color:var(--muted);font-size:13px;margin-top:2px;}
 .crm-fone{white-space:nowrap;}
 .crm-nota{font-size:14px;color:var(--muted);line-height:1.5;margin:16px 0 0;}

@@ -196,11 +196,19 @@
       return porFone[k];
     }).sort(function (a, b) { return a.festas[0].faltam - b.festas[0].faltam || a.nome.localeCompare(b.nome, 'pt-BR'); });
   }
+  // CRM do administrador: cada casa com os seus clientes e o seu plano.
+  function clientesDasCasas(lista, hoje, planos) {
+    var casas = {};
+    lista.forEach(function (c) { (casas[c.restaurante] = casas[c.restaurante] || []).push(c); });
+    return Object.keys(casas).reduce(function (todos, casa) {
+      return todos.concat(clientes(casas[casa], hoje, planos[casa]).map(function (p) { p.restaurante = casa; return p; }));
+    }, []).sort(function (a, b) { return a.festas[0].faltam - b.festas[0].faltam || a.nome.localeCompare(b.nome, 'pt-BR') || a.restaurante.localeCompare(b.restaurante, 'pt-BR'); });
+  }
   function semAcento(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
-  function filtrarClientes(lista, busca, tipo) {
+  function filtrarClientes(lista, busca, tipo, casa) {
     var b = semAcento(busca), fone = /^[\d\s()+-]+$/.test(b) ? b.replace(/\D/g, '') : '';
     return lista.filter(function (p) {
-      return (!tipo || p.festas.some(function (f) { return f.tipo === tipo; })) &&
+      return (!casa || p.restaurante === casa) && (!tipo || p.festas.some(function (f) { return f.tipo === tipo; })) &&
         (!b || p.festas.some(function (f) { return semAcento(f.nome).indexOf(b) >= 0; }) || (fone && p.whatsapp.indexOf(fone) >= 0));
     });
   }
@@ -233,7 +241,7 @@
     FESTAS: FESTAS, PRESENTES: PRESENTES, presente: presente, textoFesta: textoFesta,
     diaDoRestaurante: diaDoRestaurante, inicioDoDia: inicioDoDia, resumoDoDia: resumoDoDia,
     MOTIVOS_DIFERENCA: MOTIVOS_DIFERENCA, TIPOS_CORTESIA: TIPOS_CORTESIA, contasDoDia: contasDoDia,
-    urgentes: urgentes, elogio: elogio, proximas: proximas, clientes: clientes, filtrarClientes: filtrarClientes, telefone: telefone, mensagem: mensagem, linkWhatsApp: linkWhatsApp
+    urgentes: urgentes, elogio: elogio, proximas: proximas, clientes: clientes, clientesDasCasas: clientesDasCasas, filtrarClientes: filtrarClientes, telefone: telefone, mensagem: mensagem, linkWhatsApp: linkWhatsApp
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else raiz.Hoje = api;
