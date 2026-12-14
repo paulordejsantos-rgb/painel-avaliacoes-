@@ -162,6 +162,12 @@ async function fazerLogout(){
   HojePortal.fechar();
   hojeAberto = false;
   restauranteDoDono = null;
+  visaoAdmin = false;
+  documentosCarregados = false;                     // quem entrar depois não vê os dados de quem saiu
+  todasAvaliacoes = [];
+  ['stats', 'tabela-container', 'documentos-container', 'instalacao-container'].forEach(id => { document.getElementById(id).innerHTML = ''; });
+  document.getElementById('titulo-header').textContent = '⭐ Painel de Avaliações';
+  mostrarSecao('avaliacoes');
   document.getElementById('nav-hoje').hidden = true;
   await sb.auth.signOut();
   document.getElementById('app').classList.remove('show');
@@ -247,9 +253,9 @@ function aplicarFiltros(){
 
 async function carregarAvaliacoes(){
   document.getElementById('tabela-container').innerHTML = '<div class="loading">Carregando...</div>';
-  const { data, error } = await sb
-    .from('avaliacoes')
-    .select('*')
+  let busca = sb.from('avaliacoes').select('*');
+  if(visaoAdmin) busca = busca.eq('restaurante', restauranteDoDono);
+  const { data, error } = await busca
     .order('created_at', { ascending: false });
   if(error){
     document.getElementById('tabela-container').innerHTML = '<div class="empty">Erro ao carregar avaliações: ' + error.message + '</div>';
@@ -334,9 +340,9 @@ function renderDocumentos(lista){
 }
 
 async function carregarDocumentos(){
-  const { data, error } = await sb
-    .from('documentos')
-    .select('*')
+  let busca = sb.from('documentos').select('*');
+  if(visaoAdmin) busca = busca.eq('restaurante', restauranteDoDono);
+  const { data, error } = await busca
     .order('criado_em', { ascending: false });
   if(error){
     document.getElementById('documentos-container').innerHTML = '<div class="empty">Erro ao carregar documentos: ' + error.message + '</div>';
@@ -346,9 +352,14 @@ async function carregarDocumentos(){
 }
 
 let restauranteDoDono = null;
+let visaoAdmin = false;   // administrador vendo o portal da casa (só a casa desta pasta)
 
 async function carregarInstalacao(){
   if(!restauranteDoDono) await carregarNomeRestaurante();
+  if(visaoAdmin){
+    document.getElementById('instalacao-container').innerHTML = '<div class="empty">Aqui o dono marca os passos da instalação. Você acompanha pela aba <a href="/instalacao.html">Instalação do painel</a>.</div>';
+    return;
+  }
   if(restauranteDoDono) carregarInstalacaoPortal(sb, restauranteDoDono);
 }
 
@@ -360,7 +371,16 @@ async function carregarNomeRestaurante(){
     restauranteDoDono = data.restaurante;
     document.getElementById('titulo-header').textContent = '⭐ ' + data.restaurante;
     abrirHoje();
+    return;
   }
+  const casa = Hoje.casaDaPagina(location.pathname);
+  if(!casa) return;
+  const { data: admin } = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
+  if(!admin) return;
+  visaoAdmin = true;
+  restauranteDoDono = casa;
+  document.getElementById('titulo-header').textContent = '⭐ ' + casa + ' · administrador';
+  abrirHoje();
 }
 
 // A aba Hoje só aparece nas casas ligadas em assets/js/portal-hoje.js; nelas, é a primeira tela.
@@ -373,10 +393,10 @@ function abrirHoje(){
   HojePortal.abrir(sb, restauranteDoDono);
 }
 
-function mostrarApp(){
+async function mostrarApp(){
   document.getElementById('login-wrap').style.display = 'none';
   document.getElementById('app').classList.add('show');
-  carregarNomeRestaurante();
+  await carregarNomeRestaurante();                  // antes das avaliações: define de qual casa são
   carregarAvaliacoes();
 }
 

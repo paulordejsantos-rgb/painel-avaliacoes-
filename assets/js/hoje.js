@@ -188,7 +188,19 @@
     return 'https://wa.me/55' + String(numero).replace(/\D/g, '') + '?text=' + encodeURIComponent(texto);
   }
 
+  // ---------- Portal aberto pelo administrador ----------
+  // O dono tem a casa no perfil; o administrador vê a casa da pasta em que abriu o portal.
+  var CASA_POR_PASTA = {
+    'pizzaria-premium': 'Pizzaria Premium', 'burger-foundry': 'The Burger Foundry',
+    'bistro-elegante': 'Bistrô Elegante', 'peso-e-sabor': 'Peso & Sabor'
+  };
+  function casaDaPagina(caminho) {
+    var pasta = String(caminho || '').split('/')[1] || '';
+    return Object.prototype.hasOwnProperty.call(CASA_POR_PASTA, pasta) ? CASA_POR_PASTA[pasta] : null;
+  }
+
   var api = {
+    CASA_POR_PASTA: CASA_POR_PASTA, casaDaPagina: casaDaPagina,
     FESTAS: FESTAS, PRESENTES: PRESENTES, presente: presente, textoFesta: textoFesta,
     diaDoRestaurante: diaDoRestaurante, inicioDoDia: inicioDoDia, resumoDoDia: resumoDoDia,
     MOTIVOS_DIFERENCA: MOTIVOS_DIFERENCA, TIPOS_CORTESIA: TIPOS_CORTESIA, contasDoDia: contasDoDia,
