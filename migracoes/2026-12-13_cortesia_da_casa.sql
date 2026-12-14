@@ -1,4 +1,4 @@
--- Cortesia da casa. NÃO APLICADA ainda: exige OK do Paulo (é produção).
+-- Cortesia da casa. Aplicada em produção em 13/12/2026, com o OK do Paulo.
 -- Spec: docs/superpowers/specs/2026-12-13-cortesia-da-casa-design.md
 -- Desfazer: 2026-12-13_cortesia_da_casa_ROLLBACK.sql. Teste: testes/2026-12-13_cortesia_da_casa_teste.sql
 -- Depende de 2026-12-13_comemoracoes.sql. Motivos: os mesmos de MOTIVOS_DIFERENCA em assets/js/hoje.js.

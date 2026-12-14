@@ -66,7 +66,7 @@ Painel administrativo estático (HTML + Supabase, hospedado na Vercel). Cada aba
 - Ver sem senha: no portal, mostre `#app`, `mostrarSecao('hoje')` e chame `HojePortal.mostrarParaTeste(casa, dados, quando)`; nada vai ao banco.
 
 ## Cortesia da casa (13/12/2026, Pizzaria Premium)
-- Spec: `docs/superpowers/specs/2026-12-13-cortesia-da-casa-design.md`. Migração `migracoes/2026-12-13_cortesia_da_casa.sql` (**ainda não aplicada**; tem `_ROLLBACK.sql` e teste). Ordem para publicar: banco, depois painel.
+- Spec: `docs/superpowers/specs/2026-12-13-cortesia-da-casa-design.md`. Migração `migracoes/2026-12-13_cortesia_da_casa.sql` (aplicada em 13/12/2026; tem `_ROLLBACK.sql` e teste).
 - Liga por casa em `operacao_restaurantes.cortesia`. Limites em `presentes_casa`, mudados só por `configurar_cortesia` (dono e admin). `fechar_mesa` de 6 parâmetros confere tudo no banco; a de 2 continua para as casas sem cortesia.
 - As regras se repetem em `conferirFechamento` (`assets/js/operacao.js`) e os motivos em `MOTIVOS_DIFERENCA` (`assets/js/hoje.js`). Teste: `tests/cortesia.test.js`.
 - Levar a outra casa: ligar a coluna e copiar para o `caixa.html` dela as partes de cortesia do `caixa.html` da Pizzaria.
