@@ -106,8 +106,9 @@
     document.getElementById('op-login').hidden = true;
     document.getElementById('op-app').hidden = false;
 
-    var r = await sb.from('operacao_restaurantes').select('num_mesas').eq('restaurante', cfg.restaurante).maybeSingle();
+    var r = await sb.from('operacao_restaurantes').select('*').eq('restaurante', cfg.restaurante).maybeSingle();
     estado.numMesas = (r.data && r.data.num_mesas) || 0;
+    estado.cortesia = !!(r.data && r.data.cortesia);   // Cortesia da casa ligada neste restaurante
 
     await recarregar();
     // O tempo real precisa do login ANTES de assinar o canal; sem isso o banco
@@ -138,9 +139,9 @@
       if (ped.error || avi.error) { marcarConexao(false); return; }
     }
 
-    // Presente que a casa escolheu para cada comemoração (só muda o texto do aviso).
-    if (estado.avisos.concat(avi.data || []).some(function (a) { return a.tipo === 'festa'; })) {
-      var pre = await sb.from('presentes_casa').select('aniversario,casamento,noivado').eq('restaurante', cfg.restaurante).maybeSingle();
+    // Presente de cada comemoração e limites de cortesia definidos pelo dono.
+    if (estado.cortesia || estado.avisos.concat(avi.data || []).some(function (a) { return a.tipo === 'festa'; })) {
+      var pre = await sb.from('presentes_casa').select('*').eq('restaurante', cfg.restaurante).maybeSingle();
       if (!pre.error && pre.data) estado.presentes = pre.data;
     }
 

@@ -40,7 +40,12 @@
 .hj-presentes h4 { font-size: 17px; font-weight: 600; }
 .hj-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
 .hj-tres label { font-size: 15px; font-weight: 500; min-width: 0; }
-.hj-tres select, .hj-carta select, .hj-carta textarea { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 10px 12px; border-radius: 12px; border: 1px solid #6b86ab; background: var(--field); color: var(--txt); font: 400 16px/1.5 'Work Sans', system-ui, sans-serif; }
+.hj-tres select, .hj-tres input[inputmode], .hj-carta select, .hj-carta textarea { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 10px 12px; border-radius: 12px; border: 1px solid #6b86ab; background: var(--field); color: var(--txt); font: 400 16px/1.5 'Work Sans', system-ui, sans-serif; }
+#hoje-container .hj-sub { margin-top: 24px; }
+.hj-tres .hj-liga { display: flex; align-items: center; gap: 12px; min-height: 48px; align-self: end; cursor: pointer; }
+.hj-liga input { width: 22px; height: 22px; flex: none; accent-color: var(--gold); }
+.hj-tres input:disabled { opacity: .55; }
+.hj-tres input:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 2px; }
 #hoje-container .hj-colunas { display: flex; gap: 8px; align-items: flex-end; margin: 16px 0 14px; overflow-x: auto; }
 .hj-colunas li { flex: 1 0 30px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 15px; }
 .hj-colunas i { width: min(34px, 80%); background: var(--gold); border-radius: 4px 4px 0 0; }

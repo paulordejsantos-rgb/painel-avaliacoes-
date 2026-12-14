@@ -81,11 +81,31 @@
     return grade;
   }
 
+  // Fechamento com cortesia: as mesmas regras de fechar_mesa no banco
+  // (migracoes/2026-12-13_cortesia_da_casa.sql), para avisar antes de enviar.
+  // Devolve o que falta corrigir, ou '' se pode fechar.
+  function conferirFechamento(c, regras) {
+    var cent = function (v) { return Math.round(Number(v || 0) * 100); };
+    var consumo = cent(c.consumo), cortesia = cent(c.cortesia);
+    if (cortesia > 0) {
+      if (!c.tipo) return 'Escolha o que é a cortesia.';
+      if (!c.festa) return 'Escolha o que a mesa comemora.';
+      if (c.tipo === 'consumo' && !regras.consumo_ligado) return 'O dono não ligou o consumo por conta da casa.';
+      var limite = c.tipo === 'consumo' ? regras.limite_consumo : regras.limite_presente;
+      if (cortesia > cent(limite)) return 'A cortesia passa do limite do dono, que é ' + formatarBRL(Number(limite)) + ' por mesa.';
+      if (cortesia > consumo) return 'A cortesia é maior que o consumo da mesa.';
+    }
+    var falta = consumo - cent(c.pago) - cortesia;
+    if (falta > 0 && !c.motivo) return 'Faltam ' + formatarBRL(falta / 100) + ' para o consumo da mesa. Escolha o motivo.';
+    return '';
+  }
+
   var api = {
     ESTADOS_PEDIDO: ESTADOS_PEDIDO, ROTULO_ESTADO: ROTULO_ESTADO, MENSAGEM_ERRO: MENSAGEM_ERRO,
     proximoEstado: proximoEstado, validarItens: validarItens, totalItens: totalItens,
     formatarBRL: formatarBRL, mesaDaUrl: mesaDaUrl, codigoValido: codigoValido,
-    minutosDesde: minutosDesde, gradeMesas: gradeMesas
+    minutosDesde: minutosDesde, gradeMesas: gradeMesas,
+    conferirFechamento: conferirFechamento
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else raiz.Operacao = api;

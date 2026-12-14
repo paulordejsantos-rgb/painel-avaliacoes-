@@ -23,23 +23,23 @@
     var mes = new Date(inicio.getTime() - 30 * 86400000).toISOString();
     var i = inicio.toISOString();
     var r = await Promise.all([
-      sb.from('operacao_restaurantes').select('plano').eq('restaurante', restaurante).maybeSingle(),
-      sb.from('comandas').select('id,mesa,aberta_em,fechada_em').eq('restaurante', restaurante).gte('aberta_em', i),
+      sb.from('operacao_restaurantes').select('plano,cortesia').eq('restaurante', restaurante).maybeSingle(),
+      sb.from('comandas').select('id,mesa,aberta_em,fechada_em,valor_pago,cortesia,cortesia_tipo,cortesia_festa,motivo_diferenca').eq('restaurante', restaurante).gte('aberta_em', i),
       sb.from('pedidos').select('id,comanda_id,mesa,itens,total,estado,criado_em,pronto_em').eq('restaurante', restaurante).gte('criado_em', i),
       sb.from('avisos').select('id,comanda_id,mesa,tipo,festa,segredo,criado_em,atendido_em').eq('restaurante', restaurante).gte('criado_em', i),
       sb.from('avaliacoes').select('id,nota_digital,nota_tradicional,nota_estabelecimento,sugestao,created_at,cuidado_em').eq('restaurante', restaurante).gte('created_at', mes),
       sb.from('comemoracoes').select('id,tipo,nome,dia,mes,whatsapp,parabens_em').eq('restaurante', restaurante),
-      sb.from('presentes_casa').select('aniversario,casamento,noivado').eq('restaurante', restaurante).maybeSingle()
+      sb.from('presentes_casa').select('*').eq('restaurante', restaurante).maybeSingle()
     ]);
     if (r.some(function (x) { return x.error; })) {
       if (d) aviso('Sem conexão. Os dados podem estar desatualizados.');
       else el('hoje-container').innerHTML = '<div class="empty">Não foi possível carregar a tela Hoje. <button type="button" class="hj-btn" data-hj="recarregar">Tentar de novo</button></div>';
       return;
     }
-    d = { plano: (r[0].data || {}).plano || 'profissional', comandas: r[1].data, pedidos: r[2].data, avisos: r[3].data,
+    d = { plano: (r[0].data || {}).plano || 'profissional', cortesia: !!(r[0].data || {}).cortesia, comandas: r[1].data, pedidos: r[2].data, avisos: r[3].data,
           avaliacoes: r[4].data, comemoracoes: r[5].data, presentes: r[6].data || {} };
     var foco = document.activeElement;                    // não fecha a lista de presentes na mão do dono
-    if (foco && foco.dataset && foco.dataset.presente) return;
+    if (foco && foco.dataset && (foco.dataset.presente || foco.dataset.limite)) return;
     desenhar();
   }
   function agendar() { clearTimeout(espera); espera = setTimeout(carregar, 300); }
@@ -64,7 +64,7 @@
         numero('Pedidos', r.pedidos, 'feitos na mesa') +
         numero('Espera na cozinha', r.espera == null ? '—' : r.espera + ' min', r.espera == null ? 'nenhum prato pronto ainda' : 'do pedido até ficar pronto') +
         numero('Garçom atende em', r.atendimento == null ? '—' : r.atendimento + ' min', r.atendimento == null ? 'nenhum chamado atendido ainda' : 'depois que a mesa chama') +
-      '</dl><div class="hj-grade">' + blocoUrgentes(H.urgentes(dadosUrgentes(t), t)) + blocoElogio() + blocoFestas(dia) + blocoHoras(r) + blocoPratos(r) + '</div>';
+      '</dl><div class="hj-grade">' + blocoUrgentes(H.urgentes(dadosUrgentes(t), t)) + blocoElogio() + blocoFestas(dia) + blocoContas() + blocoHoras(r) + blocoPratos(r) + '</div>';
   }
 
   function dadosUrgentes(t) {
@@ -105,11 +105,32 @@
       '<div class="hj-presentes"><h4>Presentes da casa</h4><p>Escolha o que a equipe leva à mesa em cada comemoração</p><div class="hj-tres">' +
         Object.keys(H.FESTAS).map(function (t) {
           return '<label>' + H.FESTAS[t].rotulo + '<select data-presente="' + t + '">' + opcoes(t, d.presentes[t]) + '</select></label>';
-        }).join('') + '</div></div></section>';
+        }).join('') + '</div>' + (d.cortesia ? blocoLimites() : '') + '</div></section>';
   }
   function opcoes(tipo, atual) {
     var p = H.presente(tipo, atual).id;
     return H.PRESENTES[tipo].map(function (x) { return '<option value="' + x.id + '"' + (x.id === p ? ' selected' : '') + '>' + x.nome + '</option>'; }).join('');
+  }
+
+  // Quanto a casa pode dar por mesa. O Caixa não passa destes valores (conferido no banco).
+  function blocoLimites() {
+    var p = d.presentes, campo = function (id, rotulo, valor, desligado) {
+      return '<label>' + rotulo + '<input data-limite="' + id + '" inputmode="decimal" autocomplete="off" value="' + Number(valor).toFixed(2).replace('.', ',') + '"' + (desligado ? ' disabled' : '') + '></label>';
+    };
+    return '<h4 class="hj-sub">Limite de cortesia por mesa</h4><p>O Caixa não consegue passar destes valores. Os convidados pagam normalmente.</p>' +
+      '<div class="hj-tres">' + campo('limite_presente', 'Presente, até (R$)', p.limite_presente) +
+      '<label class="hj-liga"><input type="checkbox" data-limite="consumo_ligado"' + (p.consumo_ligado ? ' checked' : '') + '>Oferecer também o consumo de quem comemora</label>' +
+      campo('limite_consumo', 'Consumo, até (R$)', p.limite_consumo, !p.consumo_ligado) + '</div>';
+  }
+
+  function blocoContas() {
+    if (!d.cortesia) return '';
+    var r = H.contasDoDia(d.comandas, d.pedidos);
+    return '<section class="hj-bloco hj-largo"><h3>Cortesias da casa</h3>' +
+      (r.lista.length ? '<p>Hoje a casa deu ' + reais(r.cortesias) + ' em cortesias' + (r.faltou ? ' e ' + reais(r.faltou) + ' ficaram sem pagar' : '') + '</p>' +
+        '<ul class="hj-lista">' + r.lista.map(function (x) {
+          return '<li><div class="hj-q"><b>Mesa ' + esc(x.mesa) + '</b><span>' + esc(x.texto) + '</span></div><strong>' + reais(x.valor) + '</strong></li>';
+        }).join('') + '</ul>' : '<p class="hj-vazio">Nenhuma cortesia hoje, e nenhuma conta fechada abaixo do consumo.</p>') + '</section>';
   }
 
   function blocoHoras(r) {
@@ -192,6 +213,25 @@
     if (await rpc('escolher_presente', { p_restaurante: restaurante, p_tipo: t, p_presente: novo })) {
       d.presentes[t] = novo; aviso('Presente escolhido: ' + H.presente(t, novo).nome + '.');
     } else s.value = antes;
+  });
+
+  document.addEventListener('change', async function (e) {
+    var campo = e.target.dataset && e.target.dataset.limite; if (!campo) return;
+    var novo = Object.assign({}, d.presentes), el0 = e.target, v;
+    if (campo === 'consumo_ligado') v = el0.checked;
+    else {
+      var t = el0.value.trim().replace(/^R\$\s*/, '');
+      v = t === '' ? NaN : Number(t.indexOf(',') >= 0 ? t.replace(/\./g, '').replace(',', '.') : t);
+      if (!(v >= 0 && v <= 5000)) { aviso('Digite um valor entre 0 e 5.000. Ex.: 100,00'); el0.value = Number(d.presentes[campo]).toFixed(2).replace('.', ','); return; }
+    }
+    novo[campo] = v;
+    if (await rpc('configurar_cortesia', { p_restaurante: restaurante, p_limite_presente: Number(novo.limite_presente),
+      p_consumo_ligado: !!novo.consumo_ligado, p_limite_consumo: Number(novo.limite_consumo) })) {
+      d.presentes = novo;
+      aviso(campo !== 'consumo_ligado' ? 'Limite guardado: ' + reais(v) + ' por mesa.' : v ? 'Consumo de quem comemora ligado.' : 'Consumo de quem comemora desligado.');
+      if (campo === 'consumo_ligado') document.querySelector('[data-limite=limite_consumo]').disabled = !v;
+    } else if (campo === 'consumo_ligado') el0.checked = !v;
+    else el0.value = Number(d.presentes[campo]).toFixed(2).replace('.', ',');
   });
 
   // ---------- Liga e desliga ----------

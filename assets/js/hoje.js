@@ -128,6 +128,36 @@
     }).sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); })[0] || null;
   }
 
+  // ---------- Cortesias e contas abaixo do consumo ----------
+  var MOTIVOS_DIFERENCA = {
+    item_devolvido: 'Item devolvido ou cancelado',
+    desconto_dono: 'Desconto autorizado pelo dono',
+    saiu_sem_pagar: 'Cliente saiu sem pagar',
+    teste: 'Teste do sistema',
+    outro: 'Outro motivo'
+  };
+  var TIPOS_CORTESIA = { presente: 'Presente', consumo: 'Consumo de quem comemora' };
+
+  function contasDoDia(comandas, pedidos) {
+    var cent = function (v) { return Math.round(Number(v || 0) * 100); };
+    var consumo = {}, cortesias = 0, faltou = 0, lista = [];
+    pedidos.forEach(function (p) { consumo[p.comanda_id] = (consumo[p.comanda_id] || 0) + cent(p.total); });
+    comandas.forEach(function (c) {
+      if (!c.fechada_em) return;
+      var dado = cent(c.cortesia), falta = (consumo[c.id] || 0) - cent(c.valor_pago) - dado;
+      if (dado > 0) {
+        cortesias += dado;
+        lista.push({ mesa: c.mesa, valor: dado / 100, texto: 'Cortesia: ' + (TIPOS_CORTESIA[c.cortesia_tipo] || 'Presente') +
+          (FESTAS[c.cortesia_festa] ? ' · ' + FESTAS[c.cortesia_festa].rotulo : '') });
+      }
+      if (falta > 0) {
+        faltou += falta;
+        lista.push({ mesa: c.mesa, valor: falta / 100, texto: 'Ficou sem pagar: ' + (MOTIVOS_DIFERENCA[c.motivo_diferenca] || 'sem motivo registrado') });
+      }
+    });
+    return { cortesias: cortesias / 100, faltou: faltou / 100, lista: lista };
+  }
+
   // ---------- Comemorações ----------
   function dataNoAno(c, ano) {
     var ultimo = new Date(Date.UTC(ano, c.mes, 0)).getUTCDate();
@@ -161,6 +191,7 @@
   var api = {
     FESTAS: FESTAS, PRESENTES: PRESENTES, presente: presente, textoFesta: textoFesta,
     diaDoRestaurante: diaDoRestaurante, inicioDoDia: inicioDoDia, resumoDoDia: resumoDoDia,
+    MOTIVOS_DIFERENCA: MOTIVOS_DIFERENCA, TIPOS_CORTESIA: TIPOS_CORTESIA, contasDoDia: contasDoDia,
     urgentes: urgentes, elogio: elogio, proximas: proximas, mensagem: mensagem, linkWhatsApp: linkWhatsApp
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
