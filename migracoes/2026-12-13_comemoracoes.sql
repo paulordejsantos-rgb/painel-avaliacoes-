@@ -1,4 +1,4 @@
--- Tela Hoje e comemorações. NÃO APLICADA ainda: exige OK do Paulo (é produção).
+-- Tela Hoje e comemorações. Aplicada em 13/12/2026 com o OK do Paulo.
 -- Spec: docs/superpowers/specs/2026-12-13-tela-hoje-comemoracoes-design.md
 -- Desfazer: 2026-12-13_comemoracoes_ROLLBACK.sql. Teste: testes/2026-12-13_comemoracoes_teste.sql
 -- Só acrescenta; não apaga nem muda dados existentes. Os ids dos presentes são os de assets/js/hoje.js.
