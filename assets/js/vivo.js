@@ -127,12 +127,16 @@
     document.documentElement.classList.toggle('a11y-contraste', ligado);
   }
 
+  // Só o que está à vista: sem o menu, as abas escondidas e as listas de opções fechadas.
   function pegarTextoPagina() {
-    var raiz = document.querySelector('main') || document.body;
-    var clone = raiz.cloneNode(true);
-    var ignorar = clone.querySelectorAll('.a11y-bar, script, style, noscript');
-    ignorar.forEach(function (el) { el.remove(); });
-    return (clone.innerText || clone.textContent || '').trim();
+    var raiz = ['dialog[open]', 'main', '.app.show .main', '.login-wrap'].map(function (s) { return document.querySelector(s); })
+      .filter(function (e) { return e && e.getClientRects().length; })[0] || document.body;
+    var texto = raiz.innerText || '';
+    raiz.querySelectorAll('select').forEach(function (s) {
+      var escolhida = s.options[s.selectedIndex];
+      if (s.innerText) texto = texto.replace(s.innerText, '\n' + (escolhida ? escolhida.text : '') + '\n');
+    });
+    return texto.trim();
   }
 
   function falarPagina() {
@@ -151,6 +155,26 @@
       window.speechSynthesis.speak(u);
     });
   }
+
+  // Espera a página terminar de carregar os dados (no máximo 8 segundos) antes de ler.
+  var esperaFala = null;
+  function falarQuandoPronta() {
+    clearTimeout(esperaFala);
+    var tentativas = 0;
+    (function tentar() {
+      esperaFala = setTimeout(function () {
+        var carregando = Array.prototype.some.call(document.querySelectorAll('.loading'), function (e) { return e.offsetParent && /carregando/i.test(e.textContent); });
+        if (carregando && ++tentativas < 20) return tentar();
+        if (localStorage.getItem(NARRACAO_KEY) === '1') falarPagina();
+      }, 400);
+    })();
+  }
+  // Quem troca o conteúdo sem mudar de página (portal do cliente) chama isto.
+  window.lerDeNovoSeLigada = function () {
+    if (localStorage.getItem(NARRACAO_KEY) !== '1') return;
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    falarQuandoPronta();
+  };
 
   function initA11yBar() {
     if (document.querySelector('.a11y-bar')) return;
@@ -180,8 +204,7 @@
     btnContraste.classList.toggle('ativo', contrasteLigado);
     btnNarracao.classList.toggle('ativo', narracaoLigada);
     if (narracaoLigada) {
-      // Dá um instante pro conteúdo da página terminar de montar antes de ler.
-      setTimeout(falarPagina, 300);
+      falarQuandoPronta();
     }
 
     bar.querySelector('[data-a11y="font-menos"]').addEventListener('click', function () {

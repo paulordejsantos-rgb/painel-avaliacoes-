@@ -25,6 +25,14 @@ test('portal do cliente usa o menu lateral e o tema claro, igual nas quatro casa
     for (const l of links) assert.ok(ICONES[l], l);
   }
 });
+test('portal do cliente tem a acessibilidade completa do painel', () => {
+  for (const c of CASAS) {
+    const t = ler(c + '/index.html');
+    assert.ok(t.indexOf('/assets/css/vivo.css') > 0 && t.indexOf('/assets/css/vivo.css') < t.indexOf('/assets/css/marca.css'), c);
+    const voz = t.indexOf('src="/assets/js/voz.js" defer'), vivo = t.indexOf('src="/assets/js/vivo.js" defer');
+    assert.ok(voz > 0 && vivo > voz, c);
+  }
+});
 test('caixa e cozinha continuam com o visual escuro, sem o menu', () => {
   for (const c of CASAS.slice(0, 3)) for (const p of ['caixa', 'cozinha']) assert.ok(!/menu-lateral|tema-claro/.test(ler(c + '/' + p + '.html')), c + p);
 });

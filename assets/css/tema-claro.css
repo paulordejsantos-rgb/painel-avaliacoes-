@@ -87,3 +87,6 @@
 /* Botões que a página fixa com !important */
 :root:not(.a11y-contraste) .btn-novo { background: var(--gold-grad) !important; color: var(--on-gold) !important; }
 :root:not(.a11y-contraste) code { color: var(--txt); }
+
+/* Alto contraste: fundo branco, então as cores de situação também são as escuras */
+html.a11y-contraste { --ok: #1f7a3d; --aviso: #8a5a00; --info: #1f5f9e; --roxo: #6b3fa0; --erro: #b42318; --laranja: #a04a00; }

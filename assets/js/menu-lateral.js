@@ -92,10 +92,15 @@
       pintar();
     });
     fundo.addEventListener('click', fecharNoCelular);
-    if (portal) links.addEventListener('click', function (e) { if (e.target.closest('a')) fecharNoCelular(); });
+    if (portal) links.addEventListener('click', function (e) { 
+      if (!e.target.closest('a')) return;
+      fecharNoCelular();
+      if (window.lerDeNovoSeLigada) window.lerDeNovoSeLigada();
+    });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecharNoCelular(); });
     window.addEventListener('resize', function () { if (!celular()) app.classList.remove('menu-aberto'); pintar(); });
     raiz.classList.add('tem-menu-lateral');
+    if (portal) raiz.classList.add('menu-do-portal');
     pintar();
   }
 
