@@ -1,0 +1,74 @@
+/* ============================================================
+   Menu lateral das abas do administrador (assets/js/menu-lateral.js).
+   Fica em azul-marinho também no tema claro: a logo do site tem
+   letras claras. Carregado DEPOIS de tema-claro.css.
+   ============================================================ */
+.menu-lateral {
+  --menu-largura: 256px;
+  position: fixed; top: 0; bottom: 0; left: 0; z-index: 60;
+  width: var(--menu-largura); padding: 22px 14px;
+  display: flex; flex-direction: column; overflow-y: auto;
+  background: #0f1e33; color: #f6f2e9; border-right: 1px solid #233a5a;
+}
+.menu-logo { display: block; flex: none; padding: 0 10px; border-radius: 10px; }
+.menu-logo img { display: block; width: 172px; height: 62px; object-fit: cover; object-position: left; }
+.menu-titulo { margin: 26px 12px 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #b9c6d8; }
+.menu-lateral .nav-links { display: flex; flex-direction: column; gap: 4px; }
+.menu-lateral .nav-links a {
+  position: relative; display: flex; align-items: center; gap: 14px;
+  min-height: 46px; padding: 8px 14px; border-radius: 14px;
+  color: #f6f2e9; text-decoration: none; font-size: 16px;
+}
+.menu-lateral .nav-links a:hover { background: rgba(255, 255, 255, .08); }
+.menu-lateral .nav-links a.active { background: rgba(238, 208, 145, .16); color: #f0d08f; font-weight: 600; }
+.menu-lateral .nav-links a.active::before {
+  content: ''; position: absolute; left: 0; top: 11px; bottom: 11px; width: 3px; border-radius: 3px; background: #eed091;
+}
+.menu-lateral svg, .menu-botao svg {
+  width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.menu-lateral a:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+header.top .menu-botao {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border-radius: 12px;
+}
+.menu-botao:focus-visible { outline: 3px solid var(--txt); outline-offset: 2px; }
+.tem-menu-lateral header.top { justify-content: flex-start; gap: 14px; }
+.tem-menu-lateral header.top > div:last-child { margin-left: auto; }
+.menu-fundo { display: none; }
+
+/* Computador: menu sempre à vista; a barra de acessibilidade sobe para o cabeçalho */
+@media (min-width: 1101px) {
+  .tem-menu-lateral .app.show { padding-left: 256px; }
+  .tem-menu-lateral header.top { min-height: 72px; box-sizing: border-box; }
+  .tem-menu-lateral header.top .marca-ad { display: none; }
+  .tem-menu-lateral .app.show ~ .a11y-bar {
+    top: 16px; right: 164px; bottom: auto; left: auto; transform: none; flex-direction: row; gap: 6px;
+  }
+  .tem-menu-lateral .app.show ~ .a11y-bar .a11y-btn { width: 40px; height: 40px; }
+  .menu-recolhido .app.show { padding-left: 76px; }
+  .menu-recolhido .menu-lateral { --menu-largura: 76px; overflow-x: hidden; }
+  .menu-recolhido .menu-logo { padding: 0; }
+  .menu-recolhido .menu-logo img { width: 46px; height: 38px; }
+  .menu-recolhido .menu-titulo { visibility: hidden; }
+  .menu-recolhido .menu-lateral .nav-links a { justify-content: center; padding: 8px; }
+  .menu-recolhido .menu-lateral .nav-links span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* Celular e tablet: o menu abre por cima da página */
+@media (max-width: 1100px) {
+  .menu-lateral { z-index: 320; visibility: hidden; transform: translateX(-100%); }
+  .menu-aberto .menu-lateral { visibility: visible; transform: none; }
+  .menu-aberto .menu-fundo { display: block; position: fixed; inset: 0; z-index: 310; background: rgba(0, 0, 0, .6); }
+}
+
+/* Alto contraste: preto e branco */
+html.a11y-contraste .menu-lateral { background: #fff; color: #000; border-right: 2px solid #000; }
+html.a11y-contraste .menu-logo img { filter: brightness(0); }
+html.a11y-contraste .menu-titulo, html.a11y-contraste .menu-lateral .nav-links a { color: #000; }
+html.a11y-contraste .menu-lateral .nav-links a:hover { background: #e6e6e6; }
+html.a11y-contraste .menu-lateral .nav-links a.active { background: #000; color: #fff; }
+html.a11y-contraste .menu-lateral a:focus-visible { outline-color: #000; }
+
+@media print { .menu-lateral, .menu-botao { display: none; } .tem-menu-lateral .app.show { padding-left: 0; } }
