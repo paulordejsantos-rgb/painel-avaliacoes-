@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   // Casas com a aba Hoje ligada. Casa nova: acrescente aqui depois de conferir que ela grava pedidos.
-  var CASAS = ['Pizzaria Premium'];
+  var CASAS = ['Pizzaria Premium', 'The Burger Foundry', 'Bistrô Elegante'];
   var H = window.Hoje;
   var sb = null, restaurante = '', d = null, pessoa = null, canal = null, timer = null, espera = null, agoraTeste = null;
 

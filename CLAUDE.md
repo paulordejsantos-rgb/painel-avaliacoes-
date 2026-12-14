@@ -58,7 +58,7 @@ Painel administrativo estático (HTML + Supabase, hospedado na Vercel). Cada aba
 - Restaurante novo na operação: `insert into public.operacao_restaurantes (restaurante, num_mesas, demonstracao) values (...)` (com OK do Paulo) + páginas `/<slug>/caixa.html` e `cozinha.html` copiadas trocando o nome.
 - Testar sem senha: abrir a tela local e chamar `OperacaoTela.mostrarParaTeste({ numMesas: 12, comandas: [...], pedidos: [...], avisos: [...] })`.
 
-## Tela Hoje e comemorações (13/12/2026, Pizzaria Premium)
+## Tela Hoje e comemorações (Pizzaria Premium, The Burger Foundry e Bistrô Elegante)
 - Spec: `docs/superpowers/specs/2026-12-13-tela-hoje-comemoracoes-design.md`. Regras puras em `assets/js/hoje.js` (teste `tests/hoje.test.js`), tela em `assets/js/portal-hoje.js` + `assets/css/hoje.css`. Casas ligadas: lista `CASAS` em `portal-hoje.js`.
 - Migração `migracoes/2026-12-13_comemoracoes.sql` (aplicada em 13/12/2026; tem `_ROLLBACK.sql` e teste). Ordem para publicar: banco, depois painel, depois cardápio.
 - `comemoracoes` guarda WhatsApp: só dono e admin leem (`eh_dono`); caixa, cozinha e colaborador não. O cliente entra por `avisar_festa` e `guardar_comemoracao`, com código da mesa e aceite.
@@ -66,11 +66,11 @@ Painel administrativo estático (HTML + Supabase, hospedado na Vercel). Cada aba
 - Administrador no portal (14/12/2026): sem perfil de dono, a casa vem da pasta (`casaDaPagina` em `hoje.js`) e o título mostra "· administrador". Avaliações e Documentos são filtrados por essa casa. O que ele muda na aba Hoje vale de verdade. Teste: `tests/portal-admin.test.js`; os 4 `index.html` dos portais são iguais.
 - Ver sem senha: no portal, mostre `#app`, `mostrarSecao('hoje')` e chame `HojePortal.mostrarParaTeste(casa, dados, quando)`; nada vai ao banco.
 
-## Cortesia da casa (13/12/2026, Pizzaria Premium)
+## Cortesia da casa (Pizzaria Premium, The Burger Foundry e Bistrô Elegante)
 - Spec: `docs/superpowers/specs/2026-12-13-cortesia-da-casa-design.md`. Migração `migracoes/2026-12-13_cortesia_da_casa.sql` (aplicada em 13/12/2026; tem `_ROLLBACK.sql` e teste).
 - Liga por casa em `operacao_restaurantes.cortesia`. Limites em `presentes_casa`, mudados só por `configurar_cortesia` (dono e admin). `fechar_mesa` de 6 parâmetros confere tudo no banco; a de 2 continua para as casas sem cortesia.
 - As regras se repetem em `conferirFechamento` (`assets/js/operacao.js`) e os motivos em `MOTIVOS_DIFERENCA` (`assets/js/hoje.js`). Teste: `tests/cortesia.test.js`.
-- Levar a outra casa: ligar a coluna e copiar para o `caixa.html` dela as partes de cortesia do `caixa.html` da Pizzaria.
+- Os três `caixa.html` são iguais, só muda o nome da casa (`tests/casas-ligadas.test.js` confere). Mudou um, copie para os outros. Burger e Bistrô ligam com `migracoes/2026-12-14_cortesia_burger_bistro.sql` (tem `_ROLLBACK.sql` e teste). "Comemorar" fica em `src/components/Comemorar.tsx` no cardápio do Burger e em `comemorar.js` no do Bistrô.
 
 ## Autoinstalação do cliente (desde 10/12/2026)
 Spec: `docs/superpowers/specs/2026-12-10-autoinstalacao-cliente-design.md`. O dono instala sozinho; o Paulo acompanha.

@@ -37,6 +37,7 @@
   var ultimo = null;          // último estado recebido
   var mesaAberta = null;      // número da mesa cujo detalhe está aberto
   var ocupado = false;
+  var conta = null;           // o que o caixa já preencheu para fechar a mesa aberta
 
   function pedidosDaComanda(id) { return ultimo.pedidos.filter(function (p) { return p.comanda_id === id; }); }
   function comandaDaMesa(m) { return ultimo.comandas.find(function (c) { return c.mesa === m; }); }
@@ -110,9 +111,16 @@
     var peds = pedidosDaComanda(c.id);
     var soma = peds.reduce(function (s, p) { return s + Number(p.total); }, 0);
     document.getElementById('dlg-mesa-titulo').textContent = 'Mesa ' + c.mesa + ' · código ' + c.codigo;
-    var valorAtual = document.getElementById('valor-pago');
-    if (valorAtual && document.activeElement === valorAtual && dlg.open) return;   // não atrapalha quem está digitando
-    var valorDigitado = valorAtual ? valorAtual.value : null;
+    var emUso = document.activeElement;
+    if (dlg.open && emUso && emUso.closest && emUso.closest('#dlg-mesa-corpo') && /^(INPUT|SELECT)$/.test(emUso.tagName)) return;   // não atrapalha quem está digitando
+    if (!conta || conta.id !== c.id || conta.soma !== soma) {                      // mesa nova ou chegou pedido: refaz o valor
+      var festa = ultimo.avisos.find(function (a) { return a.comanda_id === c.id && a.tipo === 'festa'; });
+      var mesma = conta && conta.id === c.id ? conta : null;
+      conta = { id: c.id, soma: soma, cortesia: mesma ? mesma.cortesia : '', tipo: mesma ? mesma.tipo : 'presente',
+                festa: mesma ? mesma.festa : (festa ? festa.festa : ''), motivo: mesma ? mesma.motivo : '', erro: '',
+                aberta: mesma ? mesma.aberta : !!festa };
+      conta.pago = emReais(Math.max(0, soma - (lerValor(conta.cortesia) || 0)));
+    }
 
     document.getElementById('dlg-mesa-corpo').innerHTML =
       (bloqueada(c) ? '<p class="op-bloqueio" role="alert">Mesa bloqueada por muitos códigos errados. Toque em <b>Novo código</b> e passe o código novo ao cliente.</p>' : '') +
@@ -125,9 +133,11 @@
           '</div>';
       }).join('') : '<p class="op-vazio">Nenhum pedido pelo cardápio ainda.</p>') +
       '<div class="op-total">Pedidos pelo cardápio: ' + OP.formatarBRL(soma) + '</div>' +
+      (ultimo.cortesia && peds.length ? cortesiaHtml() : '') +
       '<label class="op-campo">Valor pago (na maquininha ou em dinheiro)' +
-      '<input id="valor-pago" inputmode="decimal" autocomplete="off" value="' +
-      esc(valorDigitado != null ? valorDigitado : soma.toFixed(2).replace('.', ',')) + '"></label>';
+      '<input id="valor-pago" data-conta="pago" inputmode="decimal" autocomplete="off" value="' + esc(conta.pago) + '"></label>' +
+      (ultimo.cortesia && peds.length ? motivoHtml() : '') +
+      '<p class="op-erro" id="conta-erro" role="alert">' + esc(conta.erro) + '</p>';
 
     document.getElementById('dlg-mesa-rodape').innerHTML =
       '<button type="button" class="op-btn secundario" data-acao="novo-codigo" data-id="' + esc(c.id) + '">Novo código</button>' +
@@ -135,12 +145,57 @@
     if (!dlg.open) dlg.showModal();
   }
 
+  // ---------- Cortesia da casa ----------
+  function emReais(v) { return v.toFixed(2).replace('.', ','); }
+  function opcoes(mapa, atual, vazio) {
+    return (vazio ? '<option value="">' + vazio + '</option>' : '') + Object.keys(mapa).map(function (k) {
+      return '<option value="' + k + '"' + (k === atual ? ' selected' : '') + '>' + esc(mapa[k]) + '</option>';
+    }).join('');
+  }
+  function cortesiaHtml() {
+    var r = ultimo.presentes, tipos = {}, festas = {};
+    tipos.presente = 'Presente (até ' + OP.formatarBRL(Number(r.limite_presente || 0)) + ')';
+    if (r.consumo_ligado) tipos.consumo = 'Consumo de quem comemora (até ' + OP.formatarBRL(Number(r.limite_consumo || 0)) + ')';
+    Object.keys(window.Hoje.FESTAS).forEach(function (k) { festas[k] = window.Hoje.FESTAS[k].rotulo; });
+    return '<details class="op-cortesia" id="cortesia"' + (conta.aberta ? ' open' : '') + '><summary>🎁 Cortesia da casa</summary>' +
+      '<p>Só para quem comemora. Os convidados pagam normalmente.</p>' +
+      '<label class="op-campo">O que a mesa comemora<select data-conta="festa">' + opcoes(festas, conta.festa, 'Escolha') + '</select></label>' +
+      '<label class="op-campo">O que a casa oferece<select data-conta="tipo">' + opcoes(tipos, conta.tipo) + '</select></label>' +
+      '<label class="op-campo">Valor por conta da casa<input data-conta="cortesia" inputmode="decimal" autocomplete="off" placeholder="0,00" value="' + esc(conta.cortesia) + '"></label>' +
+      '</details>';
+  }
+  function falta() { return Math.round((conta.soma - (lerValor(conta.pago) || 0) - (lerValor(conta.cortesia) || 0)) * 100) > 0; }
+  function motivoHtml() {
+    return '<label class="op-campo" id="campo-motivo"' + (falta() ? '' : ' hidden') + '>Por que o valor está abaixo do consumo?' +
+      '<select data-conta="motivo">' + opcoes(window.Hoje.MOTIVOS_DIFERENCA, conta.motivo, 'Escolha o motivo') + '</select></label>';
+  }
+  function mostrarErro(m) { conta.erro = m; document.getElementById('conta-erro').textContent = m; }
+
+  document.getElementById('dlg-mesa-corpo').addEventListener('input', function (e) {
+    var campo = e.target.dataset.conta;
+    if (!campo || !conta) return;
+    conta[campo] = e.target.value;
+    if (campo === 'cortesia') {                          // a cortesia já sai do valor a cobrar
+      conta.pago = emReais(Math.max(0, conta.soma - (lerValor(conta.cortesia) || 0)));
+      document.getElementById('valor-pago').value = conta.pago;
+    }
+    var m = document.getElementById('campo-motivo');
+    if (m) m.hidden = !falta();
+    mostrarErro('');
+  });
+  document.getElementById('dlg-mesa-corpo').addEventListener('toggle', function (e) {
+    if (e.target.id === 'cortesia' && conta) conta.aberta = e.target.open;
+  }, true);
+
   function fecharDetalhe() {
     mesaAberta = null;
     var dlg = document.getElementById('dlg-mesa');
     if (dlg.open) dlg.close();
   }
-  document.getElementById('dlg-mesa').addEventListener('close', function () { mesaAberta = null; });
+  document.getElementById('dlg-mesa').addEventListener('close', function () {
+    if (this.open) return;                               // já abriu outra mesa
+    mesaAberta = null; conta = null;
+  });
 
   function lerValor(txt) {
     var t = String(txt || '').trim().replace(/^R\$\s*/, '');
@@ -168,14 +223,24 @@
         await T.rpc('novo_codigo', { p_comanda: btn.dataset.id });
       } else if (acao === 'fechar-mesa') {
         var c = ultimo.comandas.find(function (x) { return x.id === btn.dataset.id; });
-        var valor = lerValor(document.getElementById('valor-pago').value);
-        if (valor == null) { alert('Informe o valor pago. Ex.: 120,50'); return; }
+        var valor = lerValor(conta.pago);
+        if (valor == null) { mostrarErro('Informe o valor pago. Ex.: 120,50'); return; }
+        var dada = conta.cortesia.trim() ? lerValor(conta.cortesia) : 0;
+        if (dada == null) { mostrarErro('Confira o valor da cortesia. Ex.: 25,00'); return; }
+        if (ultimo.cortesia) {
+          var erro = OP.conferirFechamento({ consumo: conta.soma, pago: valor, cortesia: dada, tipo: conta.tipo, festa: conta.festa, motivo: conta.motivo }, ultimo.presentes);
+          if (erro) { mostrarErro(erro); return; }
+        }
         var pendentes = pedidosDaComanda(c.id).filter(function (p) { return p.estado !== 'entregue'; }).length;
         var msg = pendentes
           ? pendentes + (pendentes > 1 ? ' pedidos ainda não entregues' : ' pedido ainda não entregue') + ' — fechar a mesa ' + c.mesa + ' mesmo assim?'
           : 'Fechar a mesa ' + c.mesa + ' com ' + OP.formatarBRL(valor) + ' pagos?';
+        if (dada) msg += '\n\nCortesia da casa: ' + OP.formatarBRL(dada) + '.';
         if (!confirm(msg)) return;
-        var ok = await T.rpc('fechar_mesa', { p_comanda: c.id, p_valor_pago: valor });
+        var ok = await T.rpc('fechar_mesa', !ultimo.cortesia ? { p_comanda: c.id, p_valor_pago: valor } : {
+          p_comanda: c.id, p_valor_pago: valor, p_cortesia: dada, p_cortesia_tipo: dada ? conta.tipo : null,
+          p_cortesia_festa: dada ? conta.festa : null, p_motivo: conta.motivo || null
+        });
         if (ok) fecharDetalhe();
       }
       await T.recarregar();
