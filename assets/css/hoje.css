@@ -1,5 +1,5 @@
 /* Aba Hoje do portal do restaurante. Usa as variáveis de marca.css. */
-#hoje-container { color: var(--txt); padding: 0; text-align: left; font-size: 16px; line-height: 1.5; --suave: #B4C2D5; }
+#hoje-container { color: var(--txt); padding: 0; text-align: left; font-size: 16px; line-height: 1.5; --suave: var(--muted); }
 #hoje-container h2, #hoje-container h3, #hoje-container h4, #hoje-container p, #hoje-container ul { margin: 0; padding: 0; }
 #hoje-container ul { list-style: none; }
 .hj-ola h2, .hj-carta h2 { font: 400 clamp(32px, 5vw, 48px)/1.08 'Instrument Serif', Georgia, serif; letter-spacing: 0; text-wrap: balance; }
@@ -25,10 +25,10 @@
 .hj-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 18px; border-radius: 99px; border: 1px solid var(--line-strong); background: transparent; color: var(--txt); font: 500 15px 'Work Sans', system-ui, sans-serif; text-decoration: none; cursor: pointer; }
 .hj-btn:hover { border-color: var(--gold-light); color: var(--gold-light); }
 .hj-btn.cheio { background: var(--gold-grad); border-color: transparent; color: var(--on-gold); font-weight: 600; }
-.hj-btn.discreto { border-color: transparent; color: #B4C2D5; padding-inline: 10px; text-decoration: underline; }
+.hj-btn.discreto { border-color: transparent; color: var(--muted); padding-inline: 10px; text-decoration: underline; }
 .hj-btn:disabled { opacity: .55; cursor: wait; }
 .hj-btn:focus-visible, .hj-presentes select:focus-visible, .hj-carta :focus-visible { outline: 3px solid var(--gold-light); outline-offset: 2px; }
-.hj-bloco .hj-ok { color: #7fd69a; font-weight: 500; font-size: 15px; }
+.hj-bloco .hj-ok { color: var(--ok, #7fd69a); font-weight: 500; font-size: 15px; }
 .hj-vazio { padding-top: 14px !important; }
 .hj-elogio { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
 .hj-elogio blockquote { margin: 8px 0 0; font: italic 400 clamp(24px, 3vw, 31px)/1.2 'Instrument Serif', Georgia, serif; color: var(--gold-light); overflow-wrap: anywhere; }
@@ -60,7 +60,7 @@
 .hj-carta h2 { font-size: 32px; margin: 0; overflow-wrap: anywhere; }
 .hj-carta label { display: block; margin-top: 16px; font-weight: 500; font-size: 16px; }
 .hj-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.hj-recado { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; width: max-content; max-width: calc(100vw - 32px); background: var(--txt); color: var(--on-gold); padding: 13px 20px; border-radius: 12px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.hj-recado { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; width: max-content; max-width: calc(100vw - 32px); background: var(--txt); color: var(--bg); padding: 13px 20px; border-radius: 12px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .hj-recado.ver { opacity: 1; }
 @media (max-width: 800px) {
   .hj-grade, .hj-tres { grid-template-columns: minmax(0, 1fr); }

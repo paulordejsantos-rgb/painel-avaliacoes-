@@ -1,5 +1,6 @@
 /* ============================================================
-   Menu lateral das abas do administrador (logo + botões à esquerda).
+   Menu lateral (logo + botões à esquerda) das abas do administrador e
+   do portal do cliente, onde cada link (#hoje...) troca a seção na página.
    Pega os links que já existem em header.top .nav-links e leva para
    a lateral: para criar uma aba nova, basta pôr o link no cabeçalho
    das páginas e o ícone aqui. Visual em assets/css/menu-lateral.css.
@@ -21,6 +22,10 @@
     'whatsapp.html': '<path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.100zM9 10h6M9 13.500h4"/>',
     'manual.html': '<path d="M12 6.500C10 5 7 4.5 3 4.500v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.500v14"/>'
   };
+  ICONES['#hoje'] = '<circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>';
+  ICONES['#avaliacoes'] = ICONES['index.html'];
+  ICONES['#documentos'] = ICONES['documentos.html'];
+  ICONES['#instalacao'] = ICONES['instalacao.html'];
   if (typeof module !== 'undefined' && module.exports) { module.exports = { ICONES: ICONES }; return; }
 
   var CHAVE = 'menu_recolhido';
@@ -35,7 +40,9 @@
 
     var lateral = document.createElement('aside');
     lateral.className = 'menu-lateral'; lateral.id = 'menu-lateral';
-    lateral.innerHTML = '<a class="menu-logo" href="dashboard.html"><img src="assets/images/logo-acd.png" width="1059" height="382" alt="A Casa &amp; Designer"></a><div class="menu-titulo">Menu</div>';
+    var portal = !!links.querySelector('a[href^="#"]');
+    var logo = '<img src="/assets/images/logo-acd.png" width="1059" height="382" alt="A Casa &amp; Designer">';
+    lateral.innerHTML = (portal ? '<div class="menu-logo">' + logo + '</div>' : '<a class="menu-logo" href="dashboard.html">' + logo + '</a>') + '<div class="menu-titulo">Menu</div>';
     var nav = document.createElement('nav');
     nav.setAttribute('aria-label', 'Menu do painel');
     nav.appendChild(links); lateral.appendChild(nav);
@@ -43,8 +50,15 @@
       var nome = a.textContent.trim();
       a.innerHTML = svg(ICONES[a.getAttribute('href')] || '<circle cx="12" cy="12" r="8"/>') + '<span>' + nome + '</span>';
       a.title = nome;
-      if (a.classList.contains('active')) a.setAttribute('aria-current', 'page');
     });
+    function marcarAtual() {
+      links.querySelectorAll('a').forEach(function (a) {
+        if (a.classList.contains('active')) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    marcarAtual();
+    new MutationObserver(marcarAtual).observe(links, { subtree: true, attributeFilter: ['class'] });
     var fundo = document.createElement('div');
     fundo.className = 'menu-fundo';
     app.insertBefore(fundo, app.firstChild); app.insertBefore(lateral, app.firstChild);
@@ -70,7 +84,7 @@
     botao.addEventListener('click', function () {
       if (celular()) {
         app.classList.toggle('menu-aberto'); pintar();
-        if (app.classList.contains('menu-aberto')) lateral.querySelector('.nav-links a').focus();
+        if (app.classList.contains('menu-aberto')) lateral.querySelector('.nav-links a:not([hidden])').focus();
         return;
       }
       recolhido = !recolhido;
@@ -78,6 +92,7 @@
       pintar();
     });
     fundo.addEventListener('click', fecharNoCelular);
+    if (portal) links.addEventListener('click', function (e) { if (e.target.closest('a')) fecharNoCelular(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecharNoCelular(); });
     window.addEventListener('resize', function () { if (!celular()) app.classList.remove('menu-aberto'); pintar(); });
     raiz.classList.add('tem-menu-lateral');

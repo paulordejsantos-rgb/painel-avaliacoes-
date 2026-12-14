@@ -9,6 +9,7 @@
 <script src="/assets/js/portal-instalacao.js"></script>
 <script src="/assets/js/hoje.js"></script>
 <script src="/assets/js/portal-hoje.js"></script>
+<script src="/assets/js/menu-lateral.js" defer></script>
 <style>
   :root{
     --bg:#0d0d0d; --card:#161616; --border:#2a2a2a; --gold:#C9A84C;
@@ -25,7 +26,7 @@
   .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
   .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
   .login-box button:disabled{opacity:0.5;cursor:not-allowed;}
-  .login-err{color:#e35b5b;font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
+  .login-err{color:var(--erro,#e35b5b);font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
 
   /* ---- DASHBOARD ---- */
   .app{display:none;}
@@ -45,7 +46,7 @@
   .doc-item button{background:transparent;border:1px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:8px;font-size:12px;cursor:pointer;}
   .doc-item button:hover{border-color:var(--gold);color:var(--gold);}
 
-  .main{max-width:1100px;margin:0 auto;padding:20px;}
+  .main{max-width:1100px;margin:0 auto;padding:28px 20px 60px;}
 
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px;}
   .stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
@@ -61,8 +62,8 @@
   td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top;}
   tr:last-child td{border-bottom:none;}
   .tag{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;}
-  .tag-digital{background:rgba(201,168,76,0.15);color:var(--gold);}
-  .tag-estab{background:rgba(90,150,220,0.15);color:#7ab0e8;}
+  .tag-digital{background:rgba(201,168,76,0.15);color:var(--gold-light);}
+  .tag-estab{background:rgba(90,150,220,0.15);color:var(--info,#7ab0e8);}
   .stars{color:var(--gold);white-space:nowrap;}
   .sugestao{color:var(--txt);max-width:280px;}
   .muted{color:var(--muted);}
@@ -74,6 +75,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/marca.css">
 <link rel="stylesheet" href="/assets/css/hoje.css">
+<link rel="stylesheet" href="/assets/css/tema-claro.css">
+<link rel="stylesheet" href="/assets/css/menu-lateral.css">
 </head>
 <body>
 
@@ -92,10 +95,10 @@
     <header class="top">
       <h1 id="titulo-header">⭐ Painel de Avaliações</h1>
       <div class="nav-links">
-        <a id="nav-hoje" onclick="mostrarSecao('hoje')" hidden>Hoje</a>
-        <a id="nav-avaliacoes" class="active" onclick="mostrarSecao('avaliacoes')">Avaliações</a>
-        <a id="nav-documentos" onclick="mostrarSecao('documentos')">Documentos</a>
-        <a id="nav-instalacao" onclick="mostrarSecao('instalacao')">Instalação</a>
+        <a id="nav-hoje" href="#hoje" onclick="mostrarSecao('hoje');return false" hidden>Hoje</a>
+        <a id="nav-avaliacoes" class="active" href="#avaliacoes" onclick="mostrarSecao('avaliacoes');return false">Avaliações</a>
+        <a id="nav-documentos" href="#documentos" onclick="mostrarSecao('documentos');return false">Documentos</a>
+        <a id="nav-instalacao" href="#instalacao" onclick="mostrarSecao('instalacao');return false">Instalação</a>
       </div>
       <button onclick="fazerLogout()">Sair</button>
     </header>

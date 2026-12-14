@@ -2,10 +2,10 @@
    Tema claro do painel — cores do site acasaedesigner.com
    (marfim #fbfaf7, azul-marinho #0f1e33, dourado #8a6d24 com
    degradê #c4a34f → #eed091; src/index.css do site).
-   Carregado DEPOIS de marca.css só nas abas do administrador
+   Carregado DEPOIS de marca.css nas abas do administrador
    (index, crm, financeiro, leads, instalacao, documentos, central,
-   notificacoes, whatsapp, manual, dashboard). O portal e as telas
-   dos restaurantes continuam com marca.css escuro.
+   notificacoes, whatsapp, manual, dashboard) e no portal do cliente
+   (<casa>/index.html). Caixa e cozinha continuam escuros.
    O modo alto contraste (html.a11y-contraste) fica de fora e
    continua preto e branco.
    ============================================================ */

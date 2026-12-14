@@ -11,8 +11,22 @@ test('todas as abas do administrador usam o menu lateral, depois do tema', () =>
     assert.equal(t.split('src="assets/js/menu-lateral.js"').length, 2, a);
   }
 });
-test('portal e telas dos restaurantes não mudam', () => {
-  for (const p of ['pizzaria-premium', 'burger-foundry', 'bistro-elegante', 'peso-e-sabor']) assert.ok(!ler(p + '/index.html').includes('menu-lateral'), p);
+const CASAS = ['pizzaria-premium', 'burger-foundry', 'bistro-elegante', 'peso-e-sabor'];
+test('portal do cliente usa o menu lateral e o tema claro, igual nas quatro casas', () => {
+  const { ICONES } = require('../assets/js/menu-lateral.js');
+  for (const c of CASAS) {
+    const t = ler(c + '/index.html');
+    assert.equal(t, ler('pizzaria-premium/index.html'), c);
+    const ordem = ['marca', 'hoje', 'tema-claro', 'menu-lateral'].map(n => t.indexOf('/assets/css/' + n + '.css'));
+    assert.ok(ordem[0] > 0 && ordem.every((v, i) => !i || v > ordem[i - 1]), c);
+    assert.ok(t.includes('src="/assets/js/menu-lateral.js"'), c);
+    const links = [...t.split('class="nav-links"')[1].split('</div>')[0].matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(links, ['#hoje', '#avaliacoes', '#documentos', '#instalacao']);
+    for (const l of links) assert.ok(ICONES[l], l);
+  }
+});
+test('caixa e cozinha continuam com o visual escuro, sem o menu', () => {
+  for (const c of CASAS.slice(0, 3)) for (const p of ['caixa', 'cozinha']) assert.ok(!/menu-lateral|tema-claro/.test(ler(c + '/' + p + '.html')), c + p);
 });
 test('cada item do menu tem o seu ícone', () => {
   const { ICONES } = require('../assets/js/menu-lateral.js');

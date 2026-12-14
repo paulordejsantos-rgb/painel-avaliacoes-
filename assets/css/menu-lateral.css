@@ -1,5 +1,5 @@
 /* ============================================================
-   Menu lateral das abas do administrador (assets/js/menu-lateral.js).
+   Menu lateral do administrador e do portal do cliente (assets/js/menu-lateral.js).
    Fica em azul-marinho também no tema claro: a logo do site tem
    letras claras. Carregado DEPOIS de tema-claro.css.
    ============================================================ */
@@ -19,6 +19,7 @@
   min-height: 46px; padding: 8px 14px; border-radius: 14px;
   color: #f6f2e9; text-decoration: none; font-size: 16px;
 }
+.menu-lateral .nav-links a[hidden] { display: none; }
 .menu-lateral .nav-links a:hover { background: rgba(255, 255, 255, .08); }
 .menu-lateral .nav-links a.active { background: rgba(238, 208, 145, .16); color: #f0d08f; font-weight: 600; }
 .menu-lateral .nav-links a.active::before {
@@ -35,7 +36,7 @@ header.top .menu-botao {
 }
 .menu-botao:focus-visible { outline: 3px solid var(--txt); outline-offset: 2px; }
 .tem-menu-lateral header.top { justify-content: flex-start; gap: 14px; }
-.tem-menu-lateral header.top > div:last-child { margin-left: auto; }
+.tem-menu-lateral header.top > div:last-child, .tem-menu-lateral header.top > button:last-child { margin-left: auto; }
 .menu-fundo { display: none; }
 
 /* Computador: menu sempre à vista; a barra de acessibilidade sobe para o cabeçalho */
@@ -58,6 +59,8 @@ header.top .menu-botao {
 
 /* Celular e tablet: o menu abre por cima da página */
 @media (max-width: 1100px) {
+  .tem-menu-lateral header.top { flex-wrap: nowrap; }
+  .tem-menu-lateral header.top h1 { flex: 1 1 0; min-width: 0; line-height: 1.25; }
   .menu-lateral { z-index: 320; visibility: hidden; transform: translateX(-100%); }
   .menu-aberto .menu-lateral { visibility: visible; transform: none; }
   .menu-aberto .menu-fundo { display: block; position: fixed; inset: 0; z-index: 310; background: rgba(0, 0, 0, .6); }
