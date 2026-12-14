@@ -48,33 +48,11 @@
   .doc-item button{background:transparent;border:1px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:8px;font-size:12px;cursor:pointer;}
   .doc-item button:hover{border-color:var(--gold);color:var(--gold);}
 
-  .main{max-width:1100px;margin:0 auto;padding:28px 20px 60px;}
-
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px;}
-  .stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
-  .stat-card .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;}
-  .stat-card .val{font-size:22px;font-weight:700;color:var(--gold);}
-
-  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;}
-  .filters select{background:var(--card);color:var(--txt);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;}
-
-  .table-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
-  table{width:100%;border-collapse:collapse;font-size:13px;}
-  th{text-align:left;padding:12px 14px;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.03em;border-bottom:1px solid var(--border);}
-  td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top;}
-  tr:last-child td{border-bottom:none;}
-  .tag{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;}
-  .tag-digital{background:rgba(201,168,76,0.15);color:var(--gold-light);}
-  .tag-estab{background:rgba(90,150,220,0.15);color:var(--info,#7ab0e8);}
-  .stars{color:var(--gold);white-space:nowrap;}
-  .sugestao{color:var(--txt);max-width:280px;}
-  .muted{color:var(--muted);}
-  .empty{padding:40px;text-align:center;color:var(--muted);}
-  .loading{padding:40px;text-align:center;color:var(--muted);}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/portal.css">
 <link rel="stylesheet" href="/assets/css/vivo.css">
 <link rel="stylesheet" href="/assets/css/marca.css">
 <link rel="stylesheet" href="/assets/css/hoje.css">
@@ -100,6 +78,7 @@
       <div class="nav-links">
         <a id="nav-hoje" href="#hoje" onclick="mostrarSecao('hoje');return false" hidden>Hoje</a>
         <a id="nav-avaliacoes" class="active" href="#avaliacoes" onclick="mostrarSecao('avaliacoes');return false">Avaliações</a>
+        <a id="nav-crm" href="#crm" onclick="mostrarSecao('crm');return false" hidden>CRM</a>
         <a id="nav-documentos" href="#documentos" onclick="mostrarSecao('documentos');return false">Documentos</a>
         <a id="nav-instalacao" href="#instalacao" onclick="mostrarSecao('instalacao');return false">Instalação</a>
       </div>
@@ -112,19 +91,52 @@
       </div>
 
       <div id="secao-avaliacoes">
+        <div class="main-intro">
+          <h2>Avaliações dos clientes</h2>
+          <p>O que os clientes estão dizendo sobre a sua casa: notas, sugestões e desempenho em um só lugar.</p>
+        </div>
+
         <div class="stats" id="stats"></div>
 
+        <div class="panel" id="panel-desempenho" style="display:none;"></div>
+
         <div class="filters">
-          <select id="filtro-tipo" onchange="aplicarFiltros()">
+          <select id="filtro-tipo" onchange="aplicarFiltros()" aria-label="Filtrar por tipo">
             <option value="">Todos os tipos</option>
             <option value="cardapio_digital">Cardápio digital</option>
             <option value="estabelecimento">Estabelecimento</option>
           </select>
+          <span class="count" id="filtro-count"></span>
         </div>
 
         <div class="table-wrap">
           <div id="tabela-container" class="loading">Carregando...</div>
         </div>
+      </div>
+
+      <div id="secao-crm" style="display:none;">
+        <div class="main-intro">
+          <h2>CRM: seus clientes</h2>
+          <p>Quem deixou o contato no cardápio e aceitou receber uma mensagem na data especial.</p>
+        </div>
+
+        <div class="stats" id="crm-stats"></div>
+
+        <div class="filters">
+          <input type="search" id="crm-busca" placeholder="Buscar por nome ou telefone" aria-label="Buscar por nome ou telefone" autocomplete="off" oninput="HojePortal.filtrarCrm()">
+          <select id="crm-tipo" onchange="HojePortal.filtrarCrm()" aria-label="Filtrar por comemoração">
+            <option value="">Todas as comemorações</option>
+            <option value="aniversario">Aniversário</option>
+            <option value="casamento">Aniversário de casamento</option>
+            <option value="noivado">Noivado</option>
+          </select>
+          <span class="count" id="crm-count" role="status"></span>
+        </div>
+
+        <div class="table-wrap">
+          <div id="crm-container" class="loading">Carregando...</div>
+        </div>
+        <p class="crm-nota">A pessoa aceitou receber mensagem só na data dela. Por isso o botão de parabéns aparece quando a data está perto. Se alguém pedir para sair da lista, toque em Apagar.</p>
       </div>
 
       <div id="secao-documentos" style="display:none;">
@@ -171,10 +183,11 @@ async function fazerLogout(){
   visaoAdmin = false;
   documentosCarregados = false;                     // quem entrar depois não vê os dados de quem saiu
   todasAvaliacoes = [];
-  ['stats', 'tabela-container', 'documentos-container', 'instalacao-container'].forEach(id => { document.getElementById(id).innerHTML = ''; });
+  ['stats', 'panel-desempenho', 'filtro-count', 'tabela-container', 'documentos-container', 'instalacao-container'].forEach(id => { document.getElementById(id).innerHTML = ''; });
   document.getElementById('titulo-header').textContent = '⭐ Painel de Avaliações';
   mostrarSecao('avaliacoes');
   document.getElementById('nav-hoje').hidden = true;
+  document.getElementById('nav-crm').hidden = true;
   await sb.auth.signOut();
   document.getElementById('app').classList.remove('show');
   document.getElementById('login-wrap').style.display = 'flex';
@@ -184,7 +197,7 @@ async function fazerLogout(){
 
 function estrelasHtml(n){
   if(n == null) return '<span class="muted">—</span>';
-  return '<span class="stars">' + '★'.repeat(n) + '☆'.repeat(5-n) + '</span>';
+  return '<span class="stars" role="img" aria-label="' + n + ' de 5 estrelas">' + '★'.repeat(n) + '<span class="off">' + '★'.repeat(5-n) + '</span></span>';
 }
 
 function formatarData(iso){
@@ -192,24 +205,74 @@ function formatarData(iso){
   return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
 }
 
+function media(lista, campo, tipo){
+  const notas = lista.filter(a => a.tipo === tipo && a[campo] != null).map(a => a[campo]);
+  return notas.length ? notas.reduce((x,y)=>x+y,0)/notas.length : null;
+}
+
+function fmtMedia(m){
+  return m == null ? '—' : m.toFixed(1).replace('.', ',');
+}
+
+function starsMedia(m){
+  return m == null ? '' : estrelasHtml(Math.round(m));
+}
+
+function plural(n, s, p){
+  return n + ' ' + (n === 1 ? s : p);
+}
+
 function renderStats(lista){
-  const total = lista.length;
-
-  const notasDigital = lista.filter(a => a.tipo === 'cardapio_digital' && a.nota_digital != null).map(a => a.nota_digital);
-  const mediaDigital = notasDigital.length ? (notasDigital.reduce((a,b)=>a+b,0)/notasDigital.length).toFixed(1) : '—';
-
-  const notasEstab = lista.filter(a => a.tipo === 'estabelecimento' && a.nota_estabelecimento != null).map(a => a.nota_estabelecimento);
-  const mediaEstab = notasEstab.length ? (notasEstab.reduce((a,b)=>a+b,0)/notasEstab.length).toFixed(1) : '—';
+  const mediaDigital = media(lista, 'nota_digital', 'cardapio_digital');
+  const mediaEstab = media(lista, 'nota_estabelecimento', 'estabelecimento');
+  const nDigital = lista.filter(a => a.tipo === 'cardapio_digital').length;
+  const nEstab = lista.filter(a => a.tipo === 'estabelecimento').length;
 
   document.getElementById('stats').innerHTML = `
-    <div class="stat-card"><div class="lbl">Total de avaliações</div><div class="val">${total}</div></div>
-    <div class="stat-card"><div class="lbl">Média cardápio digital</div><div class="val">${mediaDigital}</div></div>
-    <div class="stat-card"><div class="lbl">Média estabelecimento</div><div class="val">${mediaEstab}</div></div>
+    <div class="kpi">
+      <div class="kpi-head"><div class="kpi-icon">💬</div><div class="lbl">Total de avaliações</div></div>
+      <div class="val">${lista.length}</div>
+      <div class="sub">${plural(nDigital, 'do cardápio digital', 'do cardápio digital')} · ${plural(nEstab, 'do estabelecimento', 'do estabelecimento')}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-head"><div class="kpi-icon">📱</div><div class="lbl">Média cardápio digital</div></div>
+      <div class="val">${fmtMedia(mediaDigital)}<small>/ 5</small></div>
+      <div class="sub">${starsMedia(mediaDigital) || 'Sem notas ainda'}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-head"><div class="kpi-icon">🏠</div><div class="lbl">Média estabelecimento</div></div>
+      <div class="val">${fmtMedia(mediaEstab)}<small>/ 5</small></div>
+      <div class="sub">${starsMedia(mediaEstab) || 'Sem notas ainda'}</div>
+    </div>
   `;
+  if(window.vivoAnimateStats) vivoAnimateStats(document.getElementById('stats'));
+}
+
+function barLine(rotulo, m, cls){
+  const pct = m == null ? 0 : Math.round(m / 5 * 100);
+  return `<div class="bar-line"><span>${rotulo}</span><div class="bar-track"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div><span class="bar-val">${fmtMedia(m)}</span></div>`;
+}
+
+function renderPainel(lista){
+  const panel = document.getElementById('panel-desempenho');
+  if(!lista.length){ panel.style.display = 'none'; return; }
+  panel.style.display = '';
+  panel.innerHTML = `
+    <div class="panel-head"><h3>Desempenho da casa</h3><span>Média das notas, de 0 a 5</span></div>
+    <div class="rest-list">
+      <div class="rest-row">
+        <div><div class="rest-name">${esc(restauranteDoDono)}</div><div class="rest-count">${plural(lista.length, 'avaliação', 'avaliações')}</div></div>
+        <div class="bars">
+          ${barLine('Cardápio', media(lista, 'nota_digital', 'cardapio_digital'), '')}
+          ${barLine('Estabelecimento', media(lista, 'nota_estabelecimento', 'estabelecimento'), 'estab')}
+        </div>
+      </div>
+    </div>`;
 }
 
 function renderTabela(lista){
   const container = document.getElementById('tabela-container');
+  container.className = '';
   if(lista.length === 0){
     container.innerHTML = '<div class="empty">Nenhuma avaliação encontrada.</div>';
     return;
@@ -217,19 +280,19 @@ function renderTabela(lista){
   let rows = lista.map(a => {
     let notasCol = '';
     if(a.tipo === 'cardapio_digital'){
-      notasCol = `<div>Ambiente/Restaurante: ${estrelasHtml(a.nota_tradicional)}</div><div>Cardápio digital: ${estrelasHtml(a.nota_digital)}</div>`;
+      notasCol = `<div class="nota-line"><span class="k">Ambiente</span>${estrelasHtml(a.nota_tradicional)}</div><div class="nota-line"><span class="k">Cardápio</span>${estrelasHtml(a.nota_digital)}</div>`;
     } else {
-      notasCol = `<div>Estabelecimento: ${estrelasHtml(a.nota_estabelecimento)}</div>`;
+      notasCol = `<div class="nota-line"><span class="k">Geral</span>${estrelasHtml(a.nota_estabelecimento)}</div>`;
     }
     const tagClass = a.tipo === 'cardapio_digital' ? 'tag-digital' : 'tag-estab';
     const tagLabel = a.tipo === 'cardapio_digital' ? 'Cardápio digital' : 'Estabelecimento';
     return `
-      <tr>
-        <td class="muted">${formatarData(a.created_at)}</td>
-        <td class="muted">${a.mesa ? esc(a.mesa) : '—'}</td>
-        <td><span class="tag ${tagClass}">${tagLabel}</span></td>
-        <td>${notasCol}</td>
-        <td class="sugestao">${a.sugestao ? esc(a.sugestao) : '<span class="muted">—</span>'}</td>
+      <tr class="item">
+        <td class="muted" data-label="Data">${formatarData(a.created_at)}</td>
+        <td class="muted" data-label="Mesa">${a.mesa ? esc(a.mesa) : '—'}</td>
+        <td data-label="Tipo"><span class="tag ${tagClass}">${tagLabel}</span></td>
+        <td data-label="Notas">${notasCol}</td>
+        <td class="sugestao" data-label="Sugestão">${a.sugestao ? esc(a.sugestao) : '<span class="muted">—</span>'}</td>
       </tr>`;
   }).join('');
 
@@ -253,7 +316,9 @@ function aplicarFiltros(){
   const tipo = document.getElementById('filtro-tipo').value;
   let lista = todasAvaliacoes;
   if(tipo) lista = lista.filter(a => a.tipo === tipo);
+  document.getElementById('filtro-count').textContent = 'Mostrando ' + plural(lista.length, 'avaliação', 'avaliações');
   renderStats(lista);
+  renderPainel(lista);
   renderTabela(lista);
 }
 
@@ -288,6 +353,8 @@ function esc(t){
 function mostrarSecao(nome){
   document.getElementById('secao-hoje').style.display = nome === 'hoje' ? 'block' : 'none';
   document.getElementById('nav-hoje').classList.toggle('active', nome === 'hoje');
+  document.getElementById('secao-crm').style.display = nome === 'crm' ? 'block' : 'none';
+  document.getElementById('nav-crm').classList.toggle('active', nome === 'crm');
   document.getElementById('secao-avaliacoes').style.display = nome === 'avaliacoes' ? 'block' : 'none';
   document.getElementById('secao-documentos').style.display = nome === 'documentos' ? 'block' : 'none';
   document.getElementById('nav-avaliacoes').classList.toggle('active', nome === 'avaliacoes');
@@ -405,6 +472,7 @@ function abrirHoje(){
   if(hojeAberto || !HojePortal.temHoje(restauranteDoDono)) return;
   hojeAberto = true;
   document.getElementById('nav-hoje').hidden = false;
+  document.getElementById('nav-crm').hidden = false;   // usa os mesmos contatos da tela Hoje
   mostrarSecao('hoje');
   HojePortal.abrir(sb, restauranteDoDono);
 }

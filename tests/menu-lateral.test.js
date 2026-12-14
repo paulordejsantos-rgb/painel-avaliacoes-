@@ -21,7 +21,7 @@ test('portal do cliente usa o menu lateral e o tema claro, igual nas quatro casa
     assert.ok(ordem[0] > 0 && ordem.every((v, i) => !i || v > ordem[i - 1]), c);
     assert.ok(t.includes('src="/assets/js/menu-lateral.js"'), c);
     const links = [...t.split('class="nav-links"')[1].split('</div>')[0].matchAll(/href="([^"]+)"/g)].map(m => m[1]);
-    assert.deepEqual(links, ['#hoje', '#avaliacoes', '#documentos', '#instalacao']);
+    assert.deepEqual(links, ['#hoje', '#avaliacoes', '#crm', '#documentos', '#instalacao']);
     for (const l of links) assert.ok(ICONES[l], l);
   }
 });

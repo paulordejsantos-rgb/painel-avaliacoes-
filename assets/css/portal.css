@@ -1,0 +1,95 @@
+/* ============================================================
+   Abas Avaliações e CRM do portal do restaurante (<casa>/index.html).
+   Mesmo visual da aba Avaliações do administrador (index.html, estilo
+   na própria página). Mudou lá, mude aqui. Carregado antes de vivo.css.
+   ============================================================ */
+.main{max-width:1200px;margin:0 auto;padding:28px 20px 60px;}
+.main-intro{margin:0 0 22px;}
+.main-intro h2{font-size:22px;margin:0 0 6px;color:var(--txt);}
+.main-intro p{font-size:13px;color:var(--muted);margin:0;}
+
+/* KPIs */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:16px;}
+.kpi{position:relative;overflow:hidden;background:linear-gradient(155deg,var(--card-2) 0%,var(--card) 60%);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s ease;}
+.kpi:hover{border-color:rgba(201,168,76,0.4);}
+.kpi::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.16),transparent 70%);pointer-events:none;}
+.kpi-head{display:flex;align-items:center;gap:10px;}
+.kpi-icon{width:34px;height:34px;border-radius:10px;background:rgba(201,168,76,0.12);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.kpi .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;}
+.kpi .val{font-size:36px;font-weight:700;color:var(--gold);line-height:1.1;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;}
+.kpi .val small{font-size:14px;font-weight:500;color:var(--muted);margin-left:4px;}
+.kpi .sub{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;min-height:18px;}
+
+.stars{white-space:nowrap;letter-spacing:1px;color:var(--gold);}
+.kpi .stars{font-size:16px;}
+.stars .off{color:var(--line-strong);}
+
+/* Painel por restaurante */
+.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:20px;}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.panel-head h3{font-size:15px;margin:0;color:var(--txt);}
+.panel-head span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;}
+.rest-list{display:flex;flex-direction:column;}
+.rest-row{display:grid;grid-template-columns:minmax(150px,1.1fr) 2fr;gap:8px 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);}
+.rest-row:last-child{border-bottom:none;padding-bottom:0;}
+.rest-row:first-child{padding-top:0;}
+.rest-name{font-size:14px;font-weight:600;color:var(--txt);}
+.rest-count{font-size:11px;color:var(--muted);margin-top:2px;}
+.bars{display:flex;flex-direction:column;gap:7px;}
+.bar-line{display:grid;grid-template-columns:96px 1fr 34px;align-items:center;gap:10px;font-size:11px;color:var(--muted);}
+.bar-track{height:8px;border-radius:99px;background:var(--field);overflow:hidden;}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#8f7433,var(--gold));transition:width .6s ease;}
+.bar-fill.estab{background:linear-gradient(90deg,#3f6ea3,var(--info,#7ab0e8));}
+.bar-val{text-align:right;color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums;}
+
+/* Filtros */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center;}
+.filters select{background:var(--card);color:var(--txt);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13px;cursor:pointer;transition:border-color .15s ease;}
+.filters select:hover,.filters select:focus{border-color:var(--gold);outline:none;}
+.filters .count{margin-left:auto;font-size:12px;color:var(--muted);}
+
+/* Tabela */
+.table-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{text-align:left;padding:12px 16px;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid var(--border);background:var(--field);}
+td{padding:13px 16px;border-bottom:1px solid var(--border);vertical-align:top;}
+tbody tr.item{transition:background .15s ease;}
+tbody tr.item:hover{background:var(--field);}
+tr:last-child td{border-bottom:none;}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;}
+.tag-digital{background:rgba(201,168,76,0.15);color:var(--gold);}
+.tag-estab{background:rgba(90,150,220,0.15);color:var(--info,#7ab0e8);}
+.nota-line{display:flex;align-items:center;gap:8px;line-height:1.7;}
+.nota-line .k{font-size:11px;color:var(--muted);min-width:64px;}
+.sugestao{color:var(--txt);max-width:320px;line-height:1.5;}
+.muted{color:var(--muted);}
+.empty,.loading{padding:48px 20px;text-align:center;color:var(--muted);}
+.empty .big{font-size:28px;margin-bottom:8px;}
+.filters input{flex:1 1 240px;max-width:360px;min-height:44px;background:var(--card);color:var(--txt);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font:inherit;font-size:15px;}
+.filters input:focus-visible,.filters select:focus-visible{outline:3px solid var(--gold-light);outline-offset:2px;}
+
+/* CRM */
+.crm-nome{font-weight:600;font-size:15px;overflow-wrap:anywhere;}
+.crm-festa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;}
+.crm-festa + .crm-festa{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
+.crm-festa div{flex:1 1 140px;min-width:0;}
+#crm-container th:first-child{width:24%;}
+#crm-container th:nth-child(3){width:50%;}
+.crm-festa small{display:block;color:var(--muted);font-size:13px;margin-top:2px;}
+.crm-fone{white-space:nowrap;}
+.crm-nota{font-size:14px;color:var(--muted);line-height:1.5;margin:16px 0 0;}
+
+@media (max-width:760px){
+  .rest-row{grid-template-columns:1fr;}
+  .filters .count{margin-left:0;width:100%;}
+  .filters input{max-width:none;}
+  .crm-festa div{flex-basis:100%;}
+  .crm-festa .hj-btn.discreto{padding-left:0;}
+  table,thead,tbody,tr,td{display:block;width:100%;}
+  thead{display:none;}
+  tr.item{padding:14px 16px;border-bottom:1px solid var(--border);}
+  tr.item:last-child{border-bottom:none;}
+  tr.item td{padding:4px 0;border:none;}
+  tr.item td::before{content:attr(data-label);display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:2px;}
+  .sugestao{max-width:none;}
+}

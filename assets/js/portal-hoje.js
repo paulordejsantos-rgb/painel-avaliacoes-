@@ -28,16 +28,18 @@
       sb.from('pedidos').select('id,comanda_id,mesa,itens,total,estado,criado_em,pronto_em').eq('restaurante', restaurante).gte('criado_em', i),
       sb.from('avisos').select('id,comanda_id,mesa,tipo,festa,segredo,criado_em,atendido_em').eq('restaurante', restaurante).gte('criado_em', i),
       sb.from('avaliacoes').select('id,nota_digital,nota_tradicional,nota_estabelecimento,sugestao,created_at,cuidado_em').eq('restaurante', restaurante).gte('created_at', mes),
-      sb.from('comemoracoes').select('id,tipo,nome,dia,mes,whatsapp,parabens_em').eq('restaurante', restaurante),
+      sb.from('comemoracoes').select('id,tipo,nome,dia,mes,whatsapp,parabens_em,aceite_em').eq('restaurante', restaurante),
       sb.from('presentes_casa').select('*').eq('restaurante', restaurante).maybeSingle()
     ]);
     if (r.some(function (x) { return x.error; })) {
       if (d) aviso('Sem conexão. Os dados podem estar desatualizados.');
       else el('hoje-container').innerHTML = '<div class="empty">Não foi possível carregar a tela Hoje. <button type="button" class="hj-btn" data-hj="recarregar">Tentar de novo</button></div>';
+      if (!d) { crmHtml = ''; el('crm-container').innerHTML = '<div class="empty">Não foi possível carregar os clientes. <button type="button" class="hj-btn" data-hj="recarregar">Tentar de novo</button></div>'; }
       return;
     }
     d = { plano: (r[0].data || {}).plano || 'profissional', cortesia: !!(r[0].data || {}).cortesia, comandas: r[1].data, pedidos: r[2].data, avisos: r[3].data,
           avaliacoes: r[4].data, comemoracoes: r[5].data, presentes: r[6].data || {} };
+    desenharCrm();
     var foco = document.activeElement;                    // não fecha a lista de presentes na mão do dono
     if (foco && foco.dataset && (foco.dataset.presente || foco.dataset.limite)) return;
     desenhar();
@@ -152,6 +154,37 @@
     return '<section class="hj-bloco"><h3>Os mais pedidos</h3><p>Unidades vendidas hoje</p>' + corpo + '</section>';
   }
 
+  // ---------- Aba CRM: quem deixou o contato no cardápio (os mesmos dados da tela Hoje) ----------
+  var crmHtml = '';
+  function desenharCrm() {
+    if (!d) return;
+    var dia = H.diaDoRestaurante(agora()), todos = H.clientes(d.comemoracoes, dia, d.plano);
+    var lista = H.filtrarClientes(todos, el('crm-busca').value, el('crm-tipo').value);
+    var mesAtual = function (iso) { var x = H.diaDoRestaurante(new Date(iso)); return x.ano === dia.ano && x.mes === dia.mes; };
+    var perto = todos.filter(function (p) { return p.festas[0].faltam <= 30; }).length;
+    var kpi = function (rotulo, valor, nota) { return '<div class="kpi"><div class="kpi-head"><div class="lbl">' + rotulo + '</div></div><div class="val">' + valor + '</div><div class="sub">' + nota + '</div></div>'; };
+    el('crm-stats').innerHTML = kpi('Clientes', todos.length, 'deixaram o contato') +
+      kpi('Neste mês', todos.filter(function (p) { return mesAtual(p.desde); }).length, 'cadastros feitos no cardápio') +
+      kpi('Vão comemorar', perto, 'nos próximos 30 dias');
+    el('crm-count').textContent = 'Mostrando ' + plural(lista.length, 'cliente', 'clientes');
+    var html = !todos.length ? '<div class="empty">Nenhum cliente ainda. Convide as mesas a tocar em “Comemorar” no cardápio: quem deixar o contato aparece aqui.</div>'
+      : !lista.length ? '<div class="empty">Nenhum cliente encontrado com essa busca.</div>'
+      : '<table><thead><tr><th>Cliente</th><th>WhatsApp</th><th>Comemorações</th><th>Cadastro</th></tr></thead><tbody>' + lista.map(linhaCrm).join('') + '</tbody></table>';
+    if (html === crmHtml) return;                         // a atualização de cada minuto não tira o foco de ninguém
+    crmHtml = html; el('crm-container').className = ''; el('crm-container').innerHTML = html;
+  }
+  function linhaCrm(p) {
+    return '<tr class="item"><td data-label="Cliente"><span class="crm-nome">' + esc(p.nome) + '</span></td>' +
+      '<td data-label="WhatsApp"><span class="crm-fone">' + esc(H.telefone(p.whatsapp)) + '</span></td><td data-label="Comemorações">' +
+      p.festas.map(function (f) {
+        var data = new Date(Date.UTC(2024, f.mes - 1, f.dia)).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+        var quando = f.faltam === 0 ? 'é hoje!' : f.faltam === 1 ? 'é amanhã' : 'faltam ' + f.faltam + ' dias';
+        return '<div class="crm-festa"><div>' + H.FESTAS[f.tipo].rotulo + '<small>' + data + ' · ' + quando + '</small></div>' +
+          (f.enviado ? '<span class="hj-ok">✓ Parabéns enviado</span>' : f.podeParabens ? '<button type="button" class="hj-btn" data-hj="carta" data-id="' + esc(f.id) + '" aria-label="Preparar parabéns para ' + esc(f.nome) + '">Preparar parabéns</button>' : '') +
+          '<button type="button" class="hj-btn discreto" data-hj="apagar" data-id="' + esc(f.id) + '" aria-label="Apagar ' + H.FESTAS[f.tipo].rotulo.toLowerCase() + ' de ' + esc(f.nome) + '">Apagar</button></div>';
+      }).join('') + '</td><td class="muted" data-label="Cadastro">' + new Date(p.desde).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }) + '</td></tr>';
+  }
+
   // ---------- Mensagem de parabéns ----------
   function montarCarta() {
     if (el('hj-carta')) return;
@@ -252,17 +285,19 @@
     clearInterval(timer); clearTimeout(espera);
     if (canal) { sb.removeChannel(canal); canal = null; }
     d = null; if (el('hoje-container')) el('hoje-container').innerHTML = '';
+    crmHtml = ''; ['crm-stats', 'crm-container', 'crm-count'].forEach(function (id) { el(id).innerHTML = ''; });
+    el('crm-busca').value = ''; el('crm-tipo').value = '';
   }
 
   window.HojePortal = {
-    temHoje: function (casa) { return CASAS.indexOf(casa) >= 0; }, abrir: abrir, fechar: fechar,
+    temHoje: function (casa) { return CASAS.indexOf(casa) >= 0; }, abrir: abrir, fechar: fechar, filtrarCrm: desenharCrm,
     // Ver a tela sem senha (CLAUDE.md, "Como testar sem senha"): dados de exemplo, nada vai ao banco.
     mostrarParaTeste: function (casa, dados, quando) {
       restaurante = casa; d = dados; agoraTeste = quando ? new Date(quando) : null;
       sb = { rpc: async function (n, a) { window.HojePortal.chamadas.push([n, a]); return { error: null }; },
              from: function () { throw new Error('teste não lê o banco'); } };
-      carregar = async function () { desenhar(); };
-      montarCarta(); desenhar();
+      carregar = async function () { desenhar(); desenharCrm(); };
+      montarCarta(); desenhar(); desenharCrm();
     },
     chamadas: []
   };

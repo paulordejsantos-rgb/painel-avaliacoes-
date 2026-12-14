@@ -15,7 +15,7 @@ async function abrir(respostas) {
     for (const m of ['select', 'eq', 'order', 'maybeSingle']) q[m] = () => q;
     return q;
   };
-  const ctx = vm.createContext({ document: { getElementById: el }, location: { pathname: '/pizzaria-premium/' },
+  const ctx = vm.createContext({ window: {}, document: { getElementById: el }, location: { pathname: '/pizzaria-premium/' },
     supabase: { createClient: () => ({ auth: { getSession: async () => ({ data: { session: {} } }), getUser: async () => ({ data: { user: { id: 'u' } } }) }, from }) },
     Hoje: require('../assets/js/hoje.js'), HojePortal: { temHoje: () => true, abrir() {}, fechar() {} }, carregarInstalacaoPortal() { el('instalacao-container').innerHTML = 'PASSOS'; } });
   vm.runInContext(codigo, ctx);

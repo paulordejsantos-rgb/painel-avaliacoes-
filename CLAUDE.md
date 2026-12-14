@@ -66,6 +66,7 @@ Painel administrativo estático (HTML + Supabase, hospedado na Vercel). Cada aba
 - `comemoracoes` guarda WhatsApp: só dono e admin leem (`eh_dono`); caixa, cozinha e colaborador não. O cliente entra por `avisar_festa` e `guardar_comemoracao`, com código da mesa e aceite.
 - Os ids de presentes e festas se repetem em `hoje.js`, na migração e em `app/Comemorar.tsx` do cardápio. As regras do cadastro se repetem em `app/operacao.ts` do cardápio. Mudou um, mude os outros.
 - Administrador no portal (14/12/2026): sem perfil de dono, a casa vem da pasta (`casaDaPagina` em `hoje.js`) e o título mostra "· administrador". Avaliações e Documentos são filtrados por essa casa. O que ele muda na aba Hoje vale de verdade. Teste: `tests/portal-admin.test.js`; os 4 `index.html` dos portais são iguais.
+- Abas Avaliações e CRM do portal (14/12/2026): estilo em `assets/css/portal.css`, cópia do estilo da aba Avaliações do administrador (mudou um, mude o outro). O CRM usa os contatos de `comemoracoes` já carregados pela tela Hoje (`clientes` e `filtrarClientes` em `hoje.js`, `desenharCrm` em `portal-hoje.js`), só aparece nas casas com a aba Hoje e não mexe no banco. A pessoa só aceitou mensagem na data: não criar envio fora dela sem um aceite novo. Teste: `tests/portal-crm.test.js`.
 - Ver sem senha: no portal, mostre `#app`, `mostrarSecao('hoje')` e chame `HojePortal.mostrarParaTeste(casa, dados, quando)`; nada vai ao banco.
 
 ## Cortesia da casa (Pizzaria Premium, The Burger Foundry e Bistrô Elegante)

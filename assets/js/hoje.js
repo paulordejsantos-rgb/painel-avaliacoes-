@@ -177,6 +177,35 @@
     }).sort(function (a, b) { return a.quando - b.quando || a.nome.localeCompare(b.nome, 'pt-BR'); });
   }
 
+  // ---------- CRM do restaurante ----------
+  // Uma linha por WhatsApp. A pessoa só aceitou mensagem na data: o parabéns abre nos mesmos dias da tela Hoje.
+  function clientes(lista, hoje, plano) {
+    var h = Date.UTC(hoje.ano, hoje.mes - 1, hoje.dia), porFone = {};
+    lista.forEach(function (c) {
+      var quando = dataNoAno(c, hoje.ano);
+      if (quando < h) quando = dataNoAno(c, hoje.ano + 1);
+      var faltam = Math.round((quando - h) / DIA);
+      var enviado = !!c.parabens_em && Math.abs(new Date(c.parabens_em).getTime() - quando) < 60 * DIA;
+      var perto = faltam <= 7 || (plano === 'premium' && new Date(quando).getUTCMonth() + 1 === hoje.mes && new Date(quando).getUTCFullYear() === hoje.ano);
+      var p = porFone[c.whatsapp] = porFone[c.whatsapp] || { whatsapp: c.whatsapp, nome: c.nome, desde: c.aceite_em, festas: [] };
+      if (new Date(c.aceite_em) > new Date(p.desde)) { p.nome = c.nome; p.desde = c.aceite_em; }
+      p.festas.push({ id: c.id, nome: c.nome, tipo: c.tipo, dia: c.dia, mes: c.mes, faltam: faltam, enviado: enviado, podeParabens: perto && !enviado });
+    });
+    return Object.keys(porFone).map(function (k) {
+      porFone[k].festas.sort(function (a, b) { return a.faltam - b.faltam; });
+      return porFone[k];
+    }).sort(function (a, b) { return a.festas[0].faltam - b.festas[0].faltam || a.nome.localeCompare(b.nome, 'pt-BR'); });
+  }
+  function semAcento(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
+  function filtrarClientes(lista, busca, tipo) {
+    var b = semAcento(busca), fone = /^[\d\s()+-]+$/.test(b) ? b.replace(/\D/g, '') : '';
+    return lista.filter(function (p) {
+      return (!tipo || p.festas.some(function (f) { return f.tipo === tipo; })) &&
+        (!b || p.festas.some(function (f) { return semAcento(f.nome).indexOf(b) >= 0; }) || (fone && p.whatsapp.indexOf(fone) >= 0));
+    });
+  }
+  function telefone(n) { return '(' + n.slice(0, 2) + ') ' + n.slice(2, -4) + '-' + n.slice(-4); }
+
   function mensagem(c, restaurante, idPresente) {
     var f = FESTAS[c.tipo], p = presente(c.tipo, idPresente);
     return 'Oi, ' + c.nome + '! Aqui é a equipe do restaurante ' + restaurante + '.\n\n' + f.voto +
@@ -204,7 +233,7 @@
     FESTAS: FESTAS, PRESENTES: PRESENTES, presente: presente, textoFesta: textoFesta,
     diaDoRestaurante: diaDoRestaurante, inicioDoDia: inicioDoDia, resumoDoDia: resumoDoDia,
     MOTIVOS_DIFERENCA: MOTIVOS_DIFERENCA, TIPOS_CORTESIA: TIPOS_CORTESIA, contasDoDia: contasDoDia,
-    urgentes: urgentes, elogio: elogio, proximas: proximas, mensagem: mensagem, linkWhatsApp: linkWhatsApp
+    urgentes: urgentes, elogio: elogio, proximas: proximas, clientes: clientes, filtrarClientes: filtrarClientes, telefone: telefone, mensagem: mensagem, linkWhatsApp: linkWhatsApp
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else raiz.Hoje = api;
