@@ -1,5 +1,6 @@
 -- Teste da migração 2026-12-17_suporte_chamados.sql.
 -- Termina com raise 'TESTE_OK' → nada fica gravado. Qualquer outra mensagem = teste falhou.
+-- O teste gasta um número da sequência. Com a tabela vazia, depois rode: select setval('public.chamados_numero_seq', 1, false);
 do $$
 declare
   v_dono uuid := gen_random_uuid(); v_outro uuid := gen_random_uuid(); v_caixa uuid := gen_random_uuid(); v_adm uuid := gen_random_uuid();

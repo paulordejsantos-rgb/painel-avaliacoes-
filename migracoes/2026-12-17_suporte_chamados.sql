@@ -1,4 +1,4 @@
--- Suporte por chamados. Spec: docs/superpowers/specs/2026-12-17-suporte-chamados-design.md
+-- Suporte por chamados. Aplicada em 17/12/2026 com o OK do Paulo. Spec: docs/superpowers/specs/2026-12-17-suporte-chamados-design.md
 -- Desfazer: 2026-12-17_suporte_chamados_ROLLBACK.sql. Teste: testes/2026-12-17_suporte_chamados_teste.sql
 -- Só acrescenta: duas tabelas novas e funções. Não muda dados existentes.
 
