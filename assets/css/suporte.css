@@ -2,6 +2,7 @@
    Suporte por chamados (assets/js/portal-suporte.js): portal do
    restaurante e suporte.html. Usa as tabelas e cartões de portal.css.
    ============================================================ */
+#suporte-container, #suporte-container .main-intro { text-align: left; }
 .sp-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
 .sp-topo .main-intro { flex: 1 1 320px; }
 .sp-prazo { font-size: 14px; color: var(--muted); line-height: 1.5; margin: -8px 0 20px; }
@@ -54,6 +55,7 @@
 
 @media (max-width: 760px) {
   .sp-topo .sp-btn { width: 100%; }
+  .sp-prazo { margin-top: 14px; }
   .sp-situacao { width: 100%; }
   .sp-situacao select { flex: 1; }
 }
@@ -61,3 +63,5 @@
 html.a11y-contraste .sp-tag, html.a11y-contraste .sp-alerta { background: #fff; color: #000; border: 2px solid #000; }
 html.a11y-contraste .sp-msg, html.a11y-contraste .sp-msg.de-suporte { background: #fff; border: 2px solid #000; }
 html.a11y-contraste .sp-btn.cheio { background: #000; color: #fff; }
+html.a11y-contraste .sp-abrir, html.a11y-contraste .sp-voltar { background: none !important; color: #000 !important; border: none !important; text-decoration: underline; }
+html.a11y-contraste .sp-num { color: #000; }
