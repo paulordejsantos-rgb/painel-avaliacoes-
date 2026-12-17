@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path');
 const raiz = path.join(__dirname, '..'), ler = p => fs.readFileSync(path.join(raiz, p), 'utf8');
-const ABAS = ['central', 'crm', 'dashboard', 'documentos', 'financeiro', 'index', 'instalacao', 'leads', 'manual', 'notificacoes', 'whatsapp'];
+const ABAS = ['central', 'crm', 'dashboard', 'documentos', 'financeiro', 'index', 'instalacao', 'leads', 'manual', 'notificacoes', 'suporte', 'whatsapp'];
 
 test('todas as abas do administrador usam o menu lateral, depois do tema', () => {
   for (const a of ABAS) {
@@ -21,7 +21,7 @@ test('portal do cliente usa o menu lateral e o tema claro, igual nas quatro casa
     assert.ok(ordem[0] > 0 && ordem.every((v, i) => !i || v > ordem[i - 1]), c);
     assert.ok(t.includes('src="/assets/js/menu-lateral.js"'), c);
     const links = [...t.split('class="nav-links"')[1].split('</div>')[0].matchAll(/href="([^"]+)"/g)].map(m => m[1]);
-    assert.deepEqual(links, ['#hoje', '#avaliacoes', '#crm', '#documentos', '#instalacao']);
+    assert.deepEqual(links, ['#hoje', '#avaliacoes', '#crm', '#documentos', '#instalacao', '#suporte']);
     for (const l of links) assert.ok(ICONES[l], l);
   }
 });
@@ -40,7 +40,7 @@ test('cada item do menu tem o seu ícone', () => {
   const { ICONES } = require('../assets/js/menu-lateral.js');
   for (const a of ABAS) {
     const links = [...ler(a + '.html').split('class="nav-links"')[1].split('</div>')[0].matchAll(/href="([^"]+)"/g)].map(m => m[1]);
-    assert.equal(links.length, 11, a);
+    assert.equal(links.length, 12, a);
     for (const l of links) assert.ok(ICONES[l], a + ': ' + l);
   }
 });

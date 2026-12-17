@@ -9,6 +9,8 @@
 <script src="/assets/js/portal-instalacao.js"></script>
 <script src="/assets/js/hoje.js"></script>
 <script src="/assets/js/portal-hoje.js"></script>
+<script src="/assets/js/suporte.js"></script>
+<script src="/assets/js/portal-suporte.js"></script>
 <script src="/assets/js/voz.js" defer></script>
 <script src="/assets/js/menu-lateral.js" defer></script>
 <script src="/assets/js/vivo.js" defer></script>
@@ -53,6 +55,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/portal.css">
+<link rel="stylesheet" href="/assets/css/suporte.css">
 <link rel="stylesheet" href="/assets/css/vivo.css">
 <link rel="stylesheet" href="/assets/css/marca.css">
 <link rel="stylesheet" href="/assets/css/hoje.css">
@@ -81,6 +84,7 @@
         <a id="nav-crm" href="#crm" onclick="mostrarSecao('crm');return false" hidden>CRM</a>
         <a id="nav-documentos" href="#documentos" onclick="mostrarSecao('documentos');return false">Documentos</a>
         <a id="nav-instalacao" href="#instalacao" onclick="mostrarSecao('instalacao');return false">Instalação</a>
+        <a id="nav-suporte" href="#suporte" onclick="mostrarSecao('suporte');return false">Suporte</a>
       </div>
       <button onclick="fazerLogout()">Sair</button>
     </header>
@@ -146,6 +150,10 @@
       <div id="secao-instalacao" style="display:none;">
         <div id="instalacao-container" class="loading">Carregando...</div>
       </div>
+
+      <div id="secao-suporte" style="display:none;">
+        <div id="suporte-container" class="loading">Carregando...</div>
+      </div>
     </div>
   </div>
 
@@ -178,6 +186,7 @@ async function fazerLogin(){
 
 async function fazerLogout(){
   HojePortal.fechar();
+  SuportePainel.fechar();
   hojeAberto = false;
   restauranteDoDono = null;
   visaoAdmin = false;
@@ -361,7 +370,10 @@ function mostrarSecao(nome){
   document.getElementById('nav-documentos').classList.toggle('active', nome === 'documentos');
   document.getElementById('secao-instalacao').style.display = nome === 'instalacao' ? 'block' : 'none';
   document.getElementById('nav-instalacao').classList.toggle('active', nome === 'instalacao');
+  document.getElementById('secao-suporte').style.display = nome === 'suporte' ? 'block' : 'none';
+  document.getElementById('nav-suporte').classList.toggle('active', nome === 'suporte');
   if(nome === 'instalacao') carregarInstalacao();
+  if(nome === 'suporte') carregarSuporte();
   if(nome === 'documentos' && !documentosCarregados){
     documentosCarregados = true;
     carregarDocumentos();
@@ -444,6 +456,15 @@ async function carregarInstalacao(){
     return;
   }
   carregarInstalacaoPortal(sb, restauranteDoDono);
+}
+
+async function carregarSuporte(){
+  if(!await temCasa('suporte-container')) return;
+  if(visaoAdmin){
+    document.getElementById('suporte-container').innerHTML = '<div class="empty">Aqui o dono abre os chamados de suporte. Você lê e responde na aba <a href="/suporte.html">Suporte</a> do seu painel.</div>';
+    return;
+  }
+  SuportePainel.abrir(sb, { modo: 'cliente', restaurante: restauranteDoDono });
 }
 
 async function carregarNomeRestaurante(){

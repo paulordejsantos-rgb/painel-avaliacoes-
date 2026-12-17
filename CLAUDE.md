@@ -90,3 +90,8 @@ O login usa Supabase Auth. Para ver a tela localmente: `python -m http.server`, 
 
 ## Armadilha: service worker
 `sw.js` usa cache "stale-while-revalidate" nas páginas admin. Após editar uma página, o navegador pode mostrar a versão antiga uma vez. Em testes, desregistre o SW e limpe o cache. Ao mudar muito, suba `CACHE_NAME` (hoje `painel-ad-v22`); o pré-cache já usa `cache:'reload'` para não pegar cópia velha do cache HTTP. Observação: `central.html` não está em `PRECACHE_URLS`/`ADMIN_PATHS`. O SW só serve páginas admin e `/assets/images/`; scripts e CSS vêm sempre da rede.
+
+## Suporte por chamados (17/12/2026)
+- Portal: aba `#suporte`; Paulo: `suporte.html`. Mesma tela em `assets/js/portal-suporte.js` (modo `cliente` ou `admin`), regras em `assets/js/suporte.js`, visual em `assets/css/suporte.css`.
+- Banco: `migracoes/2026-12-17_suporte_chamados.sql` (tabelas `chamados`, `chamado_mensagens`; funções `abrir_chamado`, `responder_chamado`, `mudar_situacao_chamado`). Só dono da casa e admin leem; grava só pelas funções.
+- Teste sem banco: `SuportePainel.mostrarParaTeste({ chamados, mensagens }, { modo, restaurante })`.

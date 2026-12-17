@@ -102,6 +102,7 @@
         <a href="central.html">Central</a>
         <a href="notificacoes.html">Notificações</a>
         <a href="whatsapp.html">WhatsApp</a>
+        <a href="suporte.html">Suporte</a>
         <a href="manual.html" class="active">Manual</a>
       </div>
       <div style="display:flex;gap:10px;align-items:center;">
@@ -224,6 +225,16 @@
         <p>Funil de vendas: cada contato (restaurante em prospecção) passa por estágios — <em>novo lead → contato feito → proposta enviada → contrato assinado → cliente ativo</em> (ou <em>inativo</em> / <em>perdido</em>). Para cada contato dá para registrar interações (ligações, conversas) e ver o histórico de mudança de estágio.</p>
         <p>É o lugar para acompanhar "quem estou tentando fechar" e "quem já é cliente".</p>
         <p><strong>Clientes das casas:</strong> a terceira aba mostra quem deixou o contato em “Comemorar” no cardápio de cada restaurante, com busca, filtro por casa, as datas e o botão de parabéns. É a mesma lista que o dono vê no CRM dele, em todos os planos; o que você marcar ou apagar muda nos dois.</p>
+      </div>
+
+      <div class="sec" id="suporte">
+        <div class="sec-head">
+          <div class="sec-icon">🎫</div>
+          <div><h3>Suporte</h3><span class="tag">suporte.html</span></div>
+        </div>
+        <span class="quem">Admin</span>
+        <p>Chamados abertos pelos donos dos restaurantes na aba <strong>Suporte</strong> do painel deles (todas as casas, todos os planos). Cada chamado tem número (SUP-000001), assunto e a conversa inteira.</p>
+        <p>Você responde ali mesmo e muda a situação: <em>Aberto → Em andamento → Resolvido</em>. "Aguardando você" marca os chamados em que o cliente falou por último. Se o cliente responder um chamado resolvido, ele volta para Aberto. Chamado novo e resposta do cliente acendem o sino.</p>
       </div>
 
       <div class="sec" id="financeiro">
@@ -461,7 +472,7 @@ async function aplicarRestricaoColaborador(){
   if(admin) return;
   const { data: colaborador } = await sb.from('colaboradores').select('user_id').eq('user_id', user.id).maybeSingle();
   if(!colaborador) return;
-  document.querySelectorAll('.nav-links a[href="dashboard.html"], .nav-links a[href="crm.html"], .nav-links a[href="financeiro.html"]').forEach(function(el){ el.remove(); });
+  document.querySelectorAll('.nav-links a[href="dashboard.html"], .nav-links a[href="crm.html"], .nav-links a[href="financeiro.html"], .nav-links a[href="suporte.html"]').forEach(function(el){ el.remove(); });
 }
 
 async function mostrarApp(){

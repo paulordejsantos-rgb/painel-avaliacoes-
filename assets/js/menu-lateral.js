@@ -20,6 +20,7 @@
     'central.html': '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>',
     'notificacoes.html': '<path d="M18 9a6 6 0 0 0-12 0c0 6-2.5 7-2.5 8h17c0-1-2.5-2-2.5-8M10 20.500a2.2 2.2 0 0 0 4 0"/>',
     'whatsapp.html': '<path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.100zM9 10h6M9 13.500h4"/>',
+    'suporte.html': '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-1.5 2.5-4 2.5h-2"/>',
     'manual.html': '<path d="M12 6.500C10 5 7 4.5 3 4.500v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.500v14"/>'
   };
   ICONES['#hoje'] = '<circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>';
@@ -27,6 +28,7 @@
   ICONES['#crm'] = ICONES['crm.html'];
   ICONES['#documentos'] = ICONES['documentos.html'];
   ICONES['#instalacao'] = ICONES['instalacao.html'];
+  ICONES['#suporte'] = ICONES['suporte.html'];
   if (typeof module !== 'undefined' && module.exports) { module.exports = { ICONES: ICONES }; return; }
 
   var CHAVE = 'menu_recolhido';

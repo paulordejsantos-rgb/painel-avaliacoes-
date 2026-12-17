@@ -93,6 +93,7 @@
         <a href="central.html">Central</a>
         <a href="notificacoes.html" class="active">Notificações</a>
         <a href="whatsapp.html">WhatsApp</a>
+        <a href="suporte.html">Suporte</a>
         <a href="manual.html">Manual</a>
       </div>
       <button onclick="fazerLogout()">Sair</button>
@@ -101,7 +102,7 @@
     <div class="main">
       <div class="main-intro">
         <h2>Notificações</h2>
-        <p>Avisos automáticos do painel — novos contatos e pedidos recebidos pelo WhatsApp, mais recentes primeiro.</p>
+        <p>Avisos automáticos do painel — novos contatos e pedidos recebidos pelo WhatsApp e chamados de suporte, mais recentes primeiro.</p>
       </div>
 
       <div class="lista" id="lista">
@@ -164,14 +165,16 @@ async function aplicarRestricaoColaborador(){
   if(admin) return;
   const { data: colaborador } = await sb.from('colaboradores').select('user_id').eq('user_id', user.id).maybeSingle();
   if(!colaborador) return;
-  document.querySelectorAll('.nav-links a[href="dashboard.html"], .nav-links a[href="crm.html"], .nav-links a[href="financeiro.html"]').forEach(function(el){ el.remove(); });
+  document.querySelectorAll('.nav-links a[href="dashboard.html"], .nav-links a[href="crm.html"], .nav-links a[href="financeiro.html"], .nav-links a[href="suporte.html"]').forEach(function(el){ el.remove(); });
 }
 
 const ICONE_POR_TIPO = {
   whatsapp_novo_contato: '💬',
   whatsapp_suporte: '🛠️',
   whatsapp_falar_paulo: '📞',
-  whatsapp_mensagem: '✉️'
+  whatsapp_mensagem: '✉️',
+  suporte_chamado: '🎫',
+  suporte_resposta: '🎫'
 };
 
 function formatarQuando(iso){
@@ -189,7 +192,9 @@ function renderLista(notificacoes){
     const icone = ICONE_POR_TIPO[n.tipo] || '🔔';
     const linkLead = n.lead_id
       ? '<a class="notif-link" href="leads.html">Ver em Leads ↗</a>'
-      : '';
+      : String(n.tipo).indexOf('suporte_') === 0
+        ? '<a class="notif-link" href="suporte.html">Ver em Suporte ↗</a>'
+        : '';
     return '<div class="notif-card">' +
       '<div class="notif-icone">' + icone + '</div>' +
       '<div class="notif-corpo">' +
