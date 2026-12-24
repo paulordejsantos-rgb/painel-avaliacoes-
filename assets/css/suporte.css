@@ -51,7 +51,6 @@
 
 .sp-recado { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; width: max-content; max-width: calc(100vw - 32px); background: var(--txt); color: var(--bg); padding: 13px 20px; border-radius: 12px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .sp-recado.ver { opacity: 1; }
-.menu-do-portal .sp-recado { bottom: 84px; }
 
 @media (max-width: 760px) {
   .sp-topo .sp-btn { width: 100%; }

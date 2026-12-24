@@ -163,9 +163,9 @@ header.top .nav-links a:hover::after, header.top .nav-links a.active::after { ri
 .a11y-btn {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: rgba(201,168,76,.12);
+  border-radius: 50%; /* redondos com borda dourada, como no site */
+  border: 1px solid var(--gold);
+  background: var(--bg);
   color: var(--gold);
   font-size: 14px;
   font-weight: 700;
@@ -178,14 +178,34 @@ header.top .nav-links a:hover::after, header.top .nav-links a.active::after { ri
   transition: filter .15s ease, border-color .15s ease, background-color .15s ease, transform .08s ease;
   box-shadow: 0 4px 12px -6px rgba(0,0,0,.6);
 }
-.a11y-btn:hover { border-color: var(--gold); background: rgba(201,168,76,.22); }
+.a11y-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .a11y-btn:hover { background: var(--gold); color: var(--bg); } }
+.a11y-btn:focus-visible { outline: 3px solid var(--txt); outline-offset: 2px; }
 .a11y-btn:active { transform: scale(.94); }
-.a11y-btn.ativo { background: var(--gold); color: #000; border-color: var(--gold); }
+.a11y-btn.ativo { background: var(--gold); color: var(--bg); border-color: var(--gold); }
 .a11y-btn:disabled { opacity: .35; cursor: not-allowed; }
 
-@media (max-width: 640px) {
-  .a11y-bar { left: 8px; gap: 6px; }
-  .a11y-btn { width: 34px; height: 34px; font-size: 12px; }
+/* Celular e tablet: barra no rodapé, igual à do site, para não cobrir o texto.
+   O botão de Libras entra no espaço à esquerda (ver initVLibras no vivo.js). */
+@media (max-width: 1100px) {
+  body.com-barra { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  .a11y-bar {
+    top: auto; right: 0; bottom: 0; left: 0; transform: none; flex-direction: row;
+    align-items: center; justify-content: space-evenly; gap: 4px;
+    box-sizing: border-box; height: calc(60px + env(safe-area-inset-bottom));
+    padding: 0 12px env(safe-area-inset-bottom) 68px;
+    background: var(--bg); border-top: 1px solid var(--border);
+  }
+  .a11y-btn { flex: 0 1 44px; width: auto; min-width: 0; height: auto; aspect-ratio: 1; padding: 0; box-shadow: none; }
+  /* Janelas de cadastro terminam antes da barra; avisos aparecem acima dela. */
+  .modal-bg { padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
+  .modal-bg > .modal { max-height: 100%; }
+  .hj-recado, .sp-recado { bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
+  .app.menu-aberto ~ .a11y-bar, .app.menu-aberto ~ #vlibras-access-wrapper { display: none; }
+}
+@media print {
+  .a11y-bar, #vlibras-access-wrapper { display: none; }
+  body.com-barra { padding-bottom: 0; }
 }
 
 /* Alto contraste: sobrescreve a paleta do painel (tudo que usa as

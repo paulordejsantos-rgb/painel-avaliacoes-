@@ -61,14 +61,6 @@ header.top .menu-botao {
 /* Celular e tablet: o menu abre por cima da página */
 @media (max-width: 1100px) {
   .tem-menu-lateral header.top { flex-wrap: nowrap; }
-  /* Portal no celular: acessibilidade numa faixa embaixo, para não cobrir os números */
-  .menu-do-portal .app.show ~ .a11y-bar {
-    top: auto; right: 0; bottom: 0; left: 0; transform: none; flex-direction: row; justify-content: center; gap: 8px;
-    padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--border);
-  }
-  .menu-do-portal .app.show ~ .a11y-bar .a11y-btn { width: 44px; height: 44px; font-size: 14px; }
-  .menu-do-portal .app.show .main { padding-bottom: 100px; }
-  .menu-do-portal .hj-recado { bottom: 84px; }
   .tem-menu-lateral header.top h1 { flex: 1 1 0; min-width: 0; line-height: 1.25; }
   .menu-lateral { z-index: 320; visibility: hidden; transform: translateX(-100%); }
   .menu-aberto .menu-lateral { visibility: visible; transform: none; }

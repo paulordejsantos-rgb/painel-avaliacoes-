@@ -176,6 +176,14 @@
     falarQuandoPronta();
   };
 
+  function icone(desenho) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + desenho + '</svg>';
+  }
+  function marcar(botao, ligado) {
+    botao.classList.toggle('ativo', ligado);
+    botao.setAttribute('aria-pressed', String(ligado));
+  }
+
   function initA11yBar() {
     if (document.querySelector('.a11y-bar')) return;
 
@@ -186,23 +194,26 @@
 
     var bar = document.createElement('div');
     bar.className = 'a11y-bar';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Acessibilidade e navegação');
     bar.innerHTML =
       '<button type="button" class="a11y-btn" data-a11y="font-menos" title="Diminuir fonte" aria-label="Diminuir fonte">A−</button>' +
       '<button type="button" class="a11y-btn" data-a11y="font-mais" title="Aumentar fonte" aria-label="Aumentar fonte">A+</button>' +
-      '<button type="button" class="a11y-btn" data-a11y="contraste" title="Alto contraste" aria-label="Alternar alto contraste">◐</button>' +
+      '<button type="button" class="a11y-btn" data-a11y="contraste" title="Alto contraste" aria-label="Alternar alto contraste">' + icone('<circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/>') + '</button>' +
       '<button type="button" class="a11y-btn" data-a11y="narracao" title="Ler página em voz alta" aria-label="Ligar ou desligar narração por voz"' +
-        (temVoz ? '' : ' disabled') + '>🔊</button>' +
-      '<button type="button" class="a11y-btn" data-a11y="topo" title="Ir para o topo" aria-label="Ir para o topo">↑</button>' +
-      '<button type="button" class="a11y-btn" data-a11y="final" title="Ir para o final" aria-label="Ir para o final">↓</button>';
+        (temVoz ? '' : ' disabled') + '>' + icone('<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>') + '</button>' +
+      '<button type="button" class="a11y-btn" data-a11y="topo" title="Ir para o topo" aria-label="Ir para o topo">' + icone('<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>') + '</button>' +
+      '<button type="button" class="a11y-btn" data-a11y="final" title="Ir para o final" aria-label="Ir para o final">' + icone('<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>') + '</button>';
     document.body.appendChild(bar);
+    document.body.classList.add('com-barra');
 
     var btnContraste = bar.querySelector('[data-a11y="contraste"]');
     var btnNarracao = bar.querySelector('[data-a11y="narracao"]');
 
     aplicarFonte(fontStep);
     aplicarContraste(contrasteLigado);
-    btnContraste.classList.toggle('ativo', contrasteLigado);
-    btnNarracao.classList.toggle('ativo', narracaoLigada);
+    marcar(btnContraste, contrasteLigado);
+    marcar(btnNarracao, narracaoLigada);
     if (narracaoLigada) {
       falarQuandoPronta();
     }
@@ -221,13 +232,13 @@
       contrasteLigado = !contrasteLigado;
       localStorage.setItem(CONTRASTE_KEY, contrasteLigado ? '1' : '0');
       aplicarContraste(contrasteLigado);
-      btnContraste.classList.toggle('ativo', contrasteLigado);
+      marcar(btnContraste, contrasteLigado);
     });
     if (temVoz) {
       btnNarracao.addEventListener('click', function () {
         narracaoLigada = !narracaoLigada;
         localStorage.setItem(NARRACAO_KEY, narracaoLigada ? '1' : '0');
-        btnNarracao.classList.toggle('ativo', narracaoLigada);
+        marcar(btnNarracao, narracaoLigada);
         if (narracaoLigada) {
           falarPagina();
         } else {
@@ -293,9 +304,16 @@
   // ---- VLibras (tradução em Libras do governo) ----
   //
   // Mesmo widget oficial usado nos cardápios digitais (acd-pizzaria-premium
-  // etc.). Fica no canto onde ele mesmo se posiciona por padrão (direita);
-  // por isso a barra de acessibilidade do painel (A-/A+/contraste/
-  // narração/rolagem) mora do lado esquerdo — sem disputa de lugar.
+  // etc.). No computador fica onde ele mesmo se posiciona (direita). No
+  // celular e no tablet entra na barra do rodapé, à esquerda, como no site.
+  function porLibrasNaBarra() {
+    var caixa = document.getElementById('vlibras-access-wrapper');
+    if (!caixa || !caixa.shadowRoot || !caixa.shadowRoot.getElementById('vlibras-access')) return false;
+    var estilo = document.createElement('style');
+    estilo.textContent = '@media (max-width: 1100px) { #vlibras-access { top: auto !important; right: auto !important; left: 16px !important; bottom: calc(10px + env(safe-area-inset-bottom)) !important; width: 40px !important; } }';
+    caixa.shadowRoot.appendChild(estilo);
+    return true;
+  }
   function initVLibras() {
     if (document.querySelector('[vw]')) return;
 
@@ -315,6 +333,11 @@
       if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app');
     };
     document.body.appendChild(script);
+
+    var vigia = new MutationObserver(function () {
+      if (porLibrasNaBarra()) vigia.disconnect();
+    });
+    vigia.observe(document.body, { childList: true, subtree: true });
   }
 
   if (document.readyState === 'loading') {
