@@ -129,7 +129,7 @@
 
   // Só o que está à vista: sem o menu, as abas escondidas e as listas de opções fechadas.
   function pegarTextoPagina() {
-    var raiz = ['dialog[open]', 'main', '.app.show .main', '.login-wrap'].map(function (s) { return document.querySelector(s); })
+    var raiz = ['dialog[open]', 'main', '.app.show .main', '.login-wrap', '.op-login'].map(function (s) { return document.querySelector(s); })
       .filter(function (e) { return e && e.getClientRects().length; })[0] || document.body;
     var texto = raiz.innerText || '';
     raiz.querySelectorAll('select').forEach(function (s) {
@@ -189,7 +189,9 @@
 
     var temVoz = !!window.speechSynthesis;
     var fontStep = getFontStep();
-    var contrasteLigado = localStorage.getItem(CONTRASTE_KEY) === '1';
+    // Caixa e cozinha têm contraste próprio (operacao-telas.js), guardado à parte.
+    var daOperacao = window.OperacaoTela && window.OperacaoTela.contraste;
+    var contrasteLigado = daOperacao ? daOperacao.ligado() : localStorage.getItem(CONTRASTE_KEY) === '1';
     var narracaoLigada = temVoz && localStorage.getItem(NARRACAO_KEY) === '1';
 
     var bar = document.createElement('div');
@@ -211,7 +213,7 @@
     var btnNarracao = bar.querySelector('[data-a11y="narracao"]');
 
     aplicarFonte(fontStep);
-    aplicarContraste(contrasteLigado);
+    if (!daOperacao) aplicarContraste(contrasteLigado);
     marcar(btnContraste, contrasteLigado);
     marcar(btnNarracao, narracaoLigada);
     if (narracaoLigada) {
@@ -230,8 +232,11 @@
     });
     btnContraste.addEventListener('click', function () {
       contrasteLigado = !contrasteLigado;
-      localStorage.setItem(CONTRASTE_KEY, contrasteLigado ? '1' : '0');
-      aplicarContraste(contrasteLigado);
+      if (daOperacao) daOperacao.alternar();
+      else {
+        localStorage.setItem(CONTRASTE_KEY, contrasteLigado ? '1' : '0');
+        aplicarContraste(contrasteLigado);
+      }
       marcar(btnContraste, contrasteLigado);
     });
     if (temVoz) {
@@ -310,7 +315,9 @@
     var caixa = document.getElementById('vlibras-access-wrapper');
     if (!caixa || !caixa.shadowRoot || !caixa.shadowRoot.getElementById('vlibras-access')) return false;
     var estilo = document.createElement('style');
-    estilo.textContent = '@media (max-width: 1100px) { #vlibras-access { top: auto !important; right: auto !important; left: 16px !important; bottom: calc(10px + env(safe-area-inset-bottom)) !important; width: 40px !important; } }';
+    // Caixa e cozinha: a barra fica no rodapé em qualquer largura.
+    var onde = window.OperacaoTela ? 'all' : '(max-width: 1100px)';
+    estilo.textContent = '@media ' + onde + ' { #vlibras-access { top: auto !important; right: auto !important; left: 16px !important; bottom: calc(10px + env(safe-area-inset-bottom)) !important; width: 40px !important; } }';
     caixa.shadowRoot.appendChild(estilo);
     return true;
   }

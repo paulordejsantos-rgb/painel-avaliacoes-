@@ -53,7 +53,6 @@
           '<small>' + esc(cfg.restaurante) + '</small></div></div>' +
           '<div class="op-acoes">' +
             '<button type="button" class="op-btn-sec" id="op-som"></button>' +
-            '<button type="button" class="op-btn-sec" id="op-hc" aria-pressed="false">◐ Contraste</button>' +
             '<button type="button" class="op-btn-sec" id="op-sair">Sair</button>' +
           '</div>' +
         '</header>' +
@@ -64,7 +63,6 @@
     document.getElementById('op-login-form').addEventListener('submit', function (e) { e.preventDefault(); fazerLogin(); });
     document.getElementById('op-sair').addEventListener('click', sair);
     document.getElementById('op-som').addEventListener('click', alternarSom);
-    document.getElementById('op-hc').addEventListener('click', alternarContraste);
     atualizarBotaoSom();
     if (localStorage.getItem(CHAVE_HC) === '1') alternarContraste();
   }
@@ -244,11 +242,11 @@
   // O navegador só libera som depois de um toque: qualquer toque na tela reativa o áudio.
   document.addEventListener('pointerdown', function () { if (somAtivo()) garantirAudio(); });
 
+  // Preto e amarelo, só destas telas. O botão fica na barra de acessibilidade (vivo.js).
+  function contrasteLigado() { return document.body.classList.contains('hc'); }
   function alternarContraste() {
     var on = document.body.classList.toggle('hc');
     localStorage.setItem(CHAVE_HC, on ? '1' : '0');
-    var b = document.getElementById('op-hc');
-    if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
 
   async function pedirTelaAcesa() {
@@ -283,5 +281,6 @@
   }
 
   window.OperacaoTela = { sb: sb, esc: esc, rpc: rpc, tocarAlerta: tocarAlerta, recarregar: recarregar,
+                          contraste: { ligado: contrasteLigado, alternar: alternarContraste },
                           mostrarParaTeste: mostrarParaTeste };
 })();
