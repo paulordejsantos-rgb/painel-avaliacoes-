@@ -13,6 +13,8 @@ Painel administrativo estático (HTML + Supabase, hospedado na Vercel). Cada aba
 - Não pôr `::before`/`::after` em `<tr>`: o Chrome cria uma coluna extra e desalinha a tabela (o realce de linha fica na 1ª `td`, em `vivo.css`).
 - Novas telas devem copiar esse padrão e importar `vivo.css` + `marca.css`; não reintroduzir estilos inline no menu.
 
+**Página inicial (26/12/2026):** `/` leva ao Dashboard (desvio no topo de `index.html`); Avaliações é `/index.html`. Quem não é admin volta do Dashboard para `/index.html`, por isso o desvio só vale para `/`.
+
 ## Aba Avaliações (`index.html`)
 - Lista de restaurantes: constante `RESTAURANTES` (única fonte) — sempre em ordem alfabética pt-BR. Alimenta o filtro, o painel de desempenho e a "Sugestão do Dia".
 - Tabela agrupada por restaurante (A→Z) e, dentro de cada grupo, avaliação mais recente primeiro.

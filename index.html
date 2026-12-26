@@ -14,6 +14,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Painel A&D">
 
+<script id="pagina-inicial">
+/* O painel abre no Dashboard; Avaliações é /index.html. */
+if (location.pathname === '/') location.replace('/dashboard.html' + location.search + location.hash);
+</script>
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <style>
   :root{
@@ -257,7 +261,8 @@ async function fazerLogin(){
     err.textContent = 'E-mail ou senha inválidos.';
     return;
   }
-  mostrarApp();
+  // O Dashboard devolve para cá quem não é administrador.
+  window.location.href = 'dashboard.html';
 }
 
 async function fazerLogout(){
