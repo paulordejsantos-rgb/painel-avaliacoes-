@@ -11,7 +11,7 @@
   background: #0f1e33; color: #f6f2e9; border-right: 1px solid #233a5a;
 }
 .menu-logo { display: block; flex: none; padding: 0 10px; border-radius: 10px; }
-.menu-logo img { display: block; width: 172px; height: 62px; object-fit: cover; object-position: left; }
+.menu-logo img { display: block; width: 199px; height: 78px; object-fit: cover; object-position: left; }
 .menu-titulo { margin: 26px 12px 8px; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: #b9c6d8; }
 .menu-lateral .nav-links { display: flex; flex-direction: column; gap: 4px; }
 .menu-lateral .nav-links a {
@@ -52,7 +52,7 @@ header.top .menu-botao {
   .menu-recolhido .app.show { padding-left: 76px; }
   .menu-recolhido .menu-lateral { --menu-largura: 76px; overflow-x: hidden; }
   .menu-recolhido .menu-logo { padding: 0; }
-  .menu-recolhido .menu-logo img { width: 46px; height: 38px; }
+  .menu-recolhido .menu-logo img { width: 46px; height: 45px; }
   .menu-recolhido .menu-titulo { visibility: hidden; }
   .menu-recolhido .menu-lateral .nav-links a { justify-content: center; padding: 8px; }
   .menu-recolhido .menu-lateral .nav-links span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -69,7 +69,6 @@ header.top .menu-botao {
 
 /* Alto contraste: preto, branco e dourado vivo */
 html.a11y-contraste .menu-lateral { background: #000; color: #fff; border-right: 2px solid #ffc933; }
-html.a11y-contraste .menu-logo img { filter: brightness(0) invert(1); }
 html.a11y-contraste .menu-titulo, html.a11y-contraste .menu-lateral .nav-links a { color: #fff; }
 html.a11y-contraste .menu-lateral .nav-links a:hover { background: #333; }
 html.a11y-contraste .menu-lateral .nav-links a.active { background: #ffce3d; color: #000; }

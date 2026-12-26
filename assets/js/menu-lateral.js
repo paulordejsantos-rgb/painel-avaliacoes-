@@ -44,7 +44,7 @@
     var lateral = document.createElement('aside');
     lateral.className = 'menu-lateral'; lateral.id = 'menu-lateral';
     var portal = !!links.querySelector('a[href^="#"]');
-    var logo = '<img src="/assets/images/logo-acd.png" width="1059" height="382" alt="A Casa &amp; Designer">';
+    var logo = '<img src="/assets/images/logo-casa.svg" width="1020" height="400" alt="A Casa &amp; Designer">';
     lateral.innerHTML = (portal ? '<div class="menu-logo">' + logo + '</div>' : '<a class="menu-logo" href="dashboard.html">' + logo + '</a>') + '<div class="menu-titulo">Menu</div>';
     var nav = document.createElement('nav');
     nav.setAttribute('aria-label', 'Menu do painel');

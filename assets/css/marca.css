@@ -53,11 +53,8 @@ header.top h1 {
 }
 .marca-ad {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 38px; height: 38px; border-radius: 11px;
-  background: var(--gold-grad); color: var(--on-gold);
-  font-family: 'Instrument Serif', Georgia, serif; font-style: italic;
-  font-size: 17px; font-weight: 400; letter-spacing: 0;
-  box-shadow: 0 6px 18px -8px rgba(201, 168, 76, .7);
+  width: 40px; height: 40px; font-size: 0; /* a sigla A&D dá lugar à casa do logotipo */
+  background: url(../images/casa.svg) center / contain no-repeat;
   flex-shrink: 0;
 }
 header.top .nav-links { gap: 4px; font-size: 13.5px; }
@@ -122,7 +119,7 @@ input:focus, select:focus, textarea:focus {
 
 @media (max-width: 720px) {
   header.top { padding: 12px 16px; }
-  .marca-ad { width: 32px; height: 32px; font-size: 15px; }
+  .marca-ad { width: 34px; height: 34px; }
 }
 
 /* Alto contraste (barra de acessibilidade): preto, branco e dourado vivo, como no site */

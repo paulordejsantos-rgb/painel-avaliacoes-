@@ -1,4 +1,4 @@
-const CACHE_NAME = 'painel-ad-v26';
+const CACHE_NAME = 'painel-ad-v27';
 
 const PRECACHE_URLS = [
   './index.html',
