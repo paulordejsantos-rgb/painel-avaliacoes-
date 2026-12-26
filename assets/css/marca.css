@@ -125,17 +125,25 @@ input:focus, select:focus, textarea:focus {
   .marca-ad { width: 32px; height: 32px; font-size: 15px; }
 }
 
-/* Alto contraste (barra de acessibilidade): volta ao preto e branco */
+/* Alto contraste (barra de acessibilidade): preto, branco e dourado vivo, como no site */
 html.a11y-contraste {
-  --field: #ffffff;
-  --card-2: #ffffff;
-  --line-strong: #000000;
-  --gold-light: #000000;
-  --gold-grad: #000000;
-  --on-gold: #ffffff;
+  --field: #000000;
+  --card-2: #000000;
+  --line-strong: #ffffff;
+  --gold-light: #ffce3d;
+  --gold-grad: linear-gradient(#ffce3d, #ffce3d);
+  --on-gold: #000000;
+  color-scheme: dark;
 }
-html.a11y-contraste body { background: #fff; }
-html.a11y-contraste header.top { background: #fff; }
+html.a11y-contraste body { background: #000; }
+html.a11y-contraste header.top { background: #000; }
+/* No papel volta ao claro: texto branco sumiria na folha */
+@media print {
+  html.a11y-contraste { --bg: #fff; --card: #fff; --card-2: #fff; --field: #fff; --border: #000; --gold: #000; --gold-light: #000;
+    --txt: #000; --muted: #000; --ok: #000 !important; --aviso: #000 !important; --info: #000 !important; --roxo: #000 !important;
+    --erro: #000 !important; --laranja: #000 !important; }
+  html.a11y-contraste body { background: #fff; color: #000; }
+}
 
 /* ---------- Instalação do cliente (portal e painel) ---------- */
 #instalacao-container, .inst-topo, .inst-passos, .inst-datas { text-align: left; }

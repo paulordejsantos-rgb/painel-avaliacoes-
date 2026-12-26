@@ -208,23 +208,22 @@ header.top .nav-links a:hover::after, header.top .nav-links a.active::after { ri
   body.com-barra { padding-bottom: 0; }
 }
 
-/* Alto contraste: sobrescreve a paleta do painel (tudo que usa as
-   variáveis de tema abaixo acompanha automaticamente). */
+/* Alto contraste: preto, branco e dourado vivo, igual ao site (tudo que
+   usa as variáveis de tema abaixo acompanha automaticamente). */
 html.a11y-contraste {
-  --bg: #ffffff;
-  --card: #ffffff;
-  --border: #000000;
-  --gold: #000000;
-  --txt: #000000;
-  --muted: #333333;
+  --bg: #000000;
+  --card: #000000;
+  --border: #ffc933;
+  --gold: #ffce3d;
+  --txt: #ffffff;
+  --muted: #ffffff;
 }
-html.a11y-contraste body { background: #fff; color: #000; }
-html.a11y-contraste header.top.vivo-scrolled { background-color: rgba(255,255,255,.95); }
+html.a11y-contraste body { background: #000; color: #fff; }
+html.a11y-contraste header.top.vivo-scrolled { background-color: #000; }
 html.a11y-contraste input,
 html.a11y-contraste select,
-html.a11y-contraste textarea { background: #fff; color: #000; border: 1px solid #000; }
-/* Botões em geral costumam usar fundo dourado (agora preto) com texto
-   preto fixo no CSS de cada página — sem isso ficariam invisíveis. */
+html.a11y-contraste textarea { background-color: #000; color: #fff; border: 1px solid #ffc933; }
+/* Botões: contorno dourado; o que está ligado fica cheio. */
 html.a11y-contraste button,
 html.a11y-contraste .btn-destaque,
 html.a11y-contraste .acao-btn,
@@ -236,7 +235,12 @@ html.a11y-contraste .hub-link,
 html.a11y-contraste .tab-btn {
   background: #000 !important;
   color: #fff !important;
-  border-color: #000 !important;
+  border: 1px solid #ffc933 !important;
 }
-html.a11y-contraste .a11y-btn { background: #fff !important; color: #000 !important; }
-html.a11y-contraste .a11y-btn.ativo { background: #000 !important; color: #fff !important; border-color: #000 !important; }
+html.a11y-contraste .tab-btn.active,
+html.a11y-contraste .btn-salvar,
+html.a11y-contraste .btn-novo,
+html.a11y-contraste .login-box button { background: #ffce3d !important; color: #000 !important; }
+html.a11y-contraste .a11y-btn { background: #000 !important; color: #ffce3d !important; }
+html.a11y-contraste .a11y-btn.ativo { background: #ffce3d !important; color: #000 !important; }
+html.a11y-contraste a:focus-visible, html.a11y-contraste button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

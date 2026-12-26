@@ -10,7 +10,7 @@
 .hj-numeros div:first-child { border-left: 0; padding-left: 0; }
 .hj-numeros dt { color: var(--suave); font-size: 15px; }
 .hj-numeros dd { margin: 2px 0 0; font-size: 27px; font-weight: 600; line-height: 1.25; }
-.hj-numeros small { display: block; color: var(--suave); font-size: 14px; font-weight: 400; margin-top: 4px; line-height: 1.4; }
+.hj-numeros small { display: block; color: var(--suave); font-size: 15px; font-weight: 400; margin-top: 4px; line-height: 1.4; }
 .hj-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
 .hj-bloco { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; min-width: 0; }
 .hj-largo { grid-column: 1 / -1; }
@@ -32,7 +32,7 @@
 .hj-vazio { padding-top: 14px !important; }
 .hj-elogio { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
 .hj-elogio blockquote { margin: 8px 0 0; font: italic 400 clamp(24px, 3vw, 31px)/1.2 'Instrument Serif', Georgia, serif; color: var(--gold-light); overflow-wrap: anywhere; }
-.hj-dia { flex: 0 0 58px; text-align: center; border: 1px solid var(--line-strong); border-radius: 12px; padding: 6px 4px; font-size: 14px; line-height: 1.25; color: var(--suave); }
+.hj-dia { flex: 0 0 58px; text-align: center; border: 1px solid var(--line-strong); border-radius: 12px; padding: 6px 4px; font-size: 15px; line-height: 1.25; color: var(--suave); }
 .hj-dia strong { display: block; font-size: 20px; color: var(--txt); }
 .hj-dia.hoje { background: var(--gold-grad); border-color: transparent; color: var(--on-gold); }
 .hj-dia.hoje strong { color: var(--on-gold); }

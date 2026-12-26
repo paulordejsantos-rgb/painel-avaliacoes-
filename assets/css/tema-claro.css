@@ -1,36 +1,37 @@
 /* ============================================================
    Tema claro do painel — cores do site acasaedesigner.com
-   (marfim #fbfaf7, azul-marinho #0f1e33, dourado #8a6d24 com
-   degradê #c4a34f → #eed091; src/index.css do site).
+   (aveia #f1e7d8, cartão creme #fbf6ec, sálvia #e3eadc, névoa #dbe4eb,
+   azul-marinho #0f1e33, dourado #6b5319; src/index.css do site).
+   Sem branco puro: cansa a vista (pedido do Paulo, dez/2026).
    Carregado DEPOIS de marca.css nas abas do administrador
    (index, crm, financeiro, leads, instalacao, documentos, central,
    notificacoes, whatsapp, manual, dashboard) e no portal do cliente
    (<casa>/index.html). Caixa e cozinha continuam escuros.
-   O modo alto contraste (html.a11y-contraste) fica de fora e
-   continua preto e branco.
+   O modo alto contraste (html.a11y-contraste) fica de fora: fundo
+   preto, texto branco e dourado vivo, igual ao site.
    ============================================================ */
 
 :root:not(.a11y-contraste) {
-  --bg: #fbfaf7;          /* marfim do site */
-  --card: #ffffff;
-  --card-2: #f4eee2;
-  --field: #eef1f6;       /* campos e trilhas de barra */
-  --border: #e2dccd;
-  --line-strong: #b9c2d0; /* estrelas apagadas */
-  --gold: #8a6d24;        /* dourado escuro: legível como texto no claro */
-  --gold-light: #7a5f1c;
+  --bg: #f1e7d8;          /* aveia do site */
+  --card: #fbf6ec;
+  --card-2: #e3eadc;      /* sálvia */
+  --field: #dbe4eb;       /* campos e trilhas de barra */
+  --border: #d0c3ae;
+  --line-strong: #8a7d66; /* estrelas apagadas */
+  --gold: #6b5319;        /* dourado escuro: legível como texto no claro */
+  --gold-light: #5f4a15;
   --gold-grad: linear-gradient(135deg, #c4a34f, #eed091);
   --on-gold: #0f1e33;
   --txt: #0f1e33;         /* azul-marinho */
-  --muted: #2e3a4f;       /* texto secundário escuro o bastante para ler */
+  --muted: #333c50;       /* texto secundário escuro o bastante para ler */
   --shadow-card: 0 16px 40px -22px rgba(15, 30, 51, .18);
   /* Cores de situação, escurecidas para fundo claro */
-  --ok: #1f7a3d;
-  --aviso: #8a5a00;
-  --info: #1f5f9e;
-  --roxo: #6b3fa0;
-  --erro: #b42318;
-  --laranja: #a04a00;
+  --ok: #1b6333;
+  --aviso: #734a00;
+  --info: #1b5289;
+  --roxo: #5f3790;
+  --erro: #a01e14;
+  --laranja: #8a3f00;
   color-scheme: light;
 }
 
@@ -45,7 +46,7 @@
 /* Cabeçalho */
 :root:not(.a11y-contraste) header.top,
 :root:not(.a11y-contraste) header.top.vivo-scrolled {
-  background: rgba(251, 250, 247, .94);
+  background: rgba(241, 231, 216, .94);
   box-shadow: 0 1px 0 var(--border);
 }
 :root:not(.a11y-contraste) header.top .nav-links { font-size: 15px; }
@@ -56,12 +57,12 @@
 
 /* Textos: maiores e escuros */
 :root:not(.a11y-contraste) .main-intro p { font-size: 16px; color: var(--muted); }
-:root:not(.a11y-contraste) th { color: var(--txt); font-size: 13px; }
+:root:not(.a11y-contraste) th { color: var(--txt); font-size: 15px; }
 :root:not(.a11y-contraste) .kpi .val,
 :root:not(.a11y-contraste) .stat-card .val { color: var(--txt); }
 :root:not(.a11y-contraste) .kpi .lbl,
-:root:not(.a11y-contraste) .stat-card .lbl { color: var(--txt); font-weight: 600; font-size: 13px; }
-:root:not(.a11y-contraste) .kpi .sub { font-size: 14px; }
+:root:not(.a11y-contraste) .stat-card .lbl { color: var(--txt); font-weight: 600; font-size: 15px; }
+:root:not(.a11y-contraste) .kpi .sub { font-size: 15px; }
 
 /* Botões e faixas douradas: degradê claro com texto marinho */
 :root:not(.a11y-contraste) .login-box button,
@@ -84,9 +85,19 @@
 
 :root:not(.a11y-contraste) ::selection { background: rgba(196, 163, 79, .35); color: var(--txt); }
 
+/* Campos: creme com borda que se enxerga */
+:root:not(.a11y-contraste) .app input,
+:root:not(.a11y-contraste) .app select,
+:root:not(.a11y-contraste) .app textarea,
+:root:not(.a11y-contraste) .login-box input { background-color: var(--card); border-color: var(--line-strong); }
+
 /* Botões que a página fixa com !important */
 :root:not(.a11y-contraste) .btn-novo { background: var(--gold-grad) !important; color: var(--on-gold) !important; }
 :root:not(.a11y-contraste) code { color: var(--txt); }
 
-/* Alto contraste: fundo branco, então as cores de situação também são as escuras */
-html.a11y-contraste { --ok: #1f7a3d; --aviso: #8a5a00; --info: #1f5f9e; --roxo: #6b3fa0; --erro: #b42318; --laranja: #a04a00; }
+/* Alto contraste: fundo preto, então as cores de situação são as claras */
+html.a11y-contraste { --ok: #7fe0a0; --aviso: #ffce3d; --info: #9cc8ff; --roxo: #d9b3ff; --erro: #ff9d97; --laranja: #ffb37a; }
+html.a11y-contraste th { font-size: 14px; color: #fff; }
+
+/* Leads: ações em duas ou três linhas, não uma pilha de seis botões */
+td:has(> .acao-btn), td:has(> div > .acao-btn) { min-width: 340px; }

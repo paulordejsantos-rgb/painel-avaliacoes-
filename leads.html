@@ -6,7 +6,7 @@
 <title>Leads — A Casa & Designer</title>
 
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0c1a2e">
+<meta name="theme-color" content="#f1e7d8">
 <link rel="icon" href="assets/images/favicon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/images/favicon-64.png?v=2" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=2">
@@ -28,43 +28,43 @@
   .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
   .login-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;width:100%;max-width:360px;}
   .login-box h1{font-size:20px;color:var(--gold);margin:0 0 4px;text-align:center;}
-  .login-box p{font-size:13px;color:var(--muted);margin:0 0 24px;text-align:center;}
-  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
-  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
-  .login-err{color:var(--erro,#e35b5b);font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
+  .login-box p{font-size:15px;color:var(--muted);margin:0 0 24px;text-align:center;}
+  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:15px;}
+  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:15px;cursor:pointer;margin-top:8px;}
+  .login-err{color:var(--erro,#e35b5b);font-size:15px;margin-top:10px;text-align:center;min-height:16px;}
 
   .app{display:none;}
   .app.show{display:block;}
   header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:10;flex-wrap:wrap;gap:10px;}
   header.top h1{font-size:18px;color:var(--gold);margin:0;}
-  header.top .nav-links{display:flex;gap:14px;font-size:13px;}
+  header.top .nav-links{display:flex;gap:14px;font-size:15px;}
   header.top .nav-links a{color:var(--muted);text-decoration:none;}
   header.top .nav-links a.active{color:var(--gold);font-weight:700;}
-  header.top button{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:8px;font-size:13px;cursor:pointer;}
-  .btn-novo{margin-left:auto;min-height:44px;padding:9px 18px;border-radius:99px;font-size:14px;cursor:pointer;background:var(--gold) !important;color:var(--on-gold) !important;font-weight:700;border:none !important;}
+  header.top button{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:8px;font-size:15px;cursor:pointer;}
+  .btn-novo{margin-left:auto;min-height:44px;padding:9px 18px;border-radius:99px;font-size:15px;cursor:pointer;background:var(--gold) !important;color:var(--on-gold) !important;font-weight:700;border:none !important;}
 
   .main{max-width:1400px;margin:0 auto;padding:20px;}
 
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:20px;}
   .stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
-  .stat-card .lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:4px;}
+  .stat-card .lbl{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:4px;}
   .stat-card .val{font-size:20px;font-weight:700;color:var(--gold);}
   .stat-card.alerta .val{color:var(--erro,#e35b5b);}
 
   .filters{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
-  .filters select{background:var(--card);color:var(--txt);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;}
+  .filters select{background:var(--card);color:var(--txt);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:15px;}
 
   .tabela-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow-x:auto;}
-  table{width:100%;border-collapse:collapse;font-size:13px;}
-  th{text-align:left;padding:12px 14px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:0.03em;border-bottom:1px solid var(--border);white-space:nowrap;}
+  table{width:100%;border-collapse:collapse;font-size:15px;}
+  th{text-align:left;padding:12px 14px;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:0.03em;border-bottom:1px solid var(--border);white-space:nowrap;}
   td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle;}
   tr:last-child td{border-bottom:none;}
   tr.lead-row{cursor:pointer;}
   tr.lead-row:hover{background:rgba(201,168,76,0.05);}
   .lead-nome{font-weight:700;}
-  .lead-restaurante{font-size:11px;color:var(--muted);}
+  .lead-restaurante{font-size:14px;color:var(--muted);}
   .valor-cel{color:var(--gold);font-weight:700;white-space:nowrap;}
-  .status-badge{font-size:11px;padding:4px 10px;border-radius:10px;font-weight:700;white-space:nowrap;}
+  .status-badge{font-size:14px;padding:4px 10px;border-radius:10px;font-weight:700;white-space:nowrap;}
   .status-novo{background:rgba(122,176,232,0.15);color:var(--info,#7ab0e8);}
   .status-contatado{background:rgba(201,168,76,0.15);color:var(--gold);}
   .status-proposta_enviada{background:rgba(232,184,74,0.15);color:var(--aviso,#e8b84a);}
@@ -72,10 +72,10 @@
   .status-aguardando_pagamento{background:rgba(232,140,74,0.15);color:var(--laranja,#e88c4a);}
   .status-fechado{background:rgba(90,200,120,0.15);color:var(--ok,#5ac878);}
   .status-perdido{background:rgba(227,91,91,0.15);color:var(--erro,#e35b5b);}
-  .followup-normal{font-size:11px;color:var(--muted);}
-  .followup-atencao{font-size:11px;padding:4px 10px;border-radius:10px;font-weight:700;white-space:nowrap;background:rgba(232,184,74,0.15);color:var(--aviso,#e8b84a);}
-  .followup-urgente{font-size:11px;padding:4px 10px;border-radius:10px;font-weight:700;white-space:nowrap;background:rgba(227,91,91,0.15);color:var(--erro,#e35b5b);}
-  .acao-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block;}
+  .followup-normal{font-size:14px;color:var(--muted);}
+  .followup-atencao{font-size:14px;padding:4px 10px;border-radius:10px;font-weight:700;white-space:nowrap;background:rgba(232,184,74,0.15);color:var(--aviso,#e8b84a);}
+  .followup-urgente{font-size:14px;padding:4px 10px;border-radius:10px;font-weight:700;white-space:nowrap;background:rgba(227,91,91,0.15);color:var(--erro,#e35b5b);}
+  .acao-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:8px;font-size:14px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block;}
   .acao-btn:hover{border-color:var(--gold);color:var(--gold);}
   .acao-btn.whatsapp:hover{border-color:var(--ok,#5ac878);color:var(--ok,#5ac878);}
   .acao-btn.reuniao:hover{border-color:var(--info,#7ab0e8);color:var(--info,#7ab0e8);}
@@ -92,27 +92,27 @@
   .modal-bg.open{display:flex;}
   .modal{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;width:100%;max-width:480px;max-height:88vh;overflow-y:auto;}
   .modal h2{color:var(--gold);font-size:17px;margin:0 0 16px;}
-  .modal label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.03em;display:block;margin-bottom:6px;margin-top:14px;}
-  .modal input, .modal select, .modal textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:13px;font-family:inherit;}
+  .modal label{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:0.03em;display:block;margin-bottom:6px;margin-top:14px;}
+  .modal input, .modal select, .modal textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:15px;font-family:inherit;}
   .modal textarea{min-height:70px;resize:vertical;}
   .modal-row{display:flex;gap:10px;}
   .modal-row > div{flex:1;}
   .modal-actions{display:flex;gap:10px;margin-top:22px;}
-  .modal-actions button{flex:1;padding:11px;border-radius:8px;border:none;font-size:13px;font-weight:700;cursor:pointer;}
+  .modal-actions button{flex:1;padding:11px;border-radius:8px;border:none;font-size:15px;font-weight:700;cursor:pointer;}
   .btn-salvar{background:var(--gold);color:var(--on-gold);}
   .btn-cancelar{background:transparent;border:1px solid var(--border) !important;color:var(--muted);}
-  .btn-excluir{background:transparent;border:1px solid var(--erro,#e35b5b) !important;color:var(--erro,#e35b5b);margin-top:10px;width:100%;padding:10px;border-radius:8px;font-size:12px;cursor:pointer;}
+  .btn-excluir{background:transparent;border:1px solid var(--erro,#e35b5b) !important;color:var(--erro,#e35b5b);margin-top:10px;width:100%;padding:10px;border-radius:8px;font-size:14px;cursor:pointer;}
 
   .cobranca-box{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);}
-  .cobranca-box h3{font-size:13px;color:var(--gold);margin:0 0 8px;}
-  .cobranca-aviso{font-size:12px;color:var(--muted);}
-  .btn-cobranca{width:100%;padding:11px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:700;font-size:13px;cursor:pointer;}
+  .cobranca-box h3{font-size:15px;color:var(--gold);margin:0 0 8px;}
+  .cobranca-aviso{font-size:14px;color:var(--muted);}
+  .btn-cobranca{width:100%;padding:11px;border-radius:8px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:700;font-size:15px;cursor:pointer;}
   .btn-cobranca:disabled{opacity:0.5;cursor:not-allowed;}
-  .cobranca-pago{font-size:12px;color:var(--ok,#5ac878);font-weight:700;}
+  .cobranca-pago{font-size:14px;color:var(--ok,#5ac878);font-weight:700;}
   .cobranca-link-row{display:flex;gap:8px;margin-top:12px;align-items:center;}
-  .cobranca-link-row input{flex:1;font-size:12px;}
-  .cobranca-link-row input[type="date"], .cobranca-link-row select{padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:12px;font-family:inherit;}
-  .cobranca-link-row button, .cobranca-link-row a{white-space:nowrap;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--txt);font-size:12px;cursor:pointer;text-decoration:none;}
+  .cobranca-link-row input{flex:1;font-size:14px;}
+  .cobranca-link-row input[type="date"], .cobranca-link-row select{padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;font-family:inherit;}
+  .cobranca-link-row button, .cobranca-link-row a{white-space:nowrap;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--txt);font-size:14px;cursor:pointer;text-decoration:none;}
   .cobranca-qr{margin-top:12px;text-align:center;}
   .cobranca-qr img{background:#fff;padding:8px;border-radius:8px;}
 </style>
@@ -722,7 +722,7 @@ function reuniaoPainelHtml(l){
             <input type="date" id="reuniao-data-${l.id}" value="${dataDefault}" min="${dataDefault}" onclick="event.stopPropagation()">
             <select id="reuniao-hora-${l.id}" onclick="event.stopPropagation()">${horas}</select>
           </div>
-          <textarea id="reuniao-obs-${l.id}" placeholder="Observação (opcional)" onclick="event.stopPropagation()" style="width:100%;margin-top:8px;min-height:50px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:13px;font-family:inherit;"></textarea>
+          <textarea id="reuniao-obs-${l.id}" placeholder="Observação (opcional)" onclick="event.stopPropagation()" style="width:100%;margin-top:8px;min-height:50px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:15px;font-family:inherit;"></textarea>
           <div class="cobranca-link-row">
             <button type="button" class="btn-cobranca" style="width:auto;" onclick="event.stopPropagation(); confirmarReuniao('${l.id}')">Confirmar agendamento</button>
           </div>

@@ -6,7 +6,7 @@
 <title>Manual — A Casa & Designer</title>
 
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0c1a2e">
+<meta name="theme-color" content="#f1e7d8">
 <link rel="icon" href="assets/images/favicon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/images/favicon-64.png?v=2" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=2">
@@ -26,45 +26,45 @@
   .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
   .login-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 28px;width:100%;max-width:360px;}
   .login-box h1{font-size:20px;color:var(--gold);margin:0 0 4px;text-align:center;}
-  .login-box p{font-size:13px;color:var(--muted);margin:0 0 24px;text-align:center;}
-  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:14px;}
-  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;}
+  .login-box p{font-size:15px;color:var(--muted);margin:0 0 24px;text-align:center;}
+  .login-box input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--border);background:var(--field);color:var(--txt);font-size:15px;}
+  .login-box button{width:100%;padding:12px;border-radius:10px;border:none;background:var(--gold);color:var(--on-gold);font-weight:700;font-size:15px;cursor:pointer;margin-top:8px;}
   .login-box button:disabled{opacity:0.5;cursor:not-allowed;}
-  .login-err{color:var(--erro,#e35b5b);font-size:13px;margin-top:10px;text-align:center;min-height:16px;}
+  .login-err{color:var(--erro,#e35b5b);font-size:15px;margin-top:10px;text-align:center;min-height:16px;}
 
   .app{display:none;}
   .app.show{display:block;}
   header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:10;flex-wrap:wrap;gap:10px;}
   header.top h1{font-size:18px;color:var(--gold);margin:0;}
-  header.top .nav-links{display:flex;gap:14px;font-size:13px;flex-wrap:wrap;}
+  header.top .nav-links{display:flex;gap:14px;font-size:15px;flex-wrap:wrap;}
   header.top .nav-links a{color:var(--muted);text-decoration:none;}
   header.top .nav-links a:hover{color:var(--txt);}
   header.top .nav-links a.active{color:var(--gold);font-weight:700;}
-  header.top button{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:8px;font-size:13px;cursor:pointer;}
+  header.top button{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:8px;font-size:15px;cursor:pointer;}
 
   .main{max-width:900px;margin:0 auto;padding:28px 20px 60px;}
   .main-intro{margin:0 0 26px;}
   .main-intro h2{font-size:22px;margin:0 0 6px;color:var(--txt);}
-  .main-intro p{font-size:13px;color:var(--muted);margin:0;}
+  .main-intro p{font-size:15px;color:var(--muted);margin:0;}
 
   .toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;}
-  .toc a{font-size:12px;color:var(--gold);text-decoration:none;border:1px solid var(--border);padding:8px 12px;border-radius:20px;background:rgba(201,168,76,0.06);}
+  .toc a{font-size:14px;color:var(--gold);text-decoration:none;border:1px solid var(--border);padding:8px 12px;border-radius:20px;background:rgba(201,168,76,0.06);}
   .toc a:hover{border-color:var(--gold);}
 
   .sec{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 24px;margin-bottom:18px;scroll-margin-top:80px;}
   .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
   .sec-icon{width:38px;height:38px;border-radius:11px;background:rgba(201,168,76,0.12);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
   .sec h3{font-size:16px;margin:0;color:var(--gold);}
-  .sec .tag{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;}
-  .sec p{font-size:14px;line-height:1.6;color:var(--txt);margin:0 0 10px;}
+  .sec .tag{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;}
+  .sec p{font-size:15px;line-height:1.6;color:var(--txt);margin:0 0 10px;}
   .sec ul{margin:0 0 10px;padding-left:20px;}
-  .sec li{font-size:14px;line-height:1.7;color:var(--txt);margin-bottom:4px;}
-  .sec .quem{display:inline-block;font-size:11px;color:var(--on-gold);background:var(--gold);padding:3px 10px;border-radius:12px;font-weight:700;margin-bottom:12px;}
-  .sec .nota{font-size:12.5px;color:var(--muted);border-left:2px solid var(--border);padding-left:12px;margin-top:12px;}
-  .sec code{background:var(--field);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:12.5px;color:var(--gold);}
+  .sec li{font-size:15px;line-height:1.7;color:var(--txt);margin-bottom:4px;}
+  .sec .quem{display:inline-block;font-size:14px;color:var(--on-gold);background:var(--gold);padding:3px 10px;border-radius:12px;font-weight:700;margin-bottom:12px;}
+  .sec .nota{font-size:14px;color:var(--muted);border-left:2px solid var(--border);padding-left:12px;margin-top:12px;}
+  .sec code{background:var(--field);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:14px;color:var(--gold);}
   .sec a{color:var(--gold);}
 
-  h2.grupo{font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin:34px 0 12px;}
+  h2.grupo{font-size:15px;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin:34px 0 12px;}
   h2.grupo:first-of-type{margin-top:0;}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
